@@ -28,12 +28,33 @@ jobs:
         uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
       - run: uv sync --extra feeds --no-dev
 
+      - name: Prepare CA bundle for BDU FSTEC (Russian Trusted Root CA)
+        run: |
+          uv run python -c "
+          import certifi, pathlib, urllib.request
+          base = pathlib.Path(certifi.where()).read_text(encoding='utf-8')
+          extras = []
+          for u in (
+              'https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt',
+              'https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt',
+          ):
+              try:
+                  pem = urllib.request.urlopen(u, timeout=20).read().decode('utf-8', 'ignore')
+                  if 'BEGIN CERTIFICATE' in pem:
+                      extras.append(pem)
+              except Exception as e:
+                  print('[warn] CA fetch failed:', u, e)
+          pathlib.Path('/tmp/bdu-ca.pem').write_text(base + '\n' + '\n'.join(extras), encoding='utf-8')
+          print('Prepared /tmp/bdu-ca.pem with', len(extras), 'extra CA certs')
+          "
+
       - name: Build and sign BroDefender Threat Feed snapshots
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WORDFENCE_API_KEY: ${{ secrets.WORDFENCE_API_KEY }}
           VULNCHECK_API_KEY: ${{ secrets.VULNCHECK_API_KEY }}
           ABUSECH_AUTH_KEY: ${{ secrets.ABUSECH_AUTH_KEY }}
+          BDU_CA_BUNDLE: /tmp/bdu-ca.pem
         run: |
           uv run python -m feeds_builder.cli --out dist/feeds --cvelist-dir /tmp/cvelistV5/cves
 

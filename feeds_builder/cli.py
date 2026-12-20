@@ -189,7 +189,17 @@ def build_from_sources(
             bdu_bytes = bdu_xlsx.read_bytes()
         elif live:
             try:
-                r = http.get(BDU_XLSX_URL, timeout=90.0)
+                bdu_ca = os.environ.get("BDU_CA_BUNDLE", "").strip()
+                if bdu_ca and Path(bdu_ca).is_file() and owns_client:
+                    with httpx.Client(
+                        timeout=90.0,
+                        follow_redirects=True,
+                        verify=bdu_ca,
+                        headers={"User-Agent": "brodefender-feeds-builder/1.0"},
+                    ) as bdu_http:
+                        r = bdu_http.get(BDU_XLSX_URL)
+                else:
+                    r = http.get(BDU_XLSX_URL, timeout=90.0)
                 if r.status_code == 200 and r.content[:2] == b"PK":
                     bdu_bytes = r.content
                 else:
