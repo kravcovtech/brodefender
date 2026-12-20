@@ -85,7 +85,9 @@ def judge(v: AppView, vulns: list[WpVuln], version: str, closed_registration: bo
                     Priority.P1 if high else None,
                     fixed,
                     [],
-                    "" if high else tr(f"CVSS {x.cvss} < 7 и EPSS {e:.2f} < 0.1", f"CVSS {x.cvss} < 7 and EPSS {e:.2f} < 0.1"),
+                    ""
+                    if high
+                    else tr(f"CVSS {x.cvss} < 7 и EPSS {e:.2f} < 0.1", f"CVSS {x.cvss} < 7 and EPSS {e:.2f} < 0.1"),
                 )
             )
         elif x.cvss is not None and x.cvss >= SCORE_THRESHOLD:
@@ -123,7 +125,11 @@ def _lines(js: list[Judged]) -> str:
     for j in js:
         x = j.vuln
         cve = ", ".join(x.cves) or tr("без CVE", "no CVE")
-        fix = tr(f"исправлено в {j.fixed}", f"fixed in {j.fixed}") if j.fixed else tr("исправления нет", "no fix available")
+        fix = (
+            tr(f"исправлено в {j.fixed}", f"fixed in {j.fixed}")
+            if j.fixed
+            else tr("исправления нет", "no fix available")
+        )
         kev = f"; CISA KEV: {', '.join(j.kev)}" if j.kev else ""
         rows.append(f"{x.title} — {cve}; CVSS {x.cvss if x.cvss is not None else '—'}; {fix}{kev}")
     return "\n".join(rows)
@@ -185,7 +191,9 @@ class AppRule(Rule):
     def evaluate(self, ctx: AuditContext) -> Iterable[Outcome]:
         v = app_view(ctx)
         if v.bundle is None:
-            yield not_checked(self.meta, tr("данные об уязвимостях не загружались", "vulnerability data was not loaded"))
+            yield not_checked(
+                self.meta, tr("данные об уязвимостях не загружались", "vulnerability data was not loaded")
+            )
             return
         yield from self.check(v)
 
@@ -278,7 +286,9 @@ class WpCore(AppRule):
                     wjs = upstream.judge(ws.match(up), up, kev=kev)
                     for j in wjs:
                         if j.priority is None:
-                            yield suppressed(self.meta, v, "below_threshold", f"{j.vuln.title}: {j.why}", rel, "wordpress")
+                            yield suppressed(
+                                self.meta, v, "below_threshold", f"{j.vuln.title}: {j.why}", rel, "wordpress"
+                            )
                     whits = [j for j in wjs if j.priority]
                     if whits:
                         kev_ids = sorted({c for j in whits for c in j.kev})
@@ -396,7 +406,11 @@ class WpPlugins(AppRule):
     def check(self, v: AppView) -> Iterable[Outcome]:
         _kev, wp, _f = _bundle_parts(v)
         if wp is None or wp.index is None:
-            why = "; ".join(wp.notes) if wp is not None and wp.notes else tr("фид Wordfence не загружен", "Wordfence feed not loaded")
+            why = (
+                "; ".join(wp.notes)
+                if wp is not None and wp.notes
+                else tr("фид Wordfence не загружен", "Wordfence feed not loaded")
+            )
             n = sum(len(s.components) for s in v.inventory.wp)
             yield not_checked(
                 self.meta,
@@ -540,12 +554,15 @@ class BitrixModules(AppRule):
                 continue
             if installed is not None and m.module not in installed:
                 yield suppressed(
-                    self.meta, v, "fp_guard",
+                    self.meta,
+                    v,
+                    "fp_guard",
                     tr(
                         f"модуль {m.module} не установлен (нет в b_module)",
                         f"module {m.module} is not installed (absent from b_module)",
                     ),
-                    rel, m.module,
+                    rel,
+                    m.module,
                 )
                 continue
             hits, kev_hits = [], []
@@ -632,17 +649,30 @@ _OTHER_CMS: tuple[tuple[str, str, tuple[tuple[str, re.Pattern[str]], ...]], ...]
         "Joomla",
         (
             ("administrator/manifests/files/joomla.xml", re.compile(r"<version>([^<]+)</version>")),
-            ("libraries/src/Version.php", re.compile(r"MAJOR_VERSION\s*=\s*(\d+).*?MINOR_VERSION\s*=\s*(\d+).*?PATCH_VERSION\s*=\s*(\d+)", re.S)),
+            (
+                "libraries/src/Version.php",
+                re.compile(r"MAJOR_VERSION\s*=\s*(\d+).*?MINOR_VERSION\s*=\s*(\d+).*?PATCH_VERSION\s*=\s*(\d+)", re.S),
+            ),
         ),
     ),
     ("prestashop", "PrestaShop", (("app/AppKernel.php", re.compile(r"const\s+VERSION\s*=\s*['\"]([^'\"]+)['\"]")),)),
-    ("opencart", "OpenCart", (("index.php", re.compile(r"define\s*\(\s*['\"]VERSION['\"]\s*,\s*['\"]([^'\"]+)['\"]")),)),
+    (
+        "opencart",
+        "OpenCart",
+        (("index.php", re.compile(r"define\s*\(\s*['\"]VERSION['\"]\s*,\s*['\"]([^'\"]+)['\"]")),),
+    ),
     (
         "modx",
         "MODX",
         (
             ("core/docs/version.inc.php", re.compile(r"\$v\['full_version'\]\s*=\s*['\"]([^'\"]+)['\"]")),
-            ("core/docs/version.inc.php", re.compile(r"\$v\['version'\]\s*=\s*['\"](\d+)['\"].*?\$v\['major_version'\]\s*=\s*['\"](\d+)['\"].*?\$v\['minor_version'\]\s*=\s*['\"](\d+)['\"]", re.S)),
+            (
+                "core/docs/version.inc.php",
+                re.compile(
+                    r"\$v\['version'\]\s*=\s*['\"](\d+)['\"].*?\$v\['major_version'\]\s*=\s*['\"](\d+)['\"].*?\$v\['minor_version'\]\s*=\s*['\"](\d+)['\"]",
+                    re.S,
+                ),
+            ),
         ),
     ),
 )
@@ -671,9 +701,16 @@ def _detect_other_cms(v: AppView) -> list[tuple[str, str, str, str]]:
         if "magento" in seen or rel not in files:
             continue
         text = v.read(rel) or ""
-        m = re.search(r'"magento/(?:product-community-edition|product-enterprise-edition|framework)"\s*:\s*"[^0-9]*(\d+\.\d+(?:\.\d+)*)"', text)
+        m = re.search(
+            r'"magento/(?:product-community-edition|product-enterprise-edition|framework)"\s*:\s*"[^0-9]*(\d+\.\d+(?:\.\d+)*)"',
+            text,
+        )
         if not m and rel == "composer.lock":
-            m = re.search(r'"name"\s*:\s*"magento/(?:product-community-edition|framework)"[^}]{0,200}"version"\s*:\s*"v?(\d+\.\d+(?:\.\d+)*)"', text, re.S)
+            m = re.search(
+                r'"name"\s*:\s*"magento/(?:product-community-edition|framework)"[^}]{0,200}"version"\s*:\s*"v?(\d+\.\d+(?:\.\d+)*)"',
+                text,
+                re.S,
+            )
         if m:
             found.append(("magento", "Magento", rel, m.group(1)))
             seen.add("magento")

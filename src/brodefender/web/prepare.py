@@ -43,7 +43,9 @@ _LOCAL_UPSTREAM = re.compile(r"^https?://(?:127\.0\.0\.1|localhost|\[::1\]|unix:
 
 
 def _proxies_locally(sf, server) -> bool:
-    return any(d.name == "proxy_pass" and d.args and _LOCAL_UPSTREAM.match(d.args[0]) for d in sf.nginx.walk(server.block))
+    return any(
+        d.name == "proxy_pass" and d.args and _LOCAL_UPSTREAM.match(d.args[0]) for d in sf.nginx.walk(server.block)
+    )
 
 
 def server_names(facts: dict) -> tuple[list[list[str]], list[str]]:

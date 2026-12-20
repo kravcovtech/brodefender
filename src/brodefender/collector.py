@@ -136,7 +136,10 @@ SECTIONS: dict[str, str] = {
         "tr '\\0' ' ' < \"$p/cmdline\" 2>/dev/null | grep -q 'stratum[+]tcp' && echo \"${p#/proc/} $(stat -c %U \"$p\") @@stratum\"; "
         "done; true"
     ),
-    "procs_cpu": "ps -eo pid,ppid,user,pcpu,etimes,comm --no-headers --sort=-pcpu | head -n 30",
+    "procs_cpu": (
+        "(ps -eo pid,ppid,user,pcpu,etimes,comm --no-headers --sort=-pcpu 2>/dev/null "
+        '|| ps -o pid,ppid,user,comm 2>/dev/null | tail -n +2 | awk \'{print $1,$2,$3,"0.0","0",$4}\') | head -n 30'
+    ),
     "conns": "ss -H -tnp state established",
     "ld_preload": "cat /etc/ld.so.preload 2>/dev/null; true",
     "mounts": "findmnt -no TARGET,OPTIONS /tmp; findmnt -no TARGET,OPTIONS /dev/shm; true",
@@ -171,7 +174,7 @@ SECTIONS: dict[str, str] = {
         "echo @@rsyslog; grep -hsE '^[^#]*(@@?[A-Za-z0-9.-]+|omfwd|omrelp)' /etc/rsyslog.conf /etc/rsyslog.d/*.conf; "
         "echo @@modsec; grep -rlsE 'SecRuleEngine' /etc/nginx /etc/modsecurity /etc/apache2 /etc/httpd 2>/dev/null "
         '| head -n 20 | while IFS= read -r f; do echo "$f $(stat -c %Y "$f") '
-        "$(grep -hE '^[[:space:]]*SecRuleEngine' \"$f\" | tail -n 1)\"; done; "
+        '$(grep -hE \'^[[:space:]]*SecRuleEngine\' "$f" | tail -n 1)"; done; '
         "echo @@syscheck; grep -hsE '<directories' /var/ossec/etc/ossec.conf; "
         "echo @@aide; grep -hsvE '^[[:space:]]*(#|$)' /etc/aide/aide.conf /etc/aide.conf | grep -E '^/' | head -n 50; "
         "echo @@shippers; ls -d /etc/promtail* /etc/vector /etc/fluent-bit /etc/td-agent-bit /etc/filebeat "
@@ -192,10 +195,18 @@ SECTIONS: dict[str, str] = {
         + ' "$f"; }; done; true'
     ),
     "backups_found": (
+        'if [ "$_FP" = 1 ]; then '
         "find /var/backups /backup /backups /root /home /srv -maxdepth 3 -type f "
         "\\( -name '*.sql' -o -name '*.sql.gz' -o -name '*.sql.zst' -o -name '*.dump' -o -name '*.tar' "
         "-o -name '*.tar.gz' -o -name '*.tgz' -o -name '*.tar.zst' -o -name '*.zip' \\) -mtime -14 "
-        "-printf '%p\\t%s\\t%TY-%Tm-%Td\\n' 2>/dev/null | head -50; true"
+        "-printf '%p\\t%s\\t%TY-%Tm-%Td\\n' 2>/dev/null | head -n 50; "
+        "else find /var/backups /backup /backups /root /home /srv -maxdepth 3 -type f "
+        "\\( -name '*.sql' -o -name '*.sql.gz' -o -name '*.sql.zst' -o -name '*.dump' -o -name '*.tar' "
+        "-o -name '*.tar.gz' -o -name '*.tgz' -o -name '*.tar.zst' -o -name '*.zip' \\) -mtime -14 "
+        "2>/dev/null | head -n 50 | while IFS= read -r _p; do "
+        '_s=$(stat -c "%s" "$_p" 2>/dev/null || echo 0); '
+        '_d=$(stat -c "%y" "$_p" 2>/dev/null | cut -c1-10); '
+        'printf \'%s\\t%s\\t%s\\n\' "$_p" "$_s" "$_d"; done; fi; true'
     ),
     "autoupdate": (
         "for u in unattended-upgrades.service apt-daily-upgrade.timer dnf-automatic.timer "
@@ -209,7 +220,7 @@ SECTIONS: dict[str, str] = {
         "ls /etc/yum.repos.d 2>/dev/null | grep -i els; true"
     ),
     "reboot": "cat /var/run/reboot-required.pkgs 2>/dev/null; [ -f /var/run/reboot-required ] && echo '@@reboot-required'; true",
-    "procs": "ps -eo pid,ppid,user,comm --no-headers",
+    "procs": "ps -eo pid,ppid,user,comm --no-headers 2>/dev/null || ps -o pid,ppid,user,comm 2>/dev/null | tail -n +2",
     "procs_deleted": (
         'for p in /proc/[0-9]*; do e=$(readlink "$p/exe" 2>/dev/null) || continue; '
         'case "$e" in *\' (deleted)\') echo "${p#/proc/} $e";; esac; done; true'
@@ -310,16 +321,22 @@ WEBROOT=__WEBROOT__
 export WEBROOT
 TO=""
 if command -v timeout >/dev/null 2>&1; then TO="timeout -k 2 $SECT_TO"; fi
+_FP=0
+if find /dev/null -maxdepth 0 -printf '' >/dev/null 2>&1; then _FP=1; fi
+export _FP
 command -v base64 >/dev/null 2>&1 || { echo "@@FATAL no-base64"; exit 3; }
 printf '@@GUARD v=%s uid=%s\n' __VERSION__ "$(id -u)"
 
 sec() {
   printf '@@S %s\n' "$1"
-  rc=$( { { $TO sh -c "$2" </dev/null 2>/dev/null; echo "$?" >&4; } | head -c "$LIMIT" | base64 >&3; } 4>&1 )
-  printf '@@R %s %s\n' "$1" "$rc"
-  if [ "$rc" != 0 ]; then
-    printf '@@E %s\n' "$1"
-    $TO sh -c "$2" </dev/null 2>&1 >/dev/null | head -c 2048 | base64
+  _e=$(
+    {
+      _r=$( { { $TO sh -c "$2" </dev/null 2>&4; echo "$?" >&5; } | head -c "$LIMIT" | base64 >&3; } 5>&1 )
+      printf '@@R %s %s\n' "$1" "$_r" >&3
+    } 4>&1 | { head -c 2048; cat >/dev/null; } | base64
+  )
+  if [ -n "$_e" ]; then
+    printf '@@E %s\n%s\n' "$1" "$_e"
   fi
 } 3>&1
 
@@ -404,19 +421,19 @@ printf '@@WR %s %s\n' "$WEBROOT_FROM" "$(printf '%s' "$WEBROOT" | base64 | tr -d
 if [ -n "$WEBROOT" ]; then
   if [ -d "$WEBROOT" ]; then
     sec webroot_tree \
-      "find \"\$WEBROOT\" -maxdepth 3 \( __PRUNE__ \) -prune -o -printf '%y %m %u:%g %s %T@ %P\\0'"
+      "if [ \"\$_FP\" = 1 ]; then find \"\$WEBROOT\" -maxdepth 3 \( __PRUNE__ \) -prune -o -printf '%y %m %u:%g %s %T@ %P\\0'; else find \"\$WEBROOT\" -maxdepth 3 \( __PRUNE__ \) -prune -o -print 2>/dev/null | while IFS= read -r _p; do [ \"\$_p\" = \"\$WEBROOT\" ] && continue; _t=f; [ -d \"\$_p\" ] && _t=d; [ -L \"\$_p\" ] && _t=l; _m=\$(stat -c '%a %U:%G %s %Y' \"\$_p\" 2>/dev/null) || continue; printf '%s %s %s\\0' \"\$_t\" \"\$_m\" \"\${_p#\"\$WEBROOT\"/}\"; done; fi"
     sec webroot_dirs \
-      "find \"\$WEBROOT\" -maxdepth 6 \( __PRUNE_CODE__ \) -prune -o -type d \( __UPLOAD_DIRS__ \) -printf '%P\\n' | head -n 200"
+      "if [ \"\$_FP\" = 1 ]; then find \"\$WEBROOT\" -maxdepth 6 \( __PRUNE_CODE__ \) -prune -o -type d \( __UPLOAD_DIRS__ \) -printf '%P\\n' | head -n 200; else find \"\$WEBROOT\" -maxdepth 6 \( __PRUNE_CODE__ \) -prune -o -type d \( __UPLOAD_DIRS__ \) -print 2>/dev/null | while IFS= read -r _p; do printf '%s\\n' \"\${_p#\"\$WEBROOT\"/}\"; done | head -n 200; fi"
     sec webroot_dumps \
-      "find \"\$WEBROOT\" -maxdepth 6 \( __PRUNE_CODE__ \) -prune -o -type f -size +0 \( __DUMPS__ \) -printf '%P\\t%s\\t%u\\n' | head -n 200"
+      "if [ \"\$_FP\" = 1 ]; then find \"\$WEBROOT\" -maxdepth 6 \( __PRUNE_CODE__ \) -prune -o -type f -size +0 \( __DUMPS__ \) -printf '%P\\t%s\\t%u\\n' | head -n 200; else find \"\$WEBROOT\" -maxdepth 6 \( __PRUNE_CODE__ \) -prune -o -type f -size +0 \( __DUMPS__ \) -print 2>/dev/null | head -n 200 | while IFS= read -r _p; do _s=\$(stat -c '%s' \"\$_p\" 2>/dev/null) || continue; _u=\$(stat -c '%U' \"\$_p\" 2>/dev/null || echo unknown); printf '%s\\t%s\\t%s\\n' \"\${_p#\"\$WEBROOT\"/}\" \"\$_s\" \"\$_u\"; done; fi"
     sec webroot_vcs \
-      "find \"\$WEBROOT\" -maxdepth 6 \( -name vendor -o -name node_modules \) -prune -o -type d \( -name .git -o -name .svn -o -name .hg \) -prune -printf '%P\\n' | head -n 50"
+      "if [ \"\$_FP\" = 1 ]; then find \"\$WEBROOT\" -maxdepth 6 \( -name vendor -o -name node_modules \) -prune -o -type d \( -name .git -o -name .svn -o -name .hg \) -prune -printf '%P\\n' | head -n 50; else find \"\$WEBROOT\" -maxdepth 6 \( -name vendor -o -name node_modules \) -prune -o -type d \( -name .git -o -name .svn -o -name .hg \) -prune -print 2>/dev/null | while IFS= read -r _p; do printf '%s\\n' \"\${_p#\"\$WEBROOT\"/}\"; done | head -n 50; fi"
     sec webroot_diag \
       "cd \"\$WEBROOT\" && { find . -maxdepth 5 \( __PRUNE_CODE__ \) -prune -o -type f \( -iname 'adminer*.php' -o -iname 'phpinfo*.php' -o -name info.php -o -name i.php -o -name test.php \) -print; find . -maxdepth 5 \( __PRUNE_CODE__ \) -prune -o -type f -name '*.php' -size -512k -exec grep -lE 'phpinfo[[:space:]]*[(]' {} + 2>/dev/null; } | sort -u | head -n 50"
     sec webroot_shells \
       "find \"\$WEBROOT\" -maxdepth 8 -type f \( -name '*.php*' -o -name '*.phtml' -o -name '*.phar' -o -name '*.inc' \) -size -2048k -print0 | xargs -0 -r grep -HnE '(eval|assert|create_function|system|passthru|shell_exec|popen|proc_open|preg_replace|call_user_func)[[:space:]]*[(]|[$]_(REQUEST|POST|GET|COOKIE)[[][^]]*[]][[:space:]]*[(]' 2>/dev/null | grep -E '[$]_(REQUEST|POST|GET|COOKIE|SERVER)|base64_decode|gzinflate|gzuncompress|str_rot13' | cut -c1-400 | head -n 300"
     sec uploads_exec \
-      "find \"\$WEBROOT\" -maxdepth 8 \( __PRUNE_CODE__ \) -prune -o -type f \( -name '*.php*' -o -name '*.phtml' -o -name '*.phar' \) \( -path '*/uploads/*' -o -path '*/upload/*' -o -path '*/files/*' \) -printf '%P\\t%s\\t%T@\\n' | head -n 200"
+      "if [ \"\$_FP\" = 1 ]; then find \"\$WEBROOT\" -maxdepth 8 \( __PRUNE_CODE__ \) -prune -o -type f \( -name '*.php*' -o -name '*.phtml' -o -name '*.phar' \) \( -path '*/uploads/*' -o -path '*/upload/*' -o -path '*/files/*' \) -printf '%P\\t%s\\t%T@\\n' | head -n 200; else find \"\$WEBROOT\" -maxdepth 8 \( __PRUNE_CODE__ \) -prune -o -type f \( -name '*.php*' -o -name '*.phtml' -o -name '*.phar' \) \( -path '*/uploads/*' -o -path '*/upload/*' -o -path '*/files/*' \) -print 2>/dev/null | head -n 200 | while IFS= read -r _p; do _s=\$(stat -c '%s' \"\$_p\" 2>/dev/null) || continue; _t=\$(stat -c '%Y' \"\$_p\" 2>/dev/null || echo 0); printf '%s\\t%s\\t%s\\n' \"\${_p#\"\$WEBROOT\"/}\" \"\$_s\" \"\$_t\"; done; fi"
     sec wp_core_hashes \
       "find \"\$WEBROOT\" -maxdepth 4 -type f -path '*/wp-includes/version.php' | head -n 5 | while IFS= read -r v; do r=\${v%/wp-includes/version.php}; echo \"@@wp \$r\"; (cd \"\$r\" && { find wp-admin wp-includes -type f -name '*.php' -print0 | xargs -0 -r md5sum; md5sum ./*.php 2>/dev/null; }); done"
     sec prepend_files \

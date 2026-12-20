@@ -24,7 +24,7 @@ FORBIDDEN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("internal document code in rule sources", re.compile(r'sources=\([^)]*"(?:CAT|MET|MOD|SPEC|ВНЕ)\b')),
 )
 
-SCAN_ROOTS = ("src", "tests", "plugins", "skills")
+SCAN_ROOTS = ("src", "tests", "plugins", "skills", "feeds_builder")
 TEXT_SUFFIXES = {".py", ".yaml", ".yml", ".json", ".md", ".toml", ".sh", ".ps1"}
 
 

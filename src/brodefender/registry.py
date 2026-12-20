@@ -9,8 +9,10 @@ here: a record only remembers which project file held one (``password_source``).
 
 from __future__ import annotations
 
+import contextlib
 import os
 import re
+import uuid
 from datetime import date
 from pathlib import Path
 from typing import Literal
@@ -138,13 +140,19 @@ class Registry(BaseModel):
     def save(self) -> Path:
         p = self.path()
         p.parent.mkdir(parents=True, exist_ok=True)
+        if os.name == "posix":
+            with contextlib.suppress(OSError):
+                os.chmod(p.parent, 0o700)
         text = yaml.safe_dump(self.model_dump(mode="json"), allow_unicode=True, sort_keys=False)
-        tmp = p.with_suffix(".yaml.tmp")
+        tmp = p.with_name(f"{p.name}.{uuid.uuid4().hex}.tmp")
         header = tr(
             "# BroDefender: цели проверки. Пароли здесь не хранятся.\n",
             "# BroDefender: audit targets. Passwords are never stored here.\n",
         )
         tmp.write_text(header + text, encoding="utf-8")
+        if os.name == "posix":
+            with contextlib.suppress(OSError):
+                os.chmod(tmp, 0o600)
         tmp.replace(p)
         return p
 
@@ -172,8 +180,11 @@ class Registry(BaseModel):
                         "domains": rec.domains or t.domains,
                         "default": rec.default or t.default,
                         "name": t.name,
-                        **({"web_root": t.web_root, "web_root_by_user": True}
-                           if t.web_root_by_user and not rec.web_root_by_user else {}),
+                        **(
+                            {"web_root": t.web_root, "web_root_by_user": True}
+                            if t.web_root_by_user and not rec.web_root_by_user
+                            else {}
+                        ),
                     }
                 )
                 self.targets[i] = merged

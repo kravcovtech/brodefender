@@ -121,19 +121,70 @@ def _read_local_feed(url: str) -> Any:
         raise DataUnavailable(url, tr(f"ошибка чтения локального фида: {e}", f"failed to read local feed: {e}")) from e
 
 
-def fetch_feed_json(rel_path: str, fetcher: Fetcher | None = None, expected_sha256: str | None = None) -> Any:
-    """Fetch a JSON file from ``BRODEFENDER_FEED_URL`` (supports ``https://`` and ``file://``)."""
+def _fetch_raw_feed_json(rel_path: str, fetcher: Fetcher | None = None) -> tuple[str, Any]:
+    """Fetch a raw JSON document from ``BRODEFENDER_FEED_URL`` without manifest lookup."""
     url = f"{feed_base_url()}/{rel_path.lstrip('/')}"
     if url.startswith("file://"):
-        data = _read_local_feed(url)
-    else:
-        f = fetcher or default_fetcher()
-        data = f.get_json(url)
+        return url, _read_local_feed(url)
+    f = fetcher or default_fetcher()
+    return url, f.get_json(url)
+
+
+def fetch_manifest(fetcher: Fetcher | None = None, *, force: bool = False) -> dict[str, Any] | None:
+    """Load and cache ``manifest.json`` from ``BRODEFENDER_FEED_URL`` for SHA-256 verification."""
+    base = feed_base_url()
+    try:
+        got = load(
+            "upstream-manifest",
+            base,
+            lambda: _fetch_raw_feed_json("manifest.json", fetcher)[1],
+            TTL,
+            force,
+        )
+    except DataUnavailable:
+        if os.environ.get("BRODEFENDER_REQUIRE_MANIFEST") == "1":
+            raise
+        return None
+    return got.data if isinstance(got.data, dict) else None
+
+
+def fetch_feed_json(
+    rel_path: str,
+    fetcher: Fetcher | None = None,
+    expected_sha256: str | None = None,
+    *,
+    verify_manifest: bool = True,
+    force_manifest: bool = False,
+) -> Any:
+    """Fetch a JSON file from ``BRODEFENDER_FEED_URL`` (supports ``https://`` and ``file://``).
+
+    When ``expected_sha256`` is omitted and ``verify_manifest`` is True, automatically checks the
+    file's canonical SHA-256 against ``manifest.json`` whenever the mirror provides one.
+    """
+    clean_rel = rel_path.lstrip("/")
+    if expected_sha256 is None and verify_manifest and clean_rel != "manifest.json":
+        manifest = fetch_manifest(fetcher, force=force_manifest)
+        if manifest is not None:
+            files_map = manifest.get("files") if isinstance(manifest.get("files"), dict) else {}
+            entry = files_map.get(clean_rel)
+            if isinstance(entry, dict) and entry.get("sha256"):
+                expected_sha256 = str(entry["sha256"])
+            elif os.environ.get("BRODEFENDER_REQUIRE_MANIFEST") == "1":
+                raise DataUnavailable(
+                    clean_rel,
+                    tr(
+                        f"файл {clean_rel} отсутствует в manifest.json фида",
+                        f"{clean_rel} is missing from feed manifest.json",
+                    ),
+                )
+    url, data = _fetch_raw_feed_json(clean_rel, fetcher)
     if expected_sha256:
         canonical = json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
         digest = hashlib.sha256(canonical).hexdigest()
         if digest.lower() != expected_sha256.lower():
-            raise DataUnavailable(url, tr("контрольная сумма SHA-256 фида не совпала", "feed SHA-256 checksum mismatch"))
+            raise DataUnavailable(
+                url, tr("контрольная сумма SHA-256 фида не совпала", "feed SHA-256 checksum mismatch")
+            )
     return data
 
 
@@ -482,7 +533,7 @@ def fetch_product(product: str, fetcher: Fetcher | None = None, force: bool = Fa
     got = load(
         "upstream",
         product,
-        lambda: fetch_feed_json(f"upstream-{product}.json", f),
+        lambda: fetch_feed_json(f"upstream-{product}.json", f, force_manifest=force),
         TTL,
         force,
     )
@@ -503,7 +554,11 @@ def format_lines(judged: list[JudgedUpstream]) -> str:
         cves = ", ".join(x.cves[:3]) or x.id
         score = f" CVSS {x.cvss:.1f}" if x.cvss is not None else ""
         kev = " KEV" if j.kev else ""
-        fix = tr(f"исправлено в {j.fixed}", f"fixed in {j.fixed}") if j.fixed else tr("исправления нет", "no fix available")
+        fix = (
+            tr(f"исправлено в {j.fixed}", f"fixed in {j.fixed}")
+            if j.fixed
+            else tr("исправления нет", "no fix available")
+        )
         rows.append(f"{cves}{score}{kev}: {x.headline or x.title[:120]}; {fix}")
     if len(judged) > 15:
         rows.append(tr(f"… ещё {len(judged) - 15}", f"… {len(judged) - 15} more"))

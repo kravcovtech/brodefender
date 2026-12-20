@@ -26,29 +26,34 @@ jobs:
 
       - name: Install uv and Python dependencies
         uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
-      - run: uv sync --extra feeds --no-dev
+      - run: uv sync --frozen --extra feeds --no-dev
 
-      - name: Prepare CA bundle for BDU FSTEC (Russian Trusted Root CA)
+      - name: Prepare CA bundle for BDU FSTEC (pinned Russian Trusted Root CA)
         run: |
           uv run python -c "
-          import certifi, pathlib, urllib.request
+          import certifi, hashlib, pathlib, urllib.request
           base = pathlib.Path(certifi.where()).read_text(encoding='utf-8')
+          pinned = (
+              ('https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt', '936a43fea6e8e525bcc0f81acd9c3d21b4fc4b9b68acea7906d698005afc6504'),
+              ('https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt', 'f0ae589f36774f29ef3648f7984b08d42fcce6f1ffeeb6236d773daeb2744ea6'),
+          )
           extras = []
-          for u in (
-              'https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt',
-              'https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt',
-          ):
+          for u, expected_sha in pinned:
               try:
-                  pem = urllib.request.urlopen(u, timeout=20).read().decode('utf-8', 'ignore')
+                  raw = urllib.request.urlopen(u, timeout=20).read()
+                  actual_sha = hashlib.sha256(raw).hexdigest()
+                  if actual_sha != expected_sha:
+                      raise RuntimeError(f'CA SHA-256 mismatch for {u}: got {actual_sha}, expected {expected_sha}')
+                  pem = raw.decode('utf-8', 'ignore')
                   if 'BEGIN CERTIFICATE' in pem:
                       extras.append(pem)
               except Exception as e:
-                  print('[warn] CA fetch failed:', u, e)
+                  print('[warn] CA fetch/verify failed:', u, e)
           pathlib.Path('/tmp/bdu-ca.pem').write_text(base + '\n' + '\n'.join(extras), encoding='utf-8')
-          print('Prepared /tmp/bdu-ca.pem with', len(extras), 'extra CA certs')
+          print('Prepared /tmp/bdu-ca.pem with', len(extras), 'SHA-256-verified extra CA certs')
           "
 
-      - name: Build and sign BroDefender Threat Feed snapshots
+      - name: Build BroDefender Threat Feed snapshots and SHA-256 manifest
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           WORDFENCE_API_KEY: ${{ secrets.WORDFENCE_API_KEY }}

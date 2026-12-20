@@ -257,7 +257,9 @@ class WpCoreModified(IocRule):
 # ------------------------------------------------------------------ IOC-04 PHP configuration
 
 _PREPEND = re.compile(r"auto_(?:prepend|append)_file\]?\s*[=\s]\s*[\"']?([^\"'\s;]+)", re.I)
-_ADDTYPE = re.compile(r"\b(?:AddType|AddHandler)\s+(?:application/x-httpd-php\S*|php\S*-script|\S*php\S*)\s+(.+)$", re.I)
+_ADDTYPE = re.compile(
+    r"\b(?:AddType|AddHandler)\s+(?:application/x-httpd-php\S*|php\S*-script|\S*php\S*)\s+(.+)$", re.I
+)
 _SETHANDLER = re.compile(r"\bSetHandler\s+\S*php", re.I)
 _TMP = ("/tmp/", "/dev/shm/", "/var/tmp/")
 
@@ -286,7 +288,9 @@ class PhpConfigHijack(IocRule):
                 target = p.group(1)
                 if ref.allowed_prepend(target):
                     yield supp(
-                        self.meta, sf, "fp_guard",
+                        self.meta,
+                        sf,
+                        "fp_guard",
                         tr(f"{src}: штатный prepend {target}", f"{src}: allowlisted prepend {target}"),
                         path=src,
                     )

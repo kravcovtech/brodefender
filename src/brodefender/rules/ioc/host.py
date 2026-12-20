@@ -111,7 +111,9 @@ class ForeignSshKeys(IocRule):
                 _tag, user, mtime, path = line.split(" ", 3)
                 cur = (user, path) if user in service else None
                 if cur:
-                    keys[cur] = [f"mtime {datetime.fromtimestamp(int(mtime), UTC):%Y-%m-%d %H:%M}" if mtime.isdigit() else ""]
+                    keys[cur] = [
+                        f"mtime {datetime.fromtimestamp(int(mtime), UTC):%Y-%m-%d %H:%M}" if mtime.isdigit() else ""
+                    ]
             elif cur and line.strip():
                 keys[cur].append(line.strip()[:160])
         for (user, path), lines in keys.items():
@@ -180,7 +182,9 @@ class WebServerChildren(IocRule):
             kids = [table[k][2] for k in children.get(pid, [])]
             if kids and all(k in _ALLOWED_CHILD for k in kids):
                 yield supp(
-                    self.meta, sf, "fp_guard",
+                    self.meta,
+                    sf,
+                    "fp_guard",
                     tr(f"{comm} запускает {', '.join(kids)}", f"{comm} spawns {', '.join(kids)}"),
                     component=comm,
                 )
@@ -327,7 +331,9 @@ class OsPrivileges(IocRule):
                         "An account with root privileges under another username is a classic persistence backdoor.",
                     ),
                 )  # fmt: skip
-        pre = [ln.strip() for ln in sf.text("ld_preload").splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+        pre = [
+            ln.strip() for ln in sf.text("ld_preload").splitlines() if ln.strip() and not ln.lstrip().startswith("#")
+        ]
         if pre:
             yield incident(
                 self.meta, sf, ctx, path="/etc/ld.so.preload",
@@ -522,6 +528,9 @@ class RuntimeCrashes(IocRule):
         )  # fmt: skip
 
 
+_CONN_IP_RE = re.compile(r"(?:\[([0-9a-fA-F:]+)\]|(?<![\d.])(\d{1,3}(?:\.\d{1,3}){3})):\d+")
+
+
 @register
 class IocMatches(IocRule):
     meta = RuleMeta(
@@ -536,6 +545,7 @@ class IocMatches(IocRule):
         if sf.bundle is not None and hasattr(sf.bundle, "live_iocs"):
             all_iocs.extend(sf.bundle.live_iocs())
         ref = {i.value: i for i in all_iocs if i.type in ("ip", "domain")}
+        ip_ref = {i.value.lower(): i for i in all_iocs if i.type == "ip"}
         hits: list[str] = []
         confirmed_c2 = False
         for line in sf.text("ioc_hits").splitlines():
@@ -543,20 +553,31 @@ class IocMatches(IocRule):
             if len(parts) == 2 and parts[1].strip() in ref:
                 item = ref[parts[1].strip()]
                 ctx_text = tr_field(item, "context")
-                hits.append(tr(
-                    f"{parts[1].strip()}: {parts[0]} раз в access-логе — {ctx_text}",
-                    f"{parts[1].strip()}: {parts[0]} hits in access log — {ctx_text}",
-                ))
+                hits.append(
+                    tr(
+                        f"{parts[1].strip()}: {parts[0]} раз в access-логе — {ctx_text}",
+                        f"{parts[1].strip()}: {parts[0]} hits in access log — {ctx_text}",
+                    )
+                )
         for line in sf.text("conns").splitlines():
-            for v, item in ref.items():
-                if item.type == "ip" and re.search(rf"(?<![\d.]){re.escape(v)}:\d+", line):
-                    ctx_text = tr_field(item, "context")
-                    hits.append(tr(
-                        f"{v}: открытое соединение — {ctx_text}",
-                        f"{v}: active connection — {ctx_text}",
-                    ))
-                    if item.verified:
-                        confirmed_c2 = True
+            seen_line: set[str] = set()
+            for m in _CONN_IP_RE.finditer(line):
+                ip = (m.group(1) or m.group(2) or "").lower()
+                if not ip or ip in seen_line:
+                    continue
+                item = ip_ref.get(ip)
+                if item is None:
+                    continue
+                seen_line.add(ip)
+                ctx_text = tr_field(item, "context")
+                hits.append(
+                    tr(
+                        f"{item.value}: открытое соединение — {ctx_text}",
+                        f"{item.value}: active connection — {ctx_text}",
+                    )
+                )
+                if item.verified:
+                    confirmed_c2 = True
         if hits:
             yield incident(
                 self.meta, sf, ctx, likely=not confirmed_c2,

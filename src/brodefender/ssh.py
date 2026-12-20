@@ -11,13 +11,16 @@
   The owner's ``~/.ssh/known_hosts`` is never written.
 * Privilege escalation is ``sudo -n`` only: a sudo password is never asked for.
 
-``GUARD_SSH`` overrides the ssh binary, ``GUARD_SSH_CONFIG`` the client config file (tests).
+``BRODEFENDER_SSH`` (or legacy ``GUARD_SSH``) overrides the ssh binary, ``BRODEFENDER_SSH_CONFIG``
+(or legacy ``GUARD_SSH_CONFIG``) the client config file (tests).
 """
 
 from __future__ import annotations
 
+import contextlib
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -95,9 +98,7 @@ REASONS_EN: dict[ErrorKind, str] = {
         'icacls <key> /inheritance:r /grant:r "%USERNAME%:R"; Linux/macOS: chmod 600 <key>'
     ),
     "host_key_unknown": "host key not confirmed by owner — connection aborted",
-    "host_key_changed": (
-        "host key CHANGED compared to known_hosts — possible server spoofing, connection aborted"
-    ),
+    "host_key_changed": ("host key CHANGED compared to known_hosts — possible server spoofing, connection aborted"),
     "no_ssh": "OpenSSH client (ssh) not found",
     "other": "SSH error",
 }
@@ -152,11 +153,31 @@ class Connection(Protocol):
 
 
 _HOP = re.compile(r"^(?:(?P<user>[^@\s]+)@)?(?P<host>\[[^\]]+\]|[^:\s]+)(?::(?P<port>\d+))?$")
+_UNSAFE_SHELL_CHARS = re.compile(r"[;&|`$()<>'\"\r\n\\]")
+
+
+def _chmod_private(path: Path, mode: int) -> None:
+    """Restrict permissions on POSIX (no-op on Windows)."""
+    if os.name == "posix":
+        with contextlib.suppress(OSError):
+            os.chmod(path, mode)
+
+
+def _quote_kh_paths(files: list[str]) -> str:
+    """Format UserKnownHostsFile value so paths with spaces survive OpenSSH option parsing."""
+    return " ".join(f'"{f}"' if any(ch.isspace() for ch in f) else f for f in files)
+
+
+def _quote_proxy_cmd(parts: list[str]) -> str:
+    """Safely quote a ProxyCommand argv for the platform shell used by OpenSSH."""
+    if os.name == "nt":
+        return subprocess.list2cmdline(parts)
+    return shlex.join(parts)
 
 
 def ssh_binary() -> str:
-    if os.environ.get("GUARD_SSH"):
-        return os.environ["GUARD_SSH"]
+    if raw := (os.environ.get("BRODEFENDER_SSH") or os.environ.get("GUARD_SSH")):
+        return raw
     if sys.platform == "win32":
         system = Path(os.environ.get("SYSTEMROOT", r"C:\Windows")) / "System32" / "OpenSSH" / "ssh.exe"
         if system.is_file():
@@ -177,7 +198,7 @@ def keygen_binary() -> str:
 
 
 def config_file() -> Path | None:
-    raw = os.environ.get("GUARD_SSH_CONFIG")
+    raw = os.environ.get("BRODEFENDER_SSH_CONFIG") or os.environ.get("GUARD_SSH_CONFIG")
     return Path(raw) if raw else None
 
 
@@ -264,7 +285,7 @@ class OpenSsh:
     def _common(self, strict: str, known_hosts: list[str]) -> list[str]:
         return [
             "-o", "BatchMode=yes", "-o", f"ConnectTimeout={CONNECT_TIMEOUT}", "-o", f"StrictHostKeyChecking={strict}",
-            "-o", "UserKnownHostsFile=" + " ".join(known_hosts), "-T", *self._jump_args(),
+            "-o", "UserKnownHostsFile=" + _quote_kh_paths(known_hosts), "-T", *self._jump_args(),
         ]  # fmt: skip
 
     def jump(self) -> OpenSsh | None:
@@ -273,9 +294,16 @@ class OpenSsh:
         if spec.lower() == "none":
             return None
         hops = spec.split(",")
+        for h in hops:
+            if _UNSAFE_SHELL_CHARS.search(h):
+                raise SshFailure(
+                    "other", tr(f"недопустимые символы в ProxyJump: {h}", f"unsafe characters in ProxyJump: {h}")
+                )
         m = _HOP.match(hops[-1].removeprefix("ssh://"))
         if not m:
-            raise SshFailure("other", tr(f"ProxyJump не разобран: {hops[-1]}", f"failed to parse ProxyJump: {hops[-1]}"))
+            raise SshFailure(
+                "other", tr(f"ProxyJump не разобран: {hops[-1]}", f"failed to parse ProxyJump: {hops[-1]}")
+            )
         hop = OpenSsh(SshTarget(host=m["host"], user=m["user"], port=int(m["port"]) if m["port"] else None))
         hop._earlier = hops[:-1]
         return hop
@@ -288,18 +316,18 @@ class OpenSsh:
         hop = self.jump()
         if hop is None:
             return []
-        files = " ".join(self.known_hosts_files())
+        files = _quote_kh_paths(self.known_hosts_files())
         parts = [_fwd(ssh_binary())]
         cfg = config_file()
         if cfg:
             parts += ["-F", _fwd(cfg)]
         parts += ["-o", "BatchMode=yes", "-o", f"ConnectTimeout={CONNECT_TIMEOUT}", "-o", "StrictHostKeyChecking=yes"]
-        parts += ["-o", f'"UserKnownHostsFile={files}"']
+        parts += ["-o", f"UserKnownHostsFile={files}"]
         if hop._earlier:
             parts += ["-J", ",".join(hop._earlier)]
         parts += [a for a in hop.dest() if a != "-F" and a != _fwd(cfg or "")]
         parts += ["-W", "[%h]:%p"]
-        return ["-o", "ProxyCommand=" + " ".join(parts)]
+        return ["-o", "ProxyCommand=" + _quote_proxy_cmd(parts)]
 
     def check_host_key(self) -> None:
         """Return when the host key is known; raise HostKeyUnknown / SshFailure otherwise. Sends no credentials."""
@@ -364,11 +392,59 @@ def trust_host_keys(keys: list[HostKey]) -> None:
     """Append confirmed keys to Guard's own known_hosts (never to the owner's file)."""
     path = guard_known_hosts()
     path.parent.mkdir(parents=True, exist_ok=True)
+    _chmod_private(path.parent, 0o700)
     existing = set(path.read_text(encoding="utf-8").splitlines()) if path.is_file() else set()
     new = [k.line for k in keys if k.line not in existing]
     if new:
         with path.open("a", encoding="utf-8", newline="\n") as f:
             f.writelines(line + "\n" for line in new)
+        _chmod_private(path, 0o600)
+
+
+def forget_host_key(target: SshTarget) -> bool:
+    """Remove matching host key lines for *target* from BroDefender's own known_hosts."""
+    path = guard_known_hosts()
+    if not path.is_file():
+        return False
+    names: set[str] = set()
+
+    def _add_host(host: str, port: int | None) -> None:
+        h = host.strip().lower()
+        if not h:
+            return
+        if port and port != 22:
+            names.add(f"[{h}]:{port}")
+        else:
+            names.add(h)
+            names.add(f"[{h}]:22")
+
+    _add_host(target.host, target.port)
+    try:
+        r_host, r_port, _r_user = OpenSsh(target).endpoint()
+        _add_host(r_host, r_port)
+    except SshFailure:
+        pass
+
+    lines = path.read_text(encoding="utf-8").splitlines()
+    kept: list[str] = []
+    removed = False
+    for line in lines:
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            kept.append(line)
+            continue
+        first_field = stripped.split(None, 1)[0]
+        hosts_in_line = {h.lower() for h in first_field.split(",")}
+        if hosts_in_line & names:
+            removed = True
+            continue
+        kept.append(line)
+    if removed:
+        tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
+        tmp.write_text(("\n".join(kept) + "\n") if kept else "", encoding="utf-8", newline="\n")
+        _chmod_private(tmp, 0o600)
+        tmp.replace(path)
+    return removed
 
 
 # ------------------------------------------------------------------ password (asyncssh)

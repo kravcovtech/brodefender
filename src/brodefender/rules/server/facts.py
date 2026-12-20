@@ -387,7 +387,12 @@ class ServerFacts:
         if st == "missing" and self.as_root:
             return "open", []  # root sees no nft/iptables tools: nothing filters on the host
         if st == "missing":
-            return "unknown", [tr("инструменты firewall не найдены у пользователя без root", "firewall tools not found for non-root user")]
+            return "unknown", [
+                tr(
+                    "инструменты firewall не найдены у пользователя без root",
+                    "firewall tools not found for non-root user",
+                )
+            ]
         if st not in ("ok", "truncated"):
             return "unknown", [tr(f"правила firewall не прочитаны ({st})", f"firewall rules could not be read ({st})")]
         return firewall.verdict(self.text("firewall"), port)
@@ -445,7 +450,9 @@ def need(meta: RuleMeta, sf: ServerFacts, *sections: str) -> CoverageItem | None
         if st in ("ok", "truncated"):
             continue
         reason = {
-            "denied": tr("нет прав: нужен root или sudo без пароля", "permission denied: root or passwordless sudo required"),
+            "denied": tr(
+                "нет прав: нужен root или sudo без пароля", "permission denied: root or passwordless sudo required"
+            ),
             "timeout": tr("таймаут команды", "command timed out"),
             "missing": tr("команды нет на сервере", "command not found on server"),
             "absent": tr("сборщик не вернул секцию", "collector did not return section"),

@@ -147,7 +147,9 @@ class WebClient:
         parts = urlsplit(url)
         target = (parts.hostname or "").lower()
         if not self.take(target):
-            return Resp(method, url, 0, error=tr("исчерпан лимит запросов на домен", "request budget for domain exhausted"))
+            return Resp(
+                method, url, 0, error=tr("исчерпан лимит запросов на домен", "request budget for domain exhausted")
+            )
         scheme = parts.scheme
         port = parts.port or (443 if scheme == "https" else 80)
         ip, real_port = self.resolve(target, port)

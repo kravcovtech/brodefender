@@ -164,41 +164,43 @@ async def audit(
             )
         facts: dict = {}
         server_coverage: list[CoverageItem] = []
-        if access.conn is not None and scope in ("all", "server"):
-            web_root = access.target.web_root if access.target else None
-            try:
-                strict = bool(access.target and access.target.web_root_by_user)
-                data = await collector.collect(access.conn, access.privilege, web_root, strict=strict)
-            except ssh.SshFailure as e:
-                server_coverage = collector.coverage(None, web_root, e.reason())
-            else:
-                facts["server"] = data
-                if data.web_root_source == "app" and data.web_root:  # the docs root was not the site (pilot 9.2)
-                    web_root = None  # remembered below like a root found in nginx
-                root = web_root or data.web_root
-                if root:
-                    facts["server_stack"] = stack.detect(collector.RemoteSource(data, root))
-                if access.target and not web_root and data.web_root:
-                    access.target = remember_web_root(access.target, data.web_root)
-                server_coverage = collector.coverage(data, web_root)
-                facts["db_probe"] = await dbclient.probe_grants(access.conn, data, root, masker)
-                facts["cms_state"] = await dbclient.cms_state(access.conn, data, root, masker)
-                if access.target is not None:
-                    facts["reach"] = await netcheck.probe(access.target.ssh, data)
-        bundle = None
-        if scope != "external":
-            bundle = await anyio.to_thread.run_sync(load_bundle)
-            facts["vulndata"] = bundle
-        the_target = access.target or decision.target
-        if scope in ("all", "external"):
-            if the_target is None:
-                facts["external_note"] = tr(
-                    "цель не определена — проверяются только домены цели, а их неоткуда взять",
-                    "target is not defined — only target domains are checked, and none are known",
-                )
-            else:
-                facts["external"] = await anyio.to_thread.run_sync(lambda: prepare_external(path, facts, the_target))
         try:
+            if access.conn is not None and scope in ("all", "server"):
+                web_root = access.target.web_root if access.target else None
+                try:
+                    strict = bool(access.target and access.target.web_root_by_user)
+                    data = await collector.collect(access.conn, access.privilege, web_root, strict=strict)
+                except ssh.SshFailure as e:
+                    server_coverage = collector.coverage(None, web_root, e.reason())
+                else:
+                    facts["server"] = data
+                    if data.web_root_source == "app" and data.web_root:  # the docs root was not the site (pilot 9.2)
+                        web_root = None  # remembered below like a root found in nginx
+                    root = web_root or data.web_root
+                    if root:
+                        facts["server_stack"] = stack.detect(collector.RemoteSource(data, root))
+                    if access.target and not web_root and data.web_root:
+                        access.target = remember_web_root(access.target, data.web_root)
+                    server_coverage = collector.coverage(data, web_root)
+                    facts["db_probe"] = await dbclient.probe_grants(access.conn, data, root, masker)
+                    facts["cms_state"] = await dbclient.cms_state(access.conn, data, root, masker)
+                    if access.target is not None:
+                        facts["reach"] = await netcheck.probe(access.target.ssh, data)
+            bundle = None
+            if scope != "external":
+                bundle = await anyio.to_thread.run_sync(load_bundle)
+                facts["vulndata"] = bundle
+            the_target = access.target or decision.target
+            if scope in ("all", "external"):
+                if the_target is None:
+                    facts["external_note"] = tr(
+                        "цель не определена — проверяются только домены цели, а их неоткуда взять",
+                        "target is not defined — only target domains are checked, and none are known",
+                    )
+                else:
+                    facts["external"] = await anyio.to_thread.run_sync(
+                        lambda: prepare_external(path, facts, the_target)
+                    )
             result = await anyio.to_thread.run_sync(
                 lambda: run_audit(
                     path,
@@ -261,9 +263,7 @@ def _form_check_schema() -> type[_FormCheck]:
     )
 
 
-async def _ask_form_check(
-    ask_form: bool, ctx: Context, lang: Lang | None = None
-) -> NeedInput | Elicit[_FormCheck]:
+async def _ask_form_check(ask_form: bool, ctx: Context, lang: Lang | None = None) -> NeedInput | Elicit[_FormCheck]:
     with use_lang(lang):
         if not ask_form:
             return NeedInput(fields={}, message="skipped")
@@ -570,6 +570,7 @@ async def targets(
             return ToolResult(status="ok", message=rec.describe(), data={"target": data})
         reg.forget(project, rec.name)
         reg.save()
+        ssh.forget_host_key(rec.ssh)
         return ToolResult(
             status="ok",
             message=tr(

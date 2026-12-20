@@ -505,4 +505,3 @@ def test_kernel_packages_go_to_coverage_not_to_osv(tmp_path: Path) -> None:
 
     assert all(_KERNEL.match(n) for n in ("linux", "linux-signed-hwe-6.8", "linux-meta", "kernel", "kernel-core"))
     assert not any(_KERNEL.match(n) for n in ("linux-firmware", "linux-base", "util-linux", "nginx"))
-

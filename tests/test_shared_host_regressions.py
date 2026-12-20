@@ -113,6 +113,8 @@ def test_a_neighbour_site_is_not_a_project_domain() -> None:
     c = with_nginx(load("ubuntu-clean-root"), PANEL + SHARED)
     c.web_root = None  # the collector could not choose between the nginx roots
     names, others = server_names({"server": c, "target": target().model_copy(update={"web_root": None})})
-    assert names == [] and "neighbor.example.net" in others  # two sites proxy locally: none is taken without the project
+    assert (
+        names == [] and "neighbor.example.net" in others
+    )  # two sites proxy locally: none is taken without the project
     kt = target().model_copy(update={"web_root": "/var/www/www-root/data/www/shop.example.org"})
     assert server_names({"server": c, "target": kt})[0] == [["shop.example.org", "www.shop.example.org"]]

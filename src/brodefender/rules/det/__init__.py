@@ -251,10 +251,12 @@ class RuntimeCrashVisibility(DetRule):
                 if m.group(2).lower() in ("error", "alert"):
                     issues.append(f"{m.group(1)}: log_level = {m.group(2)}")
             if sf.pools and not re.search(r"catch_workers_output\s*=\s*yes", fpm, re.I):
-                issues.append(tr(
-                    "пулы FPM: catch_workers_output не включён (вывод воркеров теряется)",
-                    "FPM pools: catch_workers_output is not enabled (worker output is discarded)",
-                ))
+                issues.append(
+                    tr(
+                        "пулы FPM: catch_workers_output не включён (вывод воркеров теряется)",
+                        "FPM pools: catch_workers_output is not enabled (worker output is discarded)",
+                    )
+                )
         if not issues:
             return
         yield finding(
@@ -390,9 +392,13 @@ class WafDetectionOnly(DetRule):
             age = (time.time() - int(parts[1])) / 86400
             if age < 14:
                 yield supp(
-                    self.meta, sf, "fp_guard",
-                    tr(f"{parts[0]}: DetectionOnly {age:.0f} дн. — период настройки",
-                       f"{parts[0]}: DetectionOnly for {age:.0f} days — tuning period"),
+                    self.meta,
+                    sf,
+                    "fp_guard",
+                    tr(
+                        f"{parts[0]}: DetectionOnly {age:.0f} дн. — период настройки",
+                        f"{parts[0]}: DetectionOnly for {age:.0f} days — tuning period",
+                    ),
                 )
                 continue
             yield finding(
@@ -440,7 +446,10 @@ class NoFileIntegrity(DetRule):
         if not sf.as_root and not watched:
             yield not_checked(
                 self.meta,
-                tr("без root конфигурация Wazuh/AIDE не читается", "Wazuh/AIDE configuration cannot be read without root"),
+                tr(
+                    "без root конфигурация Wazuh/AIDE не читается",
+                    "Wazuh/AIDE configuration cannot be read without root",
+                ),
             )
             return
         yield finding(
@@ -599,8 +608,13 @@ class NoLoginLimits(DetRule):
             return
         if any(p in inv_text for p in APP_THROTTLE) or running(sf, "crowdsec"):
             yield supp(
-                self.meta, sf, "fp_guard",
-                tr("ограничение входа есть в плагине CMS или CrowdSec", "login rate limiting is handled by a CMS plugin or CrowdSec"),
+                self.meta,
+                sf,
+                "fp_guard",
+                tr(
+                    "ограничение входа есть в плагине CMS или CrowdSec",
+                    "login rate limiting is handled by a CMS plugin or CrowdSec",
+                ),
             )
             return
         if cov := need(self.meta, sf, "nginx"):

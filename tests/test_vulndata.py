@@ -338,6 +338,8 @@ def test_osv_endless_paging_is_capped_and_reported(monkeypatch: pytest.MonkeyPat
         return httpx.Response(200, json={"vulns": [{"id": f"X-{len(pages) + 1}"}], "next_page_token": "t"})
 
     client = osv.OsvClient(Fetcher(httpx.MockTransport(handler)))
-    found, _as_of, _notes = client.ids([osv.Package("Ubuntu:24.04:LTS", "big", "1"), osv.Package("Ubuntu:24.04:LTS", "small", "1")])
+    found, _as_of, _notes = client.ids(
+        [osv.Package("Ubuntu:24.04:LTS", "big", "1"), osv.Package("Ubuntu:24.04:LTS", "small", "1")]
+    )
     assert len(pages) == osv.MAX_PAGES and client.oversized == {"big"}
     assert [p.name for p in found] == ["small"]  # a partial list is never cached or reported as checked

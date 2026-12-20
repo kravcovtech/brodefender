@@ -301,7 +301,9 @@ class NextMiddlewareBypass(Rule):
             return
         if all(_clears_header(s.block or []) for s in proxies):
             yield server_suppressed(
-                self.meta, sf, "fp_guard",
+                self.meta,
+                sf,
+                "fp_guard",
                 tr("nginx очищает x-middleware-subrequest", "nginx strips x-middleware-subrequest"),
                 component="next",
             )

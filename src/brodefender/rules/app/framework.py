@@ -115,10 +115,12 @@ def debug_settings(sf: ServerFacts, st: Stack) -> list[tuple[str, Setting]]:
         if cached is not None:
             m = re.search(r"'app'\s*=>\s*(?:array\s*\(|\[).*?'debug'\s*=>\s*(true|false)", cached, re.S)
             if m and m.group(1) == "true":
-                out.append((
-                    tr("APP_DEBUG (кэш конфигурации)", "APP_DEBUG (cached config)"),
-                    Setting("true", fs.path("bootstrap/cache/config.php"), "'debug' => true"),
-                ))
+                out.append(
+                    (
+                        tr("APP_DEBUG (кэш конфигурации)", "APP_DEBUG (cached config)"),
+                        Setting("true", fs.path("bootstrap/cache/config.php"), "'debug' => true"),
+                    )
+                )
             return out
         s = _env_setting(sf, fs, "APP_DEBUG", (".env",))
         if s and (s.value or "").lower() in _TRUE:
@@ -136,10 +138,12 @@ def debug_settings(sf: ServerFacts, st: Stack) -> list[tuple[str, Setting]]:
         if dbg and (dbg.value or "").lower() in _TRUE:
             out.append(("APP_DEBUG", dbg))
         elif env and env.value == "dev" and not (dbg and (dbg.value or "").lower() in ("0", "false")):
-            out.append((
-                tr("APP_ENV=dev (отладка включена по умолчанию)", "APP_ENV=dev (debug enabled by default)"),
-                env,
-            ))
+            out.append(
+                (
+                    tr("APP_ENV=dev (отладка включена по умолчанию)", "APP_ENV=dev (debug enabled by default)"),
+                    env,
+                )
+            )
     elif st.name == "yii":
         for rel in ("web/index.php", "frontend/web/index.php", "backend/web/index.php", "index.php"):
             text = fs.text(rel)
@@ -160,13 +164,15 @@ def debug_settings(sf: ServerFacts, st: Stack) -> list[tuple[str, Setting]]:
         if text is not None:
             dbg, disp = _php_define(text, "WP_DEBUG"), _php_define(text, "WP_DEBUG_DISPLAY")
             if dbg and dbg[0] == "true" and not (disp and disp[0] == "false"):
-                out.append((
-                    tr(
-                        "WP_DEBUG при выводе ошибок на страницу (WP_DEBUG_DISPLAY не false)",
-                        "WP_DEBUG with on-screen error display (WP_DEBUG_DISPLAY is not false)",
-                    ),
-                    Setting("true", fs.path("wp-config.php"), dbg[1]),
-                ))
+                out.append(
+                    (
+                        tr(
+                            "WP_DEBUG при выводе ошибок на страницу (WP_DEBUG_DISPLAY не false)",
+                            "WP_DEBUG with on-screen error display (WP_DEBUG_DISPLAY is not false)",
+                        ),
+                        Setting("true", fs.path("wp-config.php"), dbg[1]),
+                    )
+                )
     elif st.name == "bitrix":
         text = fs.text("bitrix/.settings.php")
         if text is not None:
@@ -261,7 +267,10 @@ def staging_open(sf: ServerFacts) -> tuple[bool | None, str]:
     closed = [_restricted(s) for s, _r in sites]
     if all(closed):
         return False, "; ".join(c for c in closed if c)
-    return True, tr("в nginx нет basic-auth и allow-list для сайта", "no basic-auth or IP allow-list configured in nginx for the site")
+    return True, tr(
+        "в nginx нет basic-auth и allow-list для сайта",
+        "no basic-auth or IP allow-list configured in nginx for the site",
+    )
 
 
 def _stacks(ctx: AuditContext) -> list[Stack]:
@@ -347,7 +356,9 @@ class DebugInProd(_ServerConfigRule):
                 open_, why = staging_open(sf)
                 if open_ is False:
                     yield suppressed(
-                        self.meta, sf, "fp_guard",
+                        self.meta,
+                        sf,
+                        "fp_guard",
                         tr(f"staging закрыт: {why}", f"staging restricted: {why}"),
                         path=hits[0][1].source,
                     )
@@ -607,7 +618,9 @@ class DjangoAllowedHosts(_ServerConfigRule):
                 yield suppressed(self.meta, sf, "fp_guard", fixed, path=hosts.source)
                 continue
             if sf.env == "staging" and staging_open(sf)[0] is False:
-                yield suppressed(self.meta, sf, "fp_guard", tr("staging закрыт", "staging restricted"), path=hosts.source)
+                yield suppressed(
+                    self.meta, sf, "fp_guard", tr("staging закрыт", "staging restricted"), path=hosts.source
+                )
                 continue
             yield finding(
                 self.meta, sf,

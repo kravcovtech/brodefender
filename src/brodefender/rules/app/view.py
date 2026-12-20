@@ -21,6 +21,8 @@ LOCAL_NOTE = "по локальной копии"
 
 def local_note() -> str:
     return tr(LOCAL_NOTE, "from local copy")
+
+
 READ_LIMIT = 16 * 1024 * 1024
 LOCAL_DEPTH = 4
 # Not deployed code: dependencies, build output, test fixtures.
@@ -151,13 +153,21 @@ def _server_inventory(c: Collected) -> tuple[bool, cms.Inventory, str | None]:
     """(server files usable, CMS inventory, problem). Usable = the web root was read on the server."""
     tree = c.sections.get("webroot_tree")
     if not c.web_root or tree is None or tree.status not in ("ok", "truncated"):
-        return False, cms.Inventory(), tr("каталог сайта на сервере не прочитан", "site directory on the server was not read")
+        return (
+            False,
+            cms.Inventory(),
+            tr("каталог сайта на сервере не прочитан", "site directory on the server was not read"),
+        )
     sec = c.sections.get("cms_components")
     if sec is None or sec.status not in ("ok", "truncated"):
         status = sec.status if sec else tr("нет секции", "missing section")
-        return True, cms.Inventory(), tr(
-            f"файлы CMS на сервере не прочитаны ({status})",
-            f"CMS files on the server were not read ({status})",
+        return (
+            True,
+            cms.Inventory(),
+            tr(
+                f"файлы CMS на сервере не прочитаны ({status})",
+                f"CMS files on the server were not read ({status})",
+            ),
         )
     return True, cms.parse(sec.text), None
 

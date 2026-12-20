@@ -1,6 +1,6 @@
 [project]
 name = "brodefender"
-version = "1.0.0"
+version = "1.1.0"
 description = "Read-only cross-IDE security audit MCP server and skill for projects, servers and websites"
 readme = "README.md"
 license = "MIT"
@@ -36,6 +36,7 @@ Changelog = "https://github.com/kravcovtech/brodefender/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 feeds = [
+    "defusedxml>=0.7.1",
     "openpyxl>=3.1",
 ]
 
@@ -45,6 +46,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "defusedxml>=0.7.1",
     "jsonschema>=4.26.0",
     "openpyxl>=3.1",
     "pytest>=9.2.0",

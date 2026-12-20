@@ -44,7 +44,10 @@ class VulnerablePhp(ServerRule):
 
     def check(self, sf: ServerFacts) -> Iterable[Outcome]:
         yield from package_findings(
-            self, sf, ("php",), tr("Уязвимый PHP", "Vulnerable PHP"),
+            self,
+            sf,
+            ("php",),
+            tr("Уязвимый PHP", "Vulnerable PHP"),
             extra_steps=lambda i: _stopgap_steps(sf, i),
             extra_cves=lambda cves: _stopgap_steps_for_cves(sf, cves, distro_only=False),
         )
@@ -314,7 +317,10 @@ class DangerousPoolSetting(ServerRule):
                     self.meta,
                     sf,
                     "fp_guard",
-                    tr("display_errors включён на staging (С7 п. 10)", "display_errors is enabled on staging (S7 item 10)"),
+                    tr(
+                        "display_errors включён на staging (С7 п. 10)",
+                        "display_errors is enabled on staging (S7 item 10)",
+                    ),
                     path=pool.file,
                 )
             elif stacks & set(_SELF_HANDLING):
@@ -557,7 +563,9 @@ def _open_to(sf: ServerFacts, binary: FpmBinary) -> tuple[list[_Open], list[str]
     table = refdata.php_mitigations()
     branch = _branch(binary.version)
     if branch is None:
-        return [], [tr(f"{binary.path}: версия PHP не определена", f"{binary.path}: PHP version could not be determined")]
+        return [], [
+            tr(f"{binary.path}: версия PHP не определена", f"{binary.path}: PHP version could not be determined")
+        ]
     origin = _php_origin(sf, branch)
     if origin == "distro":
         a = vulns.analyse(sf)

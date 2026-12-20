@@ -300,9 +300,12 @@ class OsvClient:
                 if v.score is None:
                     found = [scores[c] for c in v.cves if c in scores]
                     if found:
-                        v.score, v.score_source = max(found), tr(
-                            "CVSS:3.x (запись CVE в OSV)",
-                            "CVSS:3.x (CVE record in OSV)",
+                        v.score, v.score_source = (
+                            max(found),
+                            tr(
+                                "CVSS:3.x (запись CVE в OSV)",
+                                "CVSS:3.x (CVE record in OSV)",
+                            ),
                         )
 
 

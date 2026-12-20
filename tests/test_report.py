@@ -136,7 +136,9 @@ def test_narrower_run_does_not_claim_fixed(tmp_path: Path) -> None:
     server_audit(tmp_path, "ubuntu-dirty-root")
     code_only = run_audit(tmp_path, "code")  # server not looked at: nothing of it is «fixed»
     assert code_only.changes and not code_only.changes.fixed and code_only.changes.not_rechecked
-    other = run_audit(tmp_path, "server", target=target(host="203.0.113.99"), facts={"server": load("ubuntu-clean-root")})
+    other = run_audit(
+        tmp_path, "server", target=target(host="203.0.113.99"), facts={"server": load("ubuntu-clean-root")}
+    )
     assert other.changes and not other.changes.fixed  # another server is not the same place
 
 
@@ -213,9 +215,13 @@ async def test_tools_diff_accept_targets(tmp_path: Path) -> None:
         assert bad["status"] == "error"
         t = (await c.call_tool("targets", {"project_path": str(tmp_path)})).structured_content
         assert t["status"] == "ok" and [x["name"] for x in t["data"]["targets"]] == ["srv"], t
-        s = (await c.call_tool("targets", {"action": "show", "name": "srv", "project_path": str(tmp_path)})).structured_content
+        s = (
+            await c.call_tool("targets", {"action": "show", "name": "srv", "project_path": str(tmp_path)})
+        ).structured_content
         assert s["data"]["target"]["ssh"]["host"] == "203.0.113.20"
-        f = (await c.call_tool("targets", {"action": "forget", "name": "srv", "project_path": str(tmp_path)})).structured_content
+        f = (
+            await c.call_tool("targets", {"action": "forget", "name": "srv", "project_path": str(tmp_path)})
+        ).structured_content
         assert f["status"] == "ok" and Registry.load().for_project(tmp_path) == []
         none = (await c.call_tool("audit_diff", {"project_path": str(tmp_path / "missing")})).structured_content
         assert none["status"] == "need_input"

@@ -185,7 +185,9 @@ def test_redirect_only_site() -> None:
 def test_prepare_from_server_names(tmp_path: Path) -> None:
     (tmp_path / ".env").write_text("APP_URL=https://foreign.test\n", encoding="utf-8")
     facts = {"server": load("ubuntu-clean-root")}
-    ext = prepare(tmp_path, facts, target(), client(well_configured(ok)), resolver=lambda d: ["198.51.100.9"], ip="203.0.113.5")
+    ext = prepare(
+        tmp_path, facts, target(), client(well_configured(ok)), resolver=lambda d: ["198.51.100.9"], ip="203.0.113.5"
+    )
     ext.tls = NoTls
     assert [s.domain for s in ext.sites] == ["site.test", "www.site.test"]
     assert [s.domain for s in ext.probe_sites()] == ["site.test"]

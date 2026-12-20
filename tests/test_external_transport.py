@@ -179,7 +179,9 @@ def test_ext11_short_expiry_and_renewal(tmp_path: Path) -> None:
     run = run_with(tmp_path, HOME_ONLY, tls=tls_with(soon(5, "Sectigo")))
     assert not rule(run, "EXT-11")  # paid certificate, renewal unknown without the server
     c = copy.deepcopy(load("ubuntu-clean-root"))
-    c.sections["timers"] = Section("timers", rc=0, out=b"Thu 2026-11-06 00:00 certbot.timer certbot.service\n", as_root=True)
+    c.sections["timers"] = Section(
+        "timers", rc=0, out=b"Thu 2026-11-06 00:00 certbot.timer certbot.service\n", as_root=True
+    )
     run = run_with(tmp_path, HOME_ONLY, tls=tls_with(soon(5)), server=c)
     assert not rule(run, "EXT-11") and any(s.rule_id == "EXT-11" for s in run.suppressed)
 

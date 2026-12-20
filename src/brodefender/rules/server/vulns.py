@@ -110,7 +110,9 @@ class PkgAnalysis:
 
 # Kernel source/binary packages: thousands of OSV records (Ubuntu «linux» — 30–60 s per page, pilot 9.2), mostly local
 # privilege escalation; an audit of a web server checks that kernel updates are applied, not CVE by CVE.
-_KERNEL = re.compile(r"^(?:linux(?:-(?:signed|meta|image|headers|modules|hwe|lowlatency|aws|azure|gcp|oracle|kvm|generic|lts)\S*)?|kernel(?:-\S+)?)$")
+_KERNEL = re.compile(
+    r"^(?:linux(?:-(?:signed|meta|image|headers|modules|hwe|lowlatency|aws|azure|gcp|oracle|kvm|generic|lts)\S*)?|kernel(?:-\S+)?)$"
+)
 KERNEL_NOTE = ("ядро Linux: CVE ядра по OSV не сверяются (тысячи записей); проверьте, что обновления ядра "
                "установлены и сервер перезагружен на новое ядро (`uname -r` = последняя установленная версия)")  # fmt: skip
 KERNEL_NOTE_EN = ("Linux kernel: kernel CVEs are not matched via OSV (thousands of records); verify that kernel "

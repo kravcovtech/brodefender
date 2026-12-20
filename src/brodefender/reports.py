@@ -5,17 +5,27 @@ Everything written goes through the run's :class:`Masker` and its fail-closed ga
 
 from __future__ import annotations
 
+import contextlib
 import json
+import os
 import subprocess
 from collections.abc import Iterable
 from pathlib import Path
 
+from brodefender.apps.leaks import SAFE_GIT
 from brodefender.history import Changes, is_active
 from brodefender.i18n import Lang, resolve_lang, t, tr, use_lang
 from brodefender.masking import Masker
 from brodefender.models import AuditRun, Confidence, Finding, Priority, is_readiness
 
 REPORTS_DIR = Path(".brodefender") / "reports"
+
+
+def _chmod_private(path: Path, mode: int) -> None:
+    if os.name == "posix":
+        with contextlib.suppress(OSError):
+            os.chmod(path, mode)
+
 
 PRIORITY_TITLES = {
     Priority.P0: "P0 — исправить сегодня",
@@ -31,6 +41,9 @@ def write_run(run: AuditRun, masker: Masker, changes: Changes | None = None, *, 
         project = Path(run.project_path)
         out = _unique_dir(project / REPORTS_DIR / run.run_id)
         out.mkdir(parents=True)
+        _chmod_private(project / ".brodefender", 0o700)
+        _chmod_private(project / REPORTS_DIR, 0o700)
+        _chmod_private(out, 0o700)
         _exclude_from_git(project)
 
         files = {
@@ -41,7 +54,9 @@ def write_run(run: AuditRun, masker: Masker, changes: Changes | None = None, *, 
         for name, text in files.items():
             masker.assert_clean(text, name)  # raises before anything leaky touches the disk
         for name, text in files.items():
-            (out / name).write_text(text + "\n", encoding="utf-8", newline="\n")
+            dest = out / name
+            dest.write_text(text + "\n", encoding="utf-8", newline="\n")
+            _chmod_private(dest, 0o600)
         return out
 
 
@@ -323,16 +338,52 @@ def _unique_dir(base: Path) -> Path:
     return candidate
 
 
+def _resolve_git_dir(project: Path) -> Path | None:
+    """Resolve the real .git directory for regular repos, worktrees, and submodules."""
+    dot_git = project / ".git"
+    if dot_git.is_dir():
+        return dot_git
+    if dot_git.is_file():
+        try:
+            first = dot_git.read_text(encoding="utf-8", errors="replace").splitlines()[0].strip()
+        except (OSError, IndexError):
+            return None
+        if first.lower().startswith("gitdir:"):
+            raw = first.split(":", 1)[1].strip()
+            resolved = (project / raw).resolve() if not Path(raw).is_absolute() else Path(raw).resolve()
+            commondir = resolved / "commondir"
+            if commondir.is_file():
+                try:
+                    rel_common = commondir.read_text(encoding="utf-8", errors="replace").strip()
+                    common = (resolved / rel_common).resolve()
+                    if common.is_dir():
+                        return common
+                except OSError:
+                    pass
+            return resolved if resolved.is_dir() else None
+    return None
+
+
 def _exclude_from_git(project: Path) -> None:
     """Add .brodefender/ to .git/info/exclude (local, never committed) unless git already ignores it."""
-    git_dir = project / ".git"
-    if not git_dir.is_dir():
+    git_dir = _resolve_git_dir(project)
+    if git_dir is None:
         return
+    env = {
+        **os.environ,
+        "GIT_TERMINAL_PROMPT": "0",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_EXTERNAL_DIFF": "",
+    }
+    env.pop("GIT_DIR", None)
     try:
-        ignored = subprocess.run(  # noqa: S603 — fixed argv, no shell
-            ["git", "-C", str(project), "check-ignore", "-q", ".brodefender/"],  # noqa: S607
+        ignored = subprocess.run(  # noqa: S603 — fixed SAFE_GIT argv, no shell, no hooks/fsmonitor
+            [*SAFE_GIT, "-C", str(project), "check-ignore", "-q", ".brodefender/"],
             capture_output=True,
             timeout=10,
+            env=env,
+            stdin=subprocess.DEVNULL,
             check=False,
         )
         if ignored.returncode == 0:

@@ -129,7 +129,9 @@ def project_scenarios(work: Path) -> list[Result]:
         src = apps.PROJECTS / name
         dst = work / f"project-{name}"
         shutil.copytree(src, dst)
-        run, d, s = _run(work, f"project-{name}", lambda p, dst=dst, b=bundle: run_audit(dst, "code", facts={"vulndata": b}).run)
+        run, d, s = _run(
+            work, f"project-{name}", lambda p, dst=dst, b=bundle: run_audit(dst, "code", facts={"vulndata": b}).run
+        )
         d = sorted((dst / ".brodefender" / "reports").iterdir())[-1]
         found = _keys([f for f in run.findings if f.rule_id.startswith("VER-")], True)
         core = {k.replace(":" + k.split(":", 1)[1], ":None") if k.startswith("VER-01") else k for k in found}
@@ -193,7 +195,9 @@ def main(argv: list[str]) -> int:
     if "--live" in argv:
         ok, text, slow = live()
         metrics.append((ok, f"Docker-стенд (ноль изменений на сервере проверяют сами тесты): {text}"))
-        metrics.append((slow <= AUDIT_MAX_S, f"время проверки: самый долгий живой тест {slow:.0f} с, порог {AUDIT_MAX_S} с"))
+        metrics.append(
+            (slow <= AUDIT_MAX_S, f"время проверки: самый долгий живой тест {slow:.0f} с, порог {AUDIT_MAX_S} с")
+        )
     else:
         metrics.append((True, "Docker-стенд не запускался (флаг --live): изменения на сервере и время — не измерены"))
     print("\nМетрики С15:")

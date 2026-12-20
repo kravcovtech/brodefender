@@ -925,4 +925,6 @@ class CloudMetadataV1(ServerRule):
 
 
 def deferred_coverage() -> list[CoverageItem]:
-    return [CoverageItem(subject=k, status="not_checked", reason=tr(v, DEFERRED_EN.get(k, v))) for k, v in DEFERRED.items()]
+    return [
+        CoverageItem(subject=k, status="not_checked", reason=tr(v, DEFERRED_EN.get(k, v))) for k, v in DEFERRED.items()
+    ]

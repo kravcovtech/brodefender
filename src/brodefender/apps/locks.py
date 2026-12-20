@@ -468,7 +468,9 @@ def gemfile_lock(text: str, manifest: str | None) -> tuple[list[Dep], int]:
     return out, 0
 
 
-_GH_USES = re.compile(r"""^\s*-?\s*uses:\s*["']?([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)(?:/[^@\s"']+)?@(v?\d+(?:\.\d+)*)["']?""", re.M)
+_GH_USES = re.compile(
+    r"""^\s*-?\s*uses:\s*["']?([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)(?:/[^@\s"']+)?@(v?\d+(?:\.\d+)*)["']?""", re.M
+)
 
 
 def github_actions(rel: str, text: str) -> LockResult:

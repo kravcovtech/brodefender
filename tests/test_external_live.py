@@ -106,6 +106,9 @@ def test_server_and_outside_together(tmp_path: Path, ca: str) -> None:
     finally:
         client.close()
     (dump,) = [f for f in run.findings if f.rule_id == "EXT-03"]
-    assert "/old/site.tar.gz: gzip" in dump.evidence[0].excerpt and "на сервере: /var/www/site/public/old" in dump.evidence[0].excerpt
+    assert (
+        "/old/site.tar.gz: gzip" in dump.evidence[0].excerpt
+        and "на сервере: /var/www/site/public/old" in dump.evidence[0].excerpt
+    )
     assert not [f for f in run.findings if f.rule_id == "FS-03"]  # served → EXT-03 only
     assert client.counts["www.site.test"] < client.counts["site.test"]  # same server block: files probed once

@@ -10,9 +10,11 @@ item, never into «чисто» (spec section 10).
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import os
+import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -61,6 +63,11 @@ class Fetcher:
             )
         return self._client
 
+    def close(self) -> None:
+        if self._client is not None:
+            self._client.close()
+            self._client = None
+
     def get_json(self, url: str, **kw: Any) -> Any:
         return self._json("GET", url, **kw)
 
@@ -69,13 +76,17 @@ class Fetcher:
 
     def _json(self, method: str, url: str, **kw: Any) -> Any:
         if self.offline:
-            raise DataUnavailable(url, tr("сеть отключена (BRODEFENDER_OFFLINE=1)", "network disabled (BRODEFENDER_OFFLINE=1)"))
+            raise DataUnavailable(
+                url, tr("сеть отключена (BRODEFENDER_OFFLINE=1)", "network disabled (BRODEFENDER_OFFLINE=1)")
+            )
         try:
             r = self.client.request(method, url, **kw)
         except httpx.TimeoutException as e:
             raise DataUnavailable(url, tr("таймаут", "timeout")) from e
         except httpx.HTTPError as e:
-            raise DataUnavailable(url, tr(f"нет связи ({type(e).__name__})", f"connection failed ({type(e).__name__})")) from e
+            raise DataUnavailable(
+                url, tr(f"нет связи ({type(e).__name__})", f"connection failed ({type(e).__name__})")
+            ) from e
         if r.status_code in (401, 403):
             raise DataUnavailable(
                 url,
@@ -129,8 +140,11 @@ class Cache:
         ts = fetched_at or datetime.now(UTC)
         self.dir.mkdir(parents=True, exist_ok=True)
         p = self._path(key)
-        tmp = p.with_suffix(".tmp")
+        tmp = p.with_name(f"{p.name}.{uuid.uuid4().hex}.tmp")
         tmp.write_text(json.dumps({"key": key, "fetched_at": ts.isoformat(), "data": data}), encoding="utf-8")
+        if os.name == "posix":
+            with contextlib.suppress(OSError):
+                os.chmod(tmp, 0o600)
         tmp.replace(p)
         return ts
 

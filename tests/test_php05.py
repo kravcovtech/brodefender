@@ -32,7 +32,9 @@ def _analysis(fixed: str | None = None, *, in_php01: bool = False, records: bool
     rec = [_record(fixed)] if records else []
     a = vulns.PkgAnalysis(True, php={"php8.3": (version, rec)} if records else {})
     if in_php01:
-        a.issues.append(vulns.PkgIssue("php8.3", version, "php", Priority.P1, rec, [], ["php8.3-fpm"], "Ubuntu:24.04:LTS"))
+        a.issues.append(
+            vulns.PkgIssue("php8.3", version, "php", Priority.P1, rec, [], ["php8.3-fpm"], "Ubuntu:24.04:LTS")
+        )
     return a
 
 
@@ -140,7 +142,10 @@ def test_third_party_build_by_upstream_version(tmp_path: Path, osv) -> None:
     assert set(found_old) == {CVE, "CVE-2026-115560", "CVE-2026-126714"}
     assert "сборка sury" in found_old[CVE].evidence[-1].excerpt and "8.3.36" in found_old[CVE].evidence[-1].excerpt
     assert not coverage(run_old, "PHP-05")  # CVE-2026-129182 (8.5 only) must not emit EOL coverage on 8.3
-    found_36 = {f.title.split(":", 1)[0] for f in _php05(audit(tmp_path, _server(version="8.3.36", package=SURY.replace("8.3.12", "8.3.36"))))}
+    found_36 = {
+        f.title.split(":", 1)[0]
+        for f in _php05(audit(tmp_path, _server(version="8.3.36", package=SURY.replace("8.3.12", "8.3.36"))))
+    }
     assert found_36 == {"CVE-2026-115560", "CVE-2026-126714"}
     assert not _php05(audit(tmp_path, _server(version="8.3.37", package=SURY.replace("8.3.12", "8.3.37"))))
     run = audit(tmp_path, _server(version="8.1.30", package=SURY.replace("8.3.12", "8.1.30")))
@@ -150,12 +155,17 @@ def test_third_party_build_by_upstream_version(tmp_path: Path, osv) -> None:
 def test_php85_needs_both_measures(tmp_path: Path, osv) -> None:
     osv(vulns.PkgAnalysis(True))
     pkg = SURY.replace("8.3.12", "8.5.10")
-    found = {f.title.split(":", 1)[0]: f for f in _php05(audit(tmp_path, _server(version="8.5.10", backtraces="On", package=pkg)))}
+    found = {
+        f.title.split(":", 1)[0]: f
+        for f in _php05(audit(tmp_path, _server(version="8.5.10", backtraces="On", package=pkg)))
+    }
     assert set(found) == {CVE, "CVE-2026-129182", "CVE-2026-115560", "CVE-2026-126714"}
     assert found[CVE].fix.snippet.splitlines() == ["php_admin_value[session.upload_progress.enabled] = 0",
                                                    "php_admin_value[fatal_error_backtraces] = 0"]  # fmt: skip
     assert found["CVE-2026-129182"].fix.snippet == "php_admin_value[fatal_error_backtraces] = 0"
-    assert not _php05(audit(tmp_path, _server(version="8.5.13", backtraces="On", package=pkg.replace("8.5.10", "8.5.13"))))
+    assert not _php05(
+        audit(tmp_path, _server(version="8.5.13", backtraces="On", package=pkg.replace("8.5.10", "8.5.13")))
+    )
 
 
 def test_clean_fixture_has_no_php05(tmp_path: Path) -> None:

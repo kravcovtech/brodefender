@@ -90,12 +90,15 @@ class DockerSecurity(Rule):
             yield from self._check_images(v, rel, _IMAGE_RE.findall(text))
             if _PRIVILEGED_RE.search(text):
                 yield finding(
-                    self.meta, v,
+                    self.meta,
+                    v,
                     title=tr(
                         f"Контейнер с privileged: true в {rel}",
                         f"Container running with privileged: true in {rel}",
                     ),
-                    priority=Priority.P1, path=rel, component="docker-compose",
+                    priority=Priority.P1,
+                    path=rel,
+                    component="docker-compose",
                     evidence=[file_ev(v, rel, "privileged: true")],
                     scenario=tr(
                         "Режим privileged отключает изоляцию контейнера и фактически даёт root-доступ к хосту.",
@@ -141,12 +144,15 @@ class DockerSecurity(Rule):
                 continue
             up = upstream.upstream_version(ver) or ver
             yield finding(
-                self.meta, v,
+                self.meta,
+                v,
                 title=tr(
                     f"Устаревший базовый образ Docker {raw} ({label} {cycle.name} — EOL с {cycle.eol_from or '—'})",
                     f"End-of-life Docker base image {raw} ({label} {cycle.name} — EOL since {cycle.eol_from or '—'})",
                 ),
-                priority=Priority.P1, path=rel, component=f"docker:{img}",
+                priority=Priority.P1,
+                path=rel,
+                component=f"docker:{img}",
                 evidence=[
                     file_ev(v, rel, raw),
                     feed_ev(
@@ -186,20 +192,26 @@ class DockerSecurity(Rule):
                 continue
             if len(val) < 8 or _PLACEHOLDER.match(val) or leaks.placeholder(val):
                 yield suppressed(
-                    self.meta, v, "fp_guard",
+                    self.meta,
+                    v,
+                    "fp_guard",
                     tr(f"{rel}: {key} — заглушка/переменная", f"{rel}: {key} — placeholder/variable"),
-                    rel, "docker",
+                    rel,
+                    "docker",
                 )
                 continue
             hits.append(f"{key}=***")
         if hits:
             yield finding(
-                self.meta, v,
+                self.meta,
+                v,
                 title=tr(
                     f"Секрет зашит в ENV/ARG в {rel} ({len(hits)})",
                     f"Hardcoded secret in ENV/ARG in {rel} ({len(hits)})",
                 ),
-                priority=Priority.P1, path=rel, component="dockerfile",
+                priority=Priority.P1,
+                path=rel,
+                component="dockerfile",
                 evidence=[file_ev(v, rel, "\n".join(hits[:5]))],
                 scenario=tr(
                     "Переменные ENV и ARG сохраняются в слоях Docker-образа (`docker history` / `docker inspect`) "

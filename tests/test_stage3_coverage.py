@@ -21,7 +21,10 @@ def _eol(product: str, cycles: list[feeds.Cycle]) -> feeds.EolProduct:
 
 def test_alpine_rhel_oracle_amazon_osv_mapping() -> None:
     assert osv.distro_ecosystem({"ID": "alpine", "VERSION_ID": "3.20.3"}) == ("Alpine:v3.20", "apk")
-    assert osv.distro_ecosystem({"ID": "rhel", "VERSION_ID": "9.4"}) == ("Red Hat:enterprise_linux:9::appstream", "binary")
+    assert osv.distro_ecosystem({"ID": "rhel", "VERSION_ID": "9.4"}) == (
+        "Red Hat:enterprise_linux:9::appstream",
+        "binary",
+    )
     assert osv.distro_ecosystem({"ID": "ol", "VERSION_ID": "9.4"}) == ("Oracle Linux:9", "binary")
     assert osv.distro_ecosystem({"ID": "amzn", "VERSION_ID": "2023"}) == ("Amazon Linux:2023", "binary")
 
@@ -42,11 +45,11 @@ def test_alpine_os_eol_and_clean(tmp_path: Path) -> None:
             )
         },
     )
-    old = patched(load("ubuntu-clean-root"), os='ID=alpine\nVERSION_ID=3.16.9\nLinux host 6.6\n', os_support="")
+    old = patched(load("ubuntu-clean-root"), os="ID=alpine\nVERSION_ID=3.16.9\nLinux host 6.6\n", os_support="")
     run_old = audit(tmp_path / "old", old, vulndata=b)
     assert any(f.rule_id == "SRV-05" and "alpine 3.16.9" in f.title.lower() for f in run_old.findings)
 
-    fresh = patched(load("ubuntu-clean-root"), os='ID=alpine\nVERSION_ID=3.20.3\nLinux host 6.6\n', os_support="")
+    fresh = patched(load("ubuntu-clean-root"), os="ID=alpine\nVERSION_ID=3.20.3\nLinux host 6.6\n", os_support="")
     run_fresh = audit(tmp_path / "fresh", fresh, vulndata=b)
     assert not any(f.rule_id == "SRV-05" for f in run_fresh.findings)
 

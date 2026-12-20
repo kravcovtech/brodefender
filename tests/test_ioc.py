@@ -160,7 +160,9 @@ def test_ioc08_miner_signs(tmp_path: Path) -> None:
 def test_ioc12_agent_stopped_and_ioc13_crashes(tmp_path: Path) -> None:
     crashes = ("WARNING: [pool www] child 123 exited on signal 11 (SIGSEGV)\n"
                "WARNING: [pool www] child 124 exited on signal 11 (SIGSEGV)\n")  # fmt: skip
-    c = with_sections("ubuntu-clean-root", agents="auditd enabled inactive\nfail2ban disabled inactive\n", crashes=crashes)
+    c = with_sections(
+        "ubuntu-clean-root", agents="auditd enabled inactive\nfail2ban disabled inactive\n", crashes=crashes
+    )
     run = audit(tmp_path, c)
     assert [f.location.component for f in iocs(run, "IOC-12")] == ["auditd"]
     (crash,) = iocs(run, "IOC-13")

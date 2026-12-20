@@ -12,9 +12,11 @@ import json
 import re
 import shlex
 import shutil
+import sys
 from pathlib import Path
 from typing import Literal
 
+from brodefender import __version__
 from brodefender.i18n import tr
 
 IdeName = Literal["antigravity", "claude", "codex", "cursor"]
@@ -95,12 +97,27 @@ def _merge_json_mcp(config_path: Path, cmd: str, args: list[str], *, root_key: s
     config_path.parent.mkdir(parents=True, exist_ok=True)
     data: dict = {}
     if config_path.is_file():
-        try:
-            loaded = json.loads(config_path.read_text(encoding="utf-8"))
-            if isinstance(loaded, dict):
-                data = loaded
-        except (OSError, ValueError):
-            data = {}
+        raw = config_path.read_text(encoding="utf-8")
+        if raw.strip():
+            try:
+                loaded = json.loads(raw)
+            except ValueError as e:
+                raise ValueError(
+                    tr(
+                        f"Файл {config_path} содержит некорректный JSON (возможно, комментарии JSONC): {e}. "
+                        "Чтобы не потерять существующие настройки, файл не изменён.",
+                        f"File {config_path} contains invalid JSON (possibly JSONC comments): {e}. "
+                        "Refusing to overwrite so existing settings are not lost.",
+                    )
+                ) from e
+            if not isinstance(loaded, dict):
+                raise ValueError(
+                    tr(
+                        f"Файл {config_path} должен содержать JSON-объект на верхнем уровне.",
+                        f"File {config_path} must contain a top-level JSON object.",
+                    )
+                )
+            data = loaded
     servers = data.setdefault(root_key, {})
     if not isinstance(servers, dict):
         servers = {}
@@ -111,12 +128,12 @@ def _merge_json_mcp(config_path: Path, cmd: str, args: list[str], *, root_key: s
 
 def _merge_codex_toml(config_path: Path, cmd: str, args: list[str]) -> None:
     config_path.parent.mkdir(parents=True, exist_ok=True)
-    existing = config_path.read_text(encoding="utf-8") if config_path.is_file() else ""
+    existing = config_path.read_text(encoding="utf-8").replace("\r\n", "\n") if config_path.is_file() else ""
     args_toml = ", ".join(json.dumps(a) for a in args)
-    block = f'[mcp_servers.brodefender]\ncommand = {json.dumps(cmd)}\nargs = [{args_toml}]\n'
-    section_re = re.compile(r"(?ms)^\[mcp_servers\.brodefender\]\n.*?(?=^\[|\Z)")
+    block = f"[mcp_servers.brodefender]\ncommand = {json.dumps(cmd)}\nargs = [{args_toml}]\n"
+    section_re = re.compile(r"(?ms)^\[mcp_servers\.brodefender\]\s*\n.*?(?=^\[|\Z)")
     if section_re.search(existing):
-        updated = section_re.sub(block + "\n", existing).rstrip() + "\n"
+        updated = section_re.sub(lambda _: block + "\n", existing).rstrip() + "\n"
     else:
         sep = "\n\n" if existing.strip() else ""
         updated = existing.rstrip() + sep + block
@@ -137,7 +154,7 @@ def install_antigravity(home: Path, cmd: str, args: list[str]) -> list[Path]:
     plugin_json = {
         "name": "brodefender",
         "displayName": "BroDefender",
-        "version": "1.0.0",
+        "version": __version__,
         "author": {"name": "kravcovtech", "url": "https://github.com/kravcovtech"},
         "homepage": "https://github.com/kravcovtech/brodefender",
         "repository": "https://github.com/kravcovtech/brodefender",
@@ -195,14 +212,22 @@ def install_ide(ide: IdeName, *, home: Path | None = None, command: str | None =
 
 
 def setup_cli(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(prog="brodefender setup", description="Install BroDefender plugin/skill and MCP config into IDEs.")
+    parser = argparse.ArgumentParser(
+        prog="brodefender setup", description="Install BroDefender plugin/skill and MCP config into IDEs."
+    )
     parser.add_argument("--ide", choices=[*ALL_IDES, "all"], default="all", help="Target IDE (default: all)")
-    parser.add_argument("--command", default=None, help='Custom MCP launch command (default: "uvx --from brodefender brodefender-mcp")')
+    parser.add_argument(
+        "--command", default=None, help='Custom MCP launch command (default: "uvx --from brodefender brodefender-mcp")'
+    )
     parser.add_argument("--home", type=Path, default=None, help="Override user home directory")
     args = parser.parse_args(argv)
     targets = ALL_IDES if args.ide == "all" else (args.ide,)
     for ide in targets:
-        written = install_ide(ide, home=args.home, command=args.command)
+        try:
+            written = install_ide(ide, home=args.home, command=args.command)
+        except ValueError as e:
+            print(f"[{ide}] error: {e}", file=sys.stderr)
+            return 1
         print(
             tr(
                 f"[{ide}] установлено ({len(written)} файлов): {', '.join(str(p) for p in written)}",

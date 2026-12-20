@@ -121,7 +121,9 @@ def _analyse(v: AppView) -> DepAnalysis:
     if not pkgs:
         return out
     if v.bundle is None:
-        return DepAnalysis(False, tr("данные об уязвимостях не загружались", "vulnerability data was not loaded"), out.locks)
+        return DepAnalysis(
+            False, tr("данные об уязвимостях не загружались", "vulnerability data was not loaded"), out.locks
+        )
     try:
         result = v.bundle.osv().query(pkgs)  # type: ignore[attr-defined]
     except DataUnavailable as e:
@@ -159,7 +161,11 @@ def _lines(vs: list[osv.Vuln], kev: dict[str, list[str]]) -> str:
     rows = []
     for x in sorted(vs, key=lambda x: -(x.score or 0))[:15]:
         cves = ", ".join(x.cves[:3]) or x.id
-        fix = tr(f"исправлено в {x.fixed}", f"fixed in {x.fixed}") if x.fixed else tr("исправления нет", "no fix available")
+        fix = (
+            tr(f"исправлено в {x.fixed}", f"fixed in {x.fixed}")
+            if x.fixed
+            else tr("исправления нет", "no fix available")
+        )
         k = f"; CISA KEV: {', '.join(kev[x.id])}" if kev.get(x.id) else ""
         rows.append(f"{x.id} ({cves}): {x.summary[:120]}; CVSS {x.score if x.score is not None else '—'}; {fix}{k}")
     return "\n".join(rows)
@@ -222,12 +228,15 @@ class VulnerableDependencies(_AppRule):
                         low.append(x.id)
                 if low:
                     yield suppressed(
-                        self.meta, v, "below_threshold",
+                        self.meta,
+                        v,
+                        "below_threshold",
                         tr(
                             f"{d.name} {d.version}: {', '.join(low[:10])} — ниже порога С7 п. 6",
                             f"{d.name} {d.version}: {', '.join(low[:10])} — below significance threshold",
                         ),
-                        ld.lock.path, d.name,
+                        ld.lock.path,
+                        d.name,
                     )
                 if qualifying:
                     yield self._finding(v, ld, d, qualifying, kev, interim)
@@ -458,8 +467,7 @@ class RuntimeEol(Rule):
             yield not_checked(
                 self.meta,
                 tr(
-                    "без root видны только процессы своего пользователя — "
-                    "рантаймы других служб не проверены",
+                    "без root видны только процессы своего пользователя — рантаймы других служб не проверены",
                     "without root only current user's processes are visible — "
                     "runtimes of other services were not checked",
                 ),
@@ -472,7 +480,9 @@ class RuntimeEol(Rule):
             distro = distro_build(rt, pkgs)
             if distro:
                 yield server_suppressed(
-                    self.meta, sf, "fp_guard",
+                    self.meta,
+                    sf,
+                    "fp_guard",
                     tr(f"{rt.exe}: сборка дистрибутива ({distro})", f"{rt.exe}: distribution package build ({distro})"),
                     component=rt.product,
                 )
@@ -528,7 +538,10 @@ class RuntimeEol(Rule):
                     for j in judged:
                         if j.priority is None:
                             yield server_suppressed(
-                                self.meta, sf, "trivia", f"{label} {up}: {j.vuln.id} — {j.why}",
+                                self.meta,
+                                sf,
+                                "trivia",
+                                f"{label} {up}: {j.vuln.id} — {j.why}",
                                 component=rt.product,
                             )
                     hits = [j for j in judged if j.priority is not None]
@@ -548,8 +561,11 @@ class RuntimeEol(Rule):
             cmp = upstream.comparator_for(rt.product)
             fixed = max((j.fixed for j in hits if j.fixed), default=None, key=cmp_to_key(cmp))
             ev = [
-                Evidence(kind="command", source="readlink /proc/<pid>/exe; --version",
-                         excerpt=f"{rt.exe} → {label} {rt.version}"),
+                Evidence(
+                    kind="command",
+                    source="readlink /proc/<pid>/exe; --version",
+                    excerpt=f"{rt.exe} → {label} {rt.version}",
+                ),
             ]
             refs: list[str] = []
             if is_eol and cycle is not None:

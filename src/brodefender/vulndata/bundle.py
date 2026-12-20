@@ -39,6 +39,7 @@ _DEPENDS_EN = {
 def _depends(key: str) -> str:
     return tr(DEPENDS[key], _DEPENDS_EN[key])
 
+
 _EXT_TTL = timedelta(hours=24)
 
 

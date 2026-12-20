@@ -92,7 +92,9 @@ class Site:
             path = {"file": f"/{token}.txt", "php": f"/{token}.php", "dot": f"/.{token}", "dir": f"/{token}/",
                     "archive": f"/{token}.zip"}[kind]  # fmt: skip
             r = self.client.get(self.url(path))
-            self._baseline[kind] = Fingerprint(r.status, len(r.body), r.title, _digest(r.body, token), token) if r.ok else None
+            self._baseline[kind] = (
+                Fingerprint(r.status, len(r.body), r.title, _digest(r.body, token), token) if r.ok else None
+            )
         return self._baseline[kind]
 
     def soft404(self, r: Resp, path: str) -> bool:
@@ -134,7 +136,9 @@ class External:
 
     def coverage(self) -> list[CoverageItem]:
         """«Охват» of the external surface: what was probed, what was dropped and why, the request budget."""
-        items = [CoverageItem(subject=f"external:{d}", status="not_checked", reason=why) for d, why in self.selection.dropped]
+        items = [
+            CoverageItem(subject=f"external:{d}", status="not_checked", reason=why) for d, why in self.selection.dropped
+        ]
         items += [CoverageItem(subject="external", status="not_checked", reason=n) for n in self.notes]
         for s in self.sites:
             o = s.origin
@@ -151,7 +155,9 @@ class External:
                 CoverageItem(
                     subject=f"external:{s.domain}",
                     status="checked",
-                    reason=tr(f"{s.base}: {o.why}; запросов {used}{extra}", f"{s.base}: {o.why}; requests {used}{extra}"),
+                    reason=tr(
+                        f"{s.base}: {o.why}; запросов {used}{extra}", f"{s.base}: {o.why}; requests {used}{extra}"
+                    ),
                 )
             )
         for host, n in sorted(self.client.refused.items()):
@@ -190,14 +196,17 @@ def open_site(client: WebClient, origin: Origin) -> tuple[Site | None, str | Non
     return None, "; ".join(errors)
 
 
-def build(client: WebClient, selection: Selection, server_ip: str | None,
-          resolver: Callable[[str], list[str]] = resolve_ipv4) -> External:
+def build(
+    client: WebClient, selection: Selection, server_ip: str | None, resolver: Callable[[str], list[str]] = resolve_ipv4
+) -> External:
     sites: list[Site] = []
     notes: list[str] = []
     for origin in selection.accepted:
         site, why = open_site(client, origin)
         if site is None:
-            notes.append(tr(f"{origin.domain}: сайт не ответил ({why})", f"{origin.domain}: site did not respond ({why})"))
+            notes.append(
+                tr(f"{origin.domain}: сайт не ответил ({why})", f"{origin.domain}: site did not respond ({why})")
+            )
         else:
             sites.append(site)
     return External(client, sites, selection, server_ip, notes, resolver)

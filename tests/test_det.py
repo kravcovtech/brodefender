@@ -32,7 +32,14 @@ def sec(c: Collected, name: str, text: str) -> None:
 def equipped() -> Collected:
     c = copy.deepcopy(load("ubuntu-clean-root"))
     nginx = c.sections["nginx"].text
-    nginx = re.sub(r"http \{", "http {\n    " + SEC_LOG.replace("\\", "\\\\") + "    limit_req_zone $binary_remote_addr zone=login:10m rate=10r/m;", nginx, count=1)
+    nginx = re.sub(
+        r"http \{",
+        "http {\n    "
+        + SEC_LOG.replace("\\", "\\\\")
+        + "    limit_req_zone $binary_remote_addr zone=login:10m rate=10r/m;",
+        nginx,
+        count=1,
+    )
     nginx = nginx.replace("server_name site.test www.site.test;", "server_name site.test www.site.test;\n"
                           "    fastcgi_param HTTP_X_REQUEST_ID $request_id;\n    limit_req zone=login burst=5;")  # fmt: skip
     sec(c, "nginx", nginx)

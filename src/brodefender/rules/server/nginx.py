@@ -255,7 +255,9 @@ def handling(server: Directive, uri: str) -> Handling:
     """What nginx does with ``uri`` in ``server``: runs PHP, denies, serves the file statically or proxies."""
     uncertain: list[str] = []
     chain = find_location(server.block or [], uri, uncertain)
-    where = " → ".join("location " + " ".join(d.args) for d in chain) or tr("server (без location)", "server (no location)")
+    where = " → ".join("location " + " ".join(d.args) for d in chain) or tr(
+        "server (без location)", "server (no location)"
+    )
     if uncertain and not chain:
         return Handling(
             "unknown",

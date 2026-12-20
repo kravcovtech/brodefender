@@ -149,7 +149,12 @@ def vcs_probe(site: Site, base: str) -> tuple[str, str, object] | None:
     if r.status == 200 and (r.text.startswith("ref:") or _SHA.match(r.text)) and served(site, r, base + ".git/HEAD"):
         return "git", base + ".git/HEAD", r
     r = site.get(base + ".git/config")
-    if r.status == 200 and "[core]" in r.text and not r.text.lstrip().startswith("<") and served(site, r, base + ".git/config"):
+    if (
+        r.status == 200
+        and "[core]" in r.text
+        and not r.text.lstrip().startswith("<")
+        and served(site, r, base + ".git/config")
+    ):
         return "git", base + ".git/config", r
     return None
 
@@ -183,7 +188,11 @@ class VcsServed(ExtRule):
                     got = vcs_probe(site, base)
                 elif kind == "svn":
                     r = site.get(base + ".svn/wc.db")
-                    if r.status == 200 and r.body.startswith(b"SQLite format 3") and served(site, r, base + ".svn/wc.db"):
+                    if (
+                        r.status == 200
+                        and r.body.startswith(b"SQLite format 3")
+                        and served(site, r, base + ".svn/wc.db")
+                    ):
                         got = ("svn", base + ".svn/wc.db", r)
                 else:
                     r = site.get(base + ".hg/requires")
@@ -430,7 +439,9 @@ class InfoPagesServed(ExtRule):
 
 LISTING_PATHS = ("/uploads/", "/upload/", "/wp-content/uploads/", "/files/", "/backup/", "/backups/", "/storage/",
                  "/tmp/")  # fmt: skip  # noqa: S108 — a URL path probed on the site
-_INDEX = re.compile(r"<title>\s*(?:Index of /|Directory listing for /)|<h1>\s*(?:Index of /|Directory listing for /)", re.I)
+_INDEX = re.compile(
+    r"<title>\s*(?:Index of /|Directory listing for /)|<h1>\s*(?:Index of /|Directory listing for /)", re.I
+)
 _HREF = re.compile(r'href="([^"?/][^"?]*)"', re.I)
 _RISKY = re.compile(r"\.(?:sql|zip|tar|gz|tgz|bak|old|dump|env|php|py|key|pem|7z|rar)$", re.I)
 
@@ -613,7 +624,7 @@ def admin_paths(ctx: AuditContext) -> list[str]:
                 continue
             for d in docroots:
                 if p.path.startswith(d + "/"):
-                    extra.append((p.path[len(d):].rstrip("/") + "/", p.path))
+                    extra.append((p.path[len(d) :].rstrip("/") + "/", p.path))
                     break
     return merge(ADMIN_PATHS, extra, cap=10)
 

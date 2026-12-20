@@ -141,7 +141,9 @@ def test_en_zero_cyrillic_on_det_equipped_and_external_dirty(tmp_path: Path) -> 
         privilege="root",
         facts={
             "server": det_t.equipped(),
-            "db_probe": DbProbe("ok", "site@127.0.0.1 (mysql)", "mysql", list(srv_t.GRANTS_CLEAN.rows), query="SHOW GRANTS"),
+            "db_probe": DbProbe(
+                "ok", "site@127.0.0.1 (mysql)", "mysql", list(srv_t.GRANTS_CLEAN.rows), query="SHOW GRANTS"
+            ),
             "vulndata": VulnBundle(fetcher=Fetcher()),
         },
         lang="en",
@@ -151,7 +153,9 @@ def test_en_zero_cyrillic_on_det_equipped_and_external_dirty(tmp_path: Path) -> 
 
     ext_proj = tmp_path / "ext_en"
     ext_proj.mkdir()
-    c_web = WebClient(httpx.MockTransport(ext_f.well_configured(ext_f.dirty_handler(ext_f.DIRTY))), sleep=lambda _s: None)
+    c_web = WebClient(
+        httpx.MockTransport(ext_f.well_configured(ext_f.dirty_handler(ext_f.DIRTY))), sleep=lambda _s: None
+    )
     sel = Selection([Origin("site.test", "nginx server_name", 0, True)], [])
     ext_obj = build_external(c_web, sel, "203.0.113.5", lambda _d: ["203.0.113.5"])
     ext_obj.tls = ext_f.NoTls
@@ -178,7 +182,9 @@ def test_en_zero_cyrillic_on_docker_and_masker(tmp_path: Path) -> None:
         f"FROM node:18-alpine\nENV STRIPE_API_KEY={fake_stripe}\n",
         encoding="utf-8",
     )
-    (proj / "docker-compose.yml").write_text("services:\n  app:\n    build: .\n    privileged: true\n", encoding="utf-8")
+    (proj / "docker-compose.yml").write_text(
+        "services:\n  app:\n    build: .\n    privileged: true\n", encoding="utf-8"
+    )
     b = VulnBundle(
         fetcher=Fetcher(),
         eol={

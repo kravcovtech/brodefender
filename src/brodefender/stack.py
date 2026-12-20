@@ -33,6 +33,15 @@ class FileSource(Protocol):
 class LocalSource:
     def __init__(self, root: Path) -> None:
         self.root = root
+        self._resolved_root = root.resolve()
+
+    def _safe_path(self, p: Path) -> bool:
+        if p.is_symlink():
+            return False
+        try:
+            return p.resolve().is_relative_to(self._resolved_root)
+        except OSError:
+            return False
 
     def files(self) -> Iterator[str]:
         root = self.root
@@ -44,7 +53,9 @@ class LocalSource:
             except OSError:
                 continue
             for e in entries:
-                if e.is_dir() and not e.is_symlink():
+                if e.is_symlink():
+                    continue
+                if e.is_dir():
                     if depth < MAX_DEPTH and e.name not in SKIP_DIRS:
                         stack.append((e, depth + 1))
                 elif e.is_file():
@@ -52,6 +63,8 @@ class LocalSource:
 
     def read_text(self, rel: str) -> str | None:
         p = self.root / rel
+        if not self._safe_path(p):
+            return None
         try:
             if p.stat().st_size > MAX_READ:
                 return None

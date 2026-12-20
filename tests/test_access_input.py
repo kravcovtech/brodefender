@@ -171,7 +171,10 @@ def accept_key():
     [
         ("ssh deploy@10.255.255.1", ("таймаут подключения", "сервер недоступен")),
         ("ssh deploy@nohost.invalid", ("имя хоста не найдено в DNS",)),
-        ("ssh ubuntu-passuser", ("ключ (и пароль, если есть) не подошли", "brodefender-mcp set-password ubuntu-passuser")),
+        (
+            "ssh ubuntu-passuser",
+            ("ключ (и пароль, если есть) не подошли", "brodefender-mcp set-password ubuntu-passuser"),
+        ),
     ],
 )
 async def test_failure_reason_and_source(ssh_env, tmp_path: Path, line: str, expected: tuple[str, ...]) -> None:

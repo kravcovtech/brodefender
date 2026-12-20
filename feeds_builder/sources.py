@@ -16,9 +16,10 @@ from __future__ import annotations
 
 import io
 import re
-import xml.etree.ElementTree as ET
 from datetime import UTC, date, datetime
 from typing import Any
+
+from defusedxml import ElementTree as ET
 
 from brodefender.vulndata.wordpress import index_feed as index_wordfence_feed
 
@@ -261,7 +262,7 @@ def parse_ghsa_record(record: dict[str, Any], product: str) -> dict[str, Any] | 
 
 def parse_apache_httpd_xml(xml_text: str) -> list[dict[str, Any]]:
     """Parse official ``httpd.apache.org/security/vulnerabilities-httpd.xml``."""
-    root = ET.fromstring(xml_text)  # noqa: S314 — trusted official vendor feed during offline CI build
+    root = ET.fromstring(xml_text)
     out: list[dict[str, Any]] = []
     for issue in root.findall(".//issue"):
         cve_el = issue.find("cve")
@@ -468,7 +469,11 @@ def parse_bdu_xlsx(xlsx_bytes: bytes, *, checked_on: date | None = None) -> dict
                             header_map["version"] = idx
                         elif "дата выявления" in lc:
                             header_map["date"] = idx
-                        elif "cvss 3" in lc or "cvss 4" in lc or ("уровень опасности" in lc and "severity" not in header_map):
+                        elif (
+                            "cvss 3" in lc
+                            or "cvss 4" in lc
+                            or ("уровень опасности" in lc and "severity" not in header_map)
+                        ):
                             if "cvss" in lc:
                                 header_map["cvss"] = idx
                             else:

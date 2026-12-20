@@ -32,7 +32,7 @@ class SshConfig:
 
     @classmethod
     def load(cls, path: Path | None = None) -> SshConfig:
-        env = os.environ.get("GUARD_SSH_CONFIG")
+        env = os.environ.get("BRODEFENDER_SSH_CONFIG") or os.environ.get("GUARD_SSH_CONFIG")
         path = path or (Path(env) if env else Path.home() / ".ssh" / "config")
         cfg = cls(path=path)
         if path.is_file():

@@ -76,7 +76,9 @@ class AcceptError(ValueError):
     pass
 
 
-def accept(project: str | Path, finding_id: str, reason: str, review_date: str, today: date | None = None) -> AcceptedRisk:
+def accept(
+    project: str | Path, finding_id: str, reason: str, review_date: str, today: date | None = None
+) -> AcceptedRisk:
     """Record an acceptance for a finding of the latest run. ``finding_id`` = id (BDF-…) or fingerprint."""
     today = today or date.today()
     reason = reason.strip()
@@ -90,7 +92,9 @@ def accept(project: str | Path, finding_id: str, reason: str, review_date: str, 
     try:
         review = date.fromisoformat(review_date.strip())
     except ValueError as e:
-        raise AcceptError(tr("Дата пересмотра — в формате ГГГГ-ММ-ДД.", "Review date must be in YYYY-MM-DD format.")) from e
+        raise AcceptError(
+            tr("Дата пересмотра — в формате ГГГГ-ММ-ДД.", "Review date must be in YYYY-MM-DD format.")
+        ) from e
     if review <= today:
         raise AcceptError(tr("Дата пересмотра должна быть в будущем.", "Review date must be in the future."))
     latest = latest_run(project)

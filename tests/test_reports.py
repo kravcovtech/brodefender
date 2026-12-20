@@ -147,4 +147,6 @@ def test_empty_project_audit_reports_coverage(tmp_path: Path) -> None:
     assert s["not_checked"] >= 3
     report = (result.report_dir / "report.md").read_text(encoding="utf-8")
     assert "Подтверждённых проблем не найдено." in report
-    assert "правила DB, DET, FS, IOC, PHP, PNL, SRV, WEB не выполнялись" in report  # honest coverage, never a silent "clean"
+    assert (
+        "правила DB, DET, FS, IOC, PHP, PNL, SRV, WEB не выполнялись" in report
+    )  # honest coverage, never a silent "clean"

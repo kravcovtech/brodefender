@@ -93,7 +93,9 @@ def test_guard_texts_are_not_masked_as_passwords() -> None:
     """Pilot 9.2: «proxy_pass: /opt/…» and «dsn_password: …» in guard's own notes were masked as secrets."""
     from brodefender.masking import Masker
 
-    c = collector.parse(f"@@GUARD v=1 uid=0\n@@WRX {_b64('/opt/app/x')}\n@@WR app {_b64('/opt/app/current')}\n@@END\n".encode())
+    c = collector.parse(
+        f"@@GUARD v=1 uid=0\n@@WRX {_b64('/opt/app/x')}\n@@WR app {_b64('/opt/app/current')}\n@@END\n".encode()
+    )
     texts = [i.reason for i in collector.coverage(c, None) if i.subject == "server:webroot"]
     texts += [why for _p, why in leaks.scan_text(".github/workflows/ci.yml", CI)[1]]
     texts += [why for _p, why in leaks.scan_text("config/app.yml", "password: changeme\n")[1]]

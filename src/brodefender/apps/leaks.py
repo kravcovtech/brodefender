@@ -25,6 +25,7 @@ from brodefender.models import Priority
 MAX_FILE = 1024 * 1024
 MAX_FILES = 20000
 HISTORY_COMMITS = 500
+MAX_HISTORY_BYTES = 32 * 1024 * 1024  # cap streamed git log output to avoid OOM on huge repos
 GIT_TIMEOUT = 120
 
 
@@ -142,8 +143,12 @@ _CI_FILE = re.compile(r"(?:^|/)(?:\.github/workflows/[^/]+\.ya?ml|\.gitlab-ci\.y
 _CI_DB_SERVICE = re.compile(r"^\s*services:\s*$[\s\S]*?^\s*(?:-\s*)?(?:image:\s*|name:\s*)?[\w./-]*"
                             r"(?:postgres|pgvector|postgis|mysql|mariadb|mongo|redis)", re.M | re.I)  # fmt: skip
 # keys that initialise the database container itself (not client variables such as PGPASSWORD)
-_CI_INIT_KEY = re.compile(r"\b(?:POSTGRES|MYSQL|MYSQL_ROOT|MARIADB|MARIADB_ROOT|MONGO_INITDB_ROOT)_PASSWORD\s*[:=]\s*['\"]?([^'\"\s#]+)")
-_LOCAL_HOST = re.compile(r"@(?:localhost|127\.0\.0\.1|\[?::1\]?|postgres|mysql|mariadb|db|database|mongo|redis)(?::\d+)?[/?]", re.I)
+_CI_INIT_KEY = re.compile(
+    r"\b(?:POSTGRES|MYSQL|MYSQL_ROOT|MARIADB|MARIADB_ROOT|MONGO_INITDB_ROOT)_PASSWORD\s*[:=]\s*['\"]?([^'\"\s#]+)"
+)
+_LOCAL_HOST = re.compile(
+    r"@(?:localhost|127\.0\.0\.1|\[?::1\]?|postgres|mysql|mariadb|db|database|mongo|redis)(?::\d+)?[/?]", re.I
+)
 
 
 def _ci_throwaway(text: str, m: re.Match[str]) -> bool:
@@ -225,7 +230,9 @@ def git(root: Path, *args: str, timeout: int = GIT_TIMEOUT) -> str:
     except FileNotFoundError as e:
         raise GitUnavailable(tr("git не установлен", "git is not installed")) from e
     except subprocess.TimeoutExpired as e:
-        raise GitUnavailable(tr(f"git {args[0]}: таймаут {timeout} с", f"git {args[0]}: timed out after {timeout}s")) from e
+        raise GitUnavailable(
+            tr(f"git {args[0]}: таймаут {timeout} с", f"git {args[0]}: timed out after {timeout}s")
+        ) from e
     if r.returncode != 0:
         msg = r.stderr.decode("utf-8", "replace").strip().splitlines()
         fallback = tr(f"код {r.returncode}", f"exit code {r.returncode}")
@@ -246,12 +253,15 @@ def scan_tracked(root: Path) -> tuple[list[Hit], list[tuple[str, str]], set[str]
     hits: list[Hit] = []
     guarded: list[tuple[str, str]] = []
     files = tracked(root)
+    resolved_root = root.resolve()
     for rel in files:
         if not scannable(rel):
             continue
         p = root / rel
         try:
-            if not p.is_file() or p.stat().st_size > MAX_FILE:
+            if p.is_symlink() or not p.is_file() or not p.resolve().is_relative_to(resolved_root):
+                continue
+            if p.stat().st_size > MAX_FILE:
                 continue
             raw = p.read_bytes()
         except OSError:
@@ -270,13 +280,50 @@ class HistoryHit:
     commit: str
 
 
-def history(root: Path, commits: int = HISTORY_COMMITS) -> Iterator[HistoryHit]:
-    """Added lines of the last ``commits`` commits on all branches; one hit per (secret, file)."""
-    out = git(root, "log", "--all", "-p", f"-n{commits}", "--no-color", "--no-ext-diff", "--no-textconv",
-              "--unified=0", "--format=@@commit %H")  # fmt: skip
+def history(root: Path, commits: int = HISTORY_COMMITS, max_bytes: int = MAX_HISTORY_BYTES) -> Iterator[HistoryHit]:
+    """Added lines of the last ``commits`` commits on all branches; one hit per (secret, file).
+
+    Streams ``git log`` line-by-line with a byte cap so repositories with huge historical blobs
+    cannot exhaust memory.
+    """
+    env = {
+        **os.environ,
+        "GIT_TERMINAL_PROMPT": "0",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_EXTERNAL_DIFF": "",
+    }
+    env.pop("GIT_DIR", None)
+    cmd = [
+        *SAFE_GIT,
+        "-C",
+        str(root),
+        "log",
+        "--all",
+        "-p",
+        f"-n{commits}",
+        "--no-color",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--unified=0",
+        "--format=@@commit %H",
+    ]
+    try:
+        proc = subprocess.Popen(  # noqa: S603 — SAFE_GIT fixed argv, no shell
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=env,
+            stdin=subprocess.DEVNULL,
+        )
+    except FileNotFoundError as e:
+        raise GitUnavailable(tr("git не установлен", "git is not installed")) from e
+
     commit, path = "", ""
     seen: set[tuple[str, str]] = set()
     added: list[str] = []
+    bytes_read = 0
+    capped = False
 
     def flush() -> Iterator[HistoryHit]:
         if path and added and scannable(path):
@@ -286,13 +333,45 @@ def history(root: Path, commits: int = HISTORY_COMMITS) -> Iterator[HistoryHit]:
                     seen.add((h.fingerprint, path))
                     yield HistoryHit(h, commit)
 
-    for line in out.splitlines():
-        if line.startswith("@@commit "):
-            yield from flush()
-            commit, path, added = line[9:].strip(), "", []
-        elif line.startswith("+++ "):
-            yield from flush()
-            path, added = (line[6:] if line.startswith("+++ b/") else ""), []
-        elif line.startswith("+") and not line.startswith("+++"):
-            added.append(line[1:])
-    yield from flush()
+    try:
+        assert proc.stdout is not None  # noqa: S101 — stdout=PIPE
+        for raw_line in proc.stdout:
+            bytes_read += len(raw_line)
+            if bytes_read > max_bytes:
+                capped = True
+                break
+            line = raw_line.decode("utf-8", "replace").rstrip("\r\n")
+            if line.startswith("@@commit "):
+                yield from flush()
+                commit, path, added = line[9:].strip(), "", []
+            elif line.startswith("+++ "):
+                yield from flush()
+                path, added = (line[6:] if line.startswith("+++ b/") else ""), []
+            elif line.startswith("+") and not line.startswith("+++"):
+                added.append(line[1:])
+        yield from flush()
+    finally:
+        if capped and proc.poll() is None:
+            proc.terminate()
+        if proc.stdout is not None:
+            proc.stdout.close()
+        stderr_bytes = b""
+        if proc.stderr is not None:
+            try:
+                stderr_bytes = proc.stderr.read(4096)
+            finally:
+                proc.stderr.close()
+        try:
+            rc = proc.wait(timeout=10 if capped else GIT_TIMEOUT)
+        except subprocess.TimeoutExpired as e:
+            proc.kill()
+            proc.wait()
+            if not capped:
+                raise GitUnavailable(
+                    tr(f"git log: таймаут {GIT_TIMEOUT} с", f"git log: timed out after {GIT_TIMEOUT}s")
+                ) from e
+            rc = 0
+    if not capped and rc != 0:
+        msg = stderr_bytes.decode("utf-8", "replace").strip().splitlines()
+        fallback = tr(f"код {rc}", f"exit code {rc}")
+        raise GitUnavailable(f"git log: {msg[0][:200] if msg else fallback}")

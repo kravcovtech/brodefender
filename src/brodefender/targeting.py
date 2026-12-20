@@ -194,8 +194,14 @@ def _access_form_schema() -> type[AccessForm]:
         host=(str, Field(description="Server address (IP or domain) or alias from ~/.ssh/config")),
         port=(int, Field(default=22, description="SSH port")),
         user=(str, Field(default="", description="SSH user")),
-        identity_file=(str, Field(default="", description="Path to private key (leave empty for default keys and agent)")),
-        web_root=(str, Field(default="", description="Site directory on the server (leave empty to detect from nginx)")),
+        identity_file=(
+            str,
+            Field(default="", description="Path to private key (leave empty for default keys and agent)"),
+        ),
+        web_root=(
+            str,
+            Field(default="", description="Site directory on the server (leave empty to detect from nginx)"),
+        ),
         allowed=(bool, Field(default=False, description="I am authorized to audit this server")),
     )
 

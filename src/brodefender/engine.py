@@ -130,16 +130,23 @@ def _run_audit_impl(
         if isinstance(external, External):
             coverage += external.coverage()
         else:
-            why = ctx.facts.get("external_note") or tr("внешние проверки не выполнялись", "external checks were not run")
+            why = ctx.facts.get("external_note") or tr(
+                "внешние проверки не выполнялись", "external checks were not run"
+            )
             coverage.append(CoverageItem(subject="external", status="not_checked", reason=why))
     if scope in ("all", "server"):
         if server_ready:
             coverage += extra_coverage(ctx)
         else:
             where = (
-                tr(f"цель {target.describe()}: данные не собраны", f"target {target.describe()}: server data not collected")
+                tr(
+                    f"цель {target.describe()}: данные не собраны",
+                    f"target {target.describe()}: server data not collected",
+                )
                 if target
-                else tr("сервер не найден в файлах проекта и в реестре", "server not found in project files or registry")
+                else tr(
+                    "сервер не найден в файлах проекта и в реестре", "server not found in project files or registry"
+                )
             )
             areas = ", ".join(sorted(a.value for a in SERVER_AREAS))
             coverage.append(

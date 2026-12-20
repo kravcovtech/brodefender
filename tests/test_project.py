@@ -38,7 +38,13 @@ def no_env(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.mark.anyio
 @pytest.mark.parametrize(
     "env_var",
-    ["BRODEFENDER_PROJECT_DIR", "CLAUDE_PROJECT_DIR", "CODEX_PROJECT_DIR", "ANTIGRAVITY_WORKSPACE_DIR", "WORKSPACE_FOLDER"],
+    [
+        "BRODEFENDER_PROJECT_DIR",
+        "CLAUDE_PROJECT_DIR",
+        "CODEX_PROJECT_DIR",
+        "ANTIGRAVITY_WORKSPACE_DIR",
+        "WORKSPACE_FOLDER",
+    ],
 )
 async def test_env_project_dir_used(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, env_var: str) -> None:
     for var in (

@@ -56,7 +56,9 @@ NEVER: tuple[TrivialItem, ...] = (
         ),
         "headers X-XSS-Protection, Referrer-Policy, Permissions-Policy, X-Powered-By, version in Server",
     ),
-    TrivialItem("dns-meta", "security.txt, DNSSEC, CAA", _has(r"security\.txt|dnssec|\bcaa\b"), "security.txt, DNSSEC, CAA"),
+    TrivialItem(
+        "dns-meta", "security.txt, DNSSEC, CAA", _has(r"security\.txt|dnssec|\bcaa\b"), "security.txt, DNSSEC, CAA"
+    ),
     TrivialItem(
         "tls-ciphers",
         "шифры TLS 1.2 без практической атаки, нет TLS 1.3",

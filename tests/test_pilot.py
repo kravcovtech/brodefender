@@ -66,7 +66,10 @@ CI = """jobs:
 def test_ci_service_database_password_is_not_a_leak() -> None:
     hits, guarded = leaks.scan_text(".github/workflows/ci.yml", CI)
     assert hits == [] and len(guarded) == 3 and all("CI-сервиса" in why for _p, why in guarded)
-    prod = CI + "  deploy:\n    env:\n      PGPASSWORD: Zq8vR2pLm4wX\n      DB_URL: postgres://app:Zq8vR2pLm4wX@db.prod.example.com/app\n"
+    prod = (
+        CI
+        + "  deploy:\n    env:\n      PGPASSWORD: Zq8vR2pLm4wX\n      DB_URL: postgres://app:Zq8vR2pLm4wX@db.prod.example.com/app\n"
+    )
     assert {h.line for h in leaks.scan_text(".github/workflows/ci.yml", prod)[0]} == {17, 18}  # a real DB in CI
     assert leaks.scan_text("deploy/settings.yml", CI)[0]  # not a CI file: the same lines are findings
 
@@ -103,7 +106,9 @@ def test_det03_ignores_panel_blocks(tmp_path: Path) -> None:
 
 
 def test_scp_destination_is_not_the_site_directory() -> None:
-    assert _site_dir("/opt/app/bin/") is None and _site_dir("/etc/nginx") is None and _site_dir("/var/backups/x") is None
+    assert (
+        _site_dir("/opt/app/bin/") is None and _site_dir("/etc/nginx") is None and _site_dir("/var/backups/x") is None
+    )
     assert _site_dir("/opt/app/current") == "/opt/app/current" and _site_dir("/var/www/site") == "/var/www/site"
 
 

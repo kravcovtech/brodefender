@@ -45,7 +45,9 @@ def write_feed(out_dir: Path, filename: str, data: Any, manifest_files: dict[str
     manifest_files[filename] = {"sha256": canonical_sha256(data), "bytes": len(text.encode("utf-8"))}
 
 
-def merge_product_items(items_by_product: dict[str, list[dict[str, Any]]], kev_ids: set[str]) -> dict[str, list[dict[str, Any]]]:
+def merge_product_items(
+    items_by_product: dict[str, list[dict[str, Any]]], kev_ids: set[str]
+) -> dict[str, list[dict[str, Any]]]:
     """Deduplicate by advisory ID per product and mark KEV exploitation flag."""
     out: dict[str, list[dict[str, Any]]] = {}
     for product in PRODUCTS:
@@ -126,7 +128,9 @@ def build_from_sources(
     kev_ids: set[str] = set()
 
     owns_client = client is None
-    http = client or httpx.Client(timeout=60.0, follow_redirects=True, headers={"User-Agent": "brodefender-feeds-builder/1.0"})
+    http = client or httpx.Client(
+        timeout=60.0, follow_redirects=True, headers={"User-Agent": "brodefender-feeds-builder/1.0"}
+    )
     try:
         # 1. CISA KEV + VulnCheck KEV
         cisa_data: dict[str, Any] = {}
@@ -255,7 +259,9 @@ def build_from_sources(
                         eol_map[prod] = r.json()
                 except Exception as e:
                     print(f"[warn] EOL {prod} fetch failed: {e}", file=sys.stderr)
-            write_feed(out_dir, "eol-bundle.json", {"schema_version": 1, "generated": now, "products": eol_map}, manifest_files)
+            write_feed(
+                out_dir, "eol-bundle.json", {"schema_version": 1, "generated": now, "products": eol_map}, manifest_files
+            )
     finally:
         if owns_client:
             http.close()
@@ -266,7 +272,9 @@ def build_from_sources(
         "products": list(PRODUCTS),
         "files": manifest_files,
     }
-    (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (out_dir / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     return manifest
 
 

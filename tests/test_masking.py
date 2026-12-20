@@ -36,12 +36,18 @@ SECRETS: list[tuple[str, str]] = [
     ("key " + "sk-ant-" + "api03-AbCdEfGhIjKlMnOpQrStUvWx", "sk-ant-" + "api03-AbCdEfGhIjKlMnOpQrStUvWx"),
     ("OPENAI " + "sk-proj-" + "AbCdEfGhIjKlMnOpQrStUvWxYz012", "sk-proj-" + "AbCdEfGhIjKlMnOpQrStUvWxYz012"),
     ("maps " + "AIza" + "SyA1234567890abcdefghijklmnopqrstuv", "AIza" + "SyA1234567890abcdefghijklmnopqrstuv"),
-    ("bot " + "1234567890:" + "AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsawQ", "1234567890:" + "AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsawQ"),
+    (
+        "bot " + "1234567890:" + "AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsawQ",
+        "1234567890:" + "AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsawQ",
+    ),
     (
         "jwt " + "eyJhbGciOiJIUzI1NiJ9." + "eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
         "eyJhbGciOiJIUzI1NiJ9." + "eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U",
     ),
-    ("SG." + "abcdefghijklmnopqrst." + "ABCDEFGHIJKLMNOPQRSTUV", "SG." + "abcdefghijklmnopqrst." + "ABCDEFGHIJKLMNOPQRSTUV"),
+    (
+        "SG." + "abcdefghijklmnopqrst." + "ABCDEFGHIJKLMNOPQRSTUV",
+        "SG." + "abcdefghijklmnopqrst." + "ABCDEFGHIJKLMNOPQRSTUV",
+    ),
     (
         "-----BEGIN " + "OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAE\nAAAA\n"
         "-----END " + "OPENSSH PRIVATE KEY-----",

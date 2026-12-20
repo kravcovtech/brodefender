@@ -87,9 +87,7 @@ def _auth(sf: ServerFacts, key: str) -> tuple[bool | None, str]:
         )
     if key == "memcached":
         return (d.get("sasl", "0") != "0"), f"{d['file']}: " + (
-            tr("SASL включён", "SASL enabled")
-            if d.get("sasl", "0") != "0"
-            else tr("без SASL", "without SASL")
+            tr("SASL включён", "SASL enabled") if d.get("sasl", "0") != "0" else tr("без SASL", "without SASL")
         )
     return None, tr("неизвестная служба", "unknown service")
 
@@ -287,9 +285,7 @@ class AppDbPrivileges(ServerRule):
         if p.status == "no_creds":
             return  # no database account in the application's files: nothing to check
         if p.status != "ok":
-            yield not_checked(
-                self.meta, f"{p.account or tr('учётка приложения', 'application account')}: {p.reason}"
-            )
+            yield not_checked(self.meta, f"{p.account or tr('учётка приложения', 'application account')}: {p.reason}")
             return
         if p.engine == "mysql":
             danger = [r for r in p.rows if mysql_danger(r)]
@@ -443,4 +439,3 @@ class DbEngineEol(ServerRule):
                     ),
                     refs=[f"https://endoflife.date/{slug}"],
                 )  # fmt: skip
-

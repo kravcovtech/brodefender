@@ -115,7 +115,9 @@ class NoLockFile(Rule):
             relevant = [i for i in installs if re.search(kind, i[2])]
             if not relevant:
                 yield suppressed(
-                    self.meta, lv, "fp_guard",
+                    self.meta,
+                    lv,
+                    "fp_guard",
                     tr(
                         f"{rel}: lock нет, но деплой зависимости не ставит",
                         f"{rel}: no lock file, but deployment does not install dependencies",
@@ -250,7 +252,9 @@ class UnpinnedActions(_CiRule):
                 continue
             if not (secrets or writes):
                 yield suppressed(
-                    self.meta, lv, "fp_guard",
+                    self.meta,
+                    lv,
+                    "fp_guard",
                     tr(f"{rel}: нет секретов и прав записи", f"{rel}: no secrets and no write permissions"),
                     rel,
                 )
@@ -419,7 +423,9 @@ class ScriptsWithoutSri(Rule):
                     continue
                 if _provider(url):
                     yield suppressed(
-                        self.meta, lv, "fp_guard",
+                        self.meta,
+                        lv,
+                        "fp_guard",
                         tr(f"{rel}: {host} — провайдер без SRI", f"{rel}: {host} — provider without SRI by design"),
                         rel,
                     )

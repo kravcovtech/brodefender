@@ -93,13 +93,17 @@ def test_ver04_drupal_joomla_magento_vulnerable_and_clean(tmp_path: Path, monkey
 
     vuln_proj = tmp_path / "drupal_vuln"
     (vuln_proj / "core" / "lib").mkdir(parents=True)
-    (vuln_proj / "core" / "lib" / "Drupal.php").write_text("<?php class Drupal { const VERSION = '10.3.1'; }\n", encoding="utf-8")
+    (vuln_proj / "core" / "lib" / "Drupal.php").write_text(
+        "<?php class Drupal { const VERSION = '10.3.1'; }\n", encoding="utf-8"
+    )
     res_vuln = run_audit(vuln_proj, "code", facts={"vulndata": b}).run
     assert any(f.rule_id == "VER-04" and "Drupal 10.3.1" in f.title for f in res_vuln.findings)
 
     clean_proj = tmp_path / "drupal_clean"
     (clean_proj / "core" / "lib").mkdir(parents=True)
-    (clean_proj / "core" / "lib" / "Drupal.php").write_text("<?php class Drupal { const VERSION = '10.3.2'; }\n", encoding="utf-8")
+    (clean_proj / "core" / "lib" / "Drupal.php").write_text(
+        "<?php class Drupal { const VERSION = '10.3.2'; }\n", encoding="utf-8"
+    )
     res_clean = run_audit(clean_proj, "code", facts={"vulndata": b}).run
     assert not any(f.rule_id == "VER-04" for f in res_clean.findings)
 
@@ -121,10 +125,12 @@ def test_code13_docker_eol_privileged_secrets_and_clean(tmp_path: Path) -> None:
     dirty.mkdir()
     fake_stripe = "sk_" + "live_" + "99999999999999999"
     (dirty / "Dockerfile").write_text(
-        f"FROM node:18-alpine\nENV STRIPE_API_KEY={fake_stripe}\nCMD [\"node\", \"app.js\"]\n",
+        f'FROM node:18-alpine\nENV STRIPE_API_KEY={fake_stripe}\nCMD ["node", "app.js"]\n',
         encoding="utf-8",
     )
-    (dirty / "docker-compose.yml").write_text("services:\n  app:\n    build: .\n    privileged: true\n", encoding="utf-8")
+    (dirty / "docker-compose.yml").write_text(
+        "services:\n  app:\n    build: .\n    privileged: true\n", encoding="utf-8"
+    )
     res_dirty = run_audit(dirty, "code", facts={"vulndata": b}).run
     titles = [f.title for f in res_dirty.findings if f.rule_id == "CODE-13"]
     assert len(titles) == 3
@@ -136,7 +142,7 @@ def test_code13_docker_eol_privileged_secrets_and_clean(tmp_path: Path) -> None:
     clean = tmp_path / "docker_clean"
     clean.mkdir()
     (clean / "Dockerfile").write_text(
-        "FROM node:22-alpine\nENV STRIPE_API_KEY=${STRIPE_API_KEY}\nUSER node\nCMD [\"node\", \"app.js\"]\n",
+        'FROM node:22-alpine\nENV STRIPE_API_KEY=${STRIPE_API_KEY}\nUSER node\nCMD ["node", "app.js"]\n',
         encoding="utf-8",
     )
     (clean / "docker-compose.yml").write_text("services:\n  app:\n    image: node:22-alpine\n", encoding="utf-8")

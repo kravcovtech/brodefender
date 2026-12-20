@@ -117,7 +117,9 @@ def test_central_wordpress_index_and_extended_kev(tmp_path: Path, monkeypatch: p
 
     def handler(req: httpx.Request) -> httpx.Response:
         if req.url.host == "www.cisa.gov":
-            return httpx.Response(200, json={"catalogVersion": "2026.12", "vulnerabilities": [{"cveID": "CVE-2021-44228"}]})
+            return httpx.Response(
+                200, json={"catalogVersion": "2026.12", "vulnerabilities": [{"cveID": "CVE-2021-44228"}]}
+            )
         if req.url.host == "api.wordpress.org":
             return httpx.Response(200, json={"6.7.1": "latest"})
         return httpx.Response(404, json={})
@@ -211,7 +213,16 @@ def test_feeds_builder_primary_parsers_and_offline_cli(tmp_path: Path) -> None:
 
     # Abuse.ch parsers
     tf = sources.parse_abusech_threatfox(
-        {"data": [{"ioc_type": "ip:port", "ioc": "198.51.100.44:443", "confidence_level": 90, "malware_printable": "CobaltStrike"}]}
+        {
+            "data": [
+                {
+                    "ioc_type": "ip:port",
+                    "ioc": "198.51.100.44:443",
+                    "confidence_level": 90,
+                    "malware_printable": "CobaltStrike",
+                }
+            ]
+        }
     )
     feodo = sources.parse_abusech_feodo([{"ip_address": "198.51.100.55", "malware": "QakBot"}])
     assert len(tf) == 1 and tf[0]["value"] == "198.51.100.44" and tf[0]["verified"] is True
@@ -321,7 +332,9 @@ def test_feeds_builder_live_ghsa_and_bdu_xlsx(tmp_path: Path) -> None:
         if "bdu.fstec.ru" in url:
             return httpx.Response(200, content=xlsx_bytes)
         if "known_exploited_vulnerabilities.json" in url:
-            return httpx.Response(200, json={"vulnerabilities": [{"cveID": "CVE-2026-77777", "dateAdded": "2026-12-01"}]})
+            return httpx.Response(
+                200, json={"vulnerabilities": [{"cveID": "CVE-2026-77777", "dateAdded": "2026-12-01"}]}
+            )
         return httpx.Response(404, json={})
 
     out_dir = tmp_path / "live_feeds"

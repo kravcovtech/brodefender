@@ -40,6 +40,21 @@ _NOT_SECRET_VALUE = re.compile(
 )
 
 
+_MASK_TOKEN_RE = re.compile(r"«[a-z0-9_]+, \d+ (?:симв\.|chars)»")
+_HIGH_CONFIDENCE_KINDS = frozenset(
+    {
+        "private_key",
+        "private_key_partial",
+        "aws_access_key",
+        "github_token",
+        "gitlab_token",
+        "stripe_key",
+        "anthropic_key",
+        "openai_key",
+    }
+)
+
+
 @dataclass(frozen=True)
 class _Pattern:
     kind: str
@@ -57,6 +72,10 @@ _PATTERNS: tuple[_Pattern, ...] = (
         "private_key",
         r"(?P<val>-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----[\s\S]+?"
         r"-----END (?:[A-Z0-9 ]+ )?PRIVATE KEY-----)",
+    ),
+    _p(
+        "private_key_partial",
+        r"(?P<val>-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----[\s\S]{20,})",
     ),
     _p(
         "url_credentials",
@@ -155,10 +174,18 @@ class Masker:
         return obj
 
     def assert_clean(self, text: str, where: str) -> None:
-        """Fail closed: refuse to emit text that still contains a known secret value."""
+        """Fail closed: refuse to emit text that still contains a known secret or high-confidence token."""
         for value, kind in self._known.items():
             if value in text:
                 raise SecretLeakError(f"{where}: known secret of type '{kind}' is still present")
+        for pat in _PATTERNS:
+            if pat.kind not in _HIGH_CONFIDENCE_KINDS:
+                continue
+            m = pat.regex.search(text)
+            if m is not None:
+                val = m.group(pat.group)
+                if val and not _NOT_SECRET_VALUE.match(val.strip()) and not _MASK_TOKEN_RE.search(val):
+                    raise SecretLeakError(f"{where}: unmasked high-confidence secret of type '{pat.kind}' is present")
 
 
 class SecretLeakError(RuntimeError):
@@ -169,7 +196,7 @@ def _replacer(pat: _Pattern, masker: Masker) -> Callable[[re.Match[str]], str]:
     def repl(m: re.Match[str]) -> str:
         group = "qval" if pat.kind == "assignment" and m.groupdict().get("qval") is not None else pat.group
         value = m.group(group)
-        if value is None or _NOT_SECRET_VALUE.match(value.strip()) or "«" in value:
+        if value is None or _NOT_SECRET_VALUE.match(value.strip()) or _MASK_TOKEN_RE.search(value):
             return m.group(0)
         start, end = m.start(group) - m.start(0), m.end(group) - m.start(0)
         whole = m.group(0)

@@ -430,7 +430,10 @@ class Certificate(ExtRule):
                 renew, where = renewal_signs(ctx)
                 if renew:
                     yield suppressed(
-                        self.meta, site, url, "fp_guard",
+                        self.meta,
+                        site,
+                        url,
+                        "fp_guard",
                         tr(f"автопродление настроено ({where})", f"auto-renewal configured ({where})"),
                     )
                     continue
@@ -443,9 +446,13 @@ class Certificate(ExtRule):
                         ),
                     )  # fmt: skip
                     continue
-                why = where if renew is False else tr(
-                    "сертификат ACME продлевается за 30 дней — продление не сработало",
-                    "ACME certificates normally renew 30 days before expiry — renewal failed",
+                why = (
+                    where
+                    if renew is False
+                    else tr(
+                        "сертификат ACME продлевается за 30 дней — продление не сработало",
+                        "ACME certificates normally renew 30 days before expiry — renewal failed",
+                    )
                 )
                 yield finding(
                     self.meta, site,
@@ -489,7 +496,10 @@ class LegacyTls(ExtRule):
             if res.accepted is None:
                 yield not_checked(
                     self.meta,
-                    tr(f"{site.domain}: TLS 1.0 не проверен — {res.note}", f"{site.domain}: TLS 1.0 not checked — {res.note}"),
+                    tr(
+                        f"{site.domain}: TLS 1.0 не проверен — {res.note}",
+                        f"{site.domain}: TLS 1.0 not checked — {res.note}",
+                    ),
                 )
                 continue
             if not res.accepted:
@@ -525,7 +535,10 @@ CDN_HEADERS = (("cf-ray", None, "Cloudflare"), ("x-amz-cf-id", None, "CloudFront
                ("server", re.compile(r"cloudflare|ddos-guard|qrator|ngenix|stormwall|cdnvideo|gcore|sucuri|akamai", re.I), None),
                ("x-served-by", re.compile(r"cache-", re.I), "Fastly"))  # fmt: skip
 APP_PORTS = (3000, 3001, 4000, 5000, 5173, 8000, 8080, 8081, 8888)
-_GENERIC = re.compile(r"welcome to nginx|apache2? (?:ubuntu|debian)? ?default page|test page|it works|^$|403 forbidden|404 not found", re.I)
+_GENERIC = re.compile(
+    r"welcome to nginx|apache2? (?:ubuntu|debian)? ?default page|test page|it works|^$|403 forbidden|404 not found",
+    re.I,
+)
 
 
 def cdn_of(r: Resp) -> str | None:
@@ -567,7 +580,9 @@ class OriginBypassesCdn(ExtRule):
             if ext.sites:
                 yield not_checked(
                     self.meta,
-                    tr("IP сервера неизвестен — обход CDN не проверен", "server IP is unknown — CDN bypass not checked"),
+                    tr(
+                        "IP сервера неизвестен — обход CDN не проверен", "server IP is unknown — CDN bypass not checked"
+                    ),
                 )
             return
         for site in ext.probe_sites():
@@ -699,4 +714,3 @@ class DefaultServer(ExtRule):
                 ),
             )  # fmt: skip
             return
-

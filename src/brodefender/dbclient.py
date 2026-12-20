@@ -240,16 +240,20 @@ def wp_admins_query(database: str, prefix: str) -> str:
                 "WordPress database name or table prefix failed validation",
             )
         )
-    return (f"SELECT u.user_login, u.user_registered FROM `{database}`.`{prefix}users` u "  # noqa: S608 — identifiers checked by _IDENT
-            f"JOIN `{database}`.`{prefix}usermeta` m ON m.user_id = u.ID "
-            f"WHERE m.meta_key = '{prefix}capabilities' AND m.meta_value LIKE '%administrator%'")
+    return (
+        f"SELECT u.user_login, u.user_registered FROM `{database}`.`{prefix}users` u "  # noqa: S608 — identifiers checked by _IDENT
+        f"JOIN `{database}`.`{prefix}usermeta` m ON m.user_id = u.ID "
+        f"WHERE m.meta_key = '{prefix}capabilities' AND m.meta_value LIKE '%administrator%'"
+    )
 
 
 def bx_admins_query(database: str) -> str:
     if not _IDENT.match(database):
         raise UnsafeQuery(tr("имя базы Битрикс не прошло проверку", "Bitrix database name failed validation"))
-    return (f"SELECT u.LOGIN, u.DATE_REGISTER FROM `{database}`.`b_user` u "  # noqa: S608 — identifier checked by _IDENT
-            f"JOIN `{database}`.`b_user_group` g ON g.USER_ID = u.ID WHERE g.GROUP_ID = 1")
+    return (
+        f"SELECT u.LOGIN, u.DATE_REGISTER FROM `{database}`.`b_user` u "  # noqa: S608 — identifier checked by _IDENT
+        f"JOIN `{database}`.`b_user_group` g ON g.USER_ID = u.ID WHERE g.GROUP_ID = 1"
+    )
 
 
 def parse_pairs(out: str) -> list[tuple[str, str]]:
@@ -315,14 +319,15 @@ async def cms_state(conn: ssh.Connection, c: Collected, web_root: str | None, ma
             )
         else:
             try:
-                q = wp_options_query(cr.database, m.group(1))
+                q_opts = wp_options_query(cr.database, m.group(1))
+                q_admins = wp_admins_query(cr.database, m.group(1))
             except UnsafeQuery as e:
                 st.notes.append(str(e))
             else:
-                out = await _state_query(conn, cr, q, masker, "WordPress", st)
+                out = await _state_query(conn, cr, q_opts, masker, "WordPress", st)
                 if out is not None:
                     st.wp_active, st.wp_themes, st.wp_registration = parse_wp_options(out)
-                out = await _state_query(conn, cr, wp_admins_query(cr.database, m.group(1)), masker, "WordPress", st)
+                out = await _state_query(conn, cr, q_admins, masker, "WordPress", st)
                 if out is not None:
                     st.wp_admins = parse_pairs(out)
     bx_cfg = next((p for p in configs if p.endswith(("/bitrix/.settings.php", "/bitrix/php_interface/dbconn.php"))),

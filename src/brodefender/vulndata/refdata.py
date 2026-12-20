@@ -287,7 +287,10 @@ class PhpMitigation(_Strict):
     def _consistent(self) -> PhpMitigation:
         if not self.source.endswith(self.id):
             raise ValueError(
-                tr(f"{self.id}: ссылка ведёт на другой бюллетень", f"{self.id}: source URL points to a different advisory")
+                tr(
+                    f"{self.id}: ссылка ведёт на другой бюллетень",
+                    f"{self.id}: source URL points to a different advisory",
+                )
             )
         if self.introduced is not None and _upstream(self.introduced) is None:
             raise ValueError(

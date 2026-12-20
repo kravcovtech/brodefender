@@ -15,8 +15,12 @@ GOOD_BX = {
 
 
 def test_shipped_reference_files_are_valid() -> None:
-    assert refdata.validate_all() == {"bitrix-advisories.yaml": None, "iocs.yaml": None, "panels.yaml": None,
-                                     "php-mitigations.yaml": None}
+    assert refdata.validate_all() == {
+        "bitrix-advisories.yaml": None,
+        "iocs.yaml": None,
+        "panels.yaml": None,
+        "php-mitigations.yaml": None,
+    }
     bx = refdata.bitrix()
     assert bx.advisories and all(a.source and a.checked for a in bx.advisories)
     assert bx.match("vote", "21.0.0") and not bx.match("vote", "21.0.100")
