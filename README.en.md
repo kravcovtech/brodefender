@@ -1,8 +1,17 @@
-# BroDefender
+# BroDefender — Security Audit for Code, Linux Servers & Websites
 
-**BroDefender** is a strictly **read-only**, cross-IDE security audit tool for project repositories, Linux servers (over SSH), and websites (safe GET/HEAD/OPTIONS probes), shipped as an **MCP server + Agent Skill + native plugin** for **Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor / Windsurf**.
+**BroDefender** is an automated security audit tool for your projects. It inspects **source code**, **Linux servers (over SSH)**, and **live websites** to find vulnerabilities, leaked secrets, misconfigurations, and signs of compromise (web shells, miners, backdoors) — then generates a clear owner report and an actionable remediation plan.
+
+It runs strictly **read-only** (never modifies files or server state) as an **MCP server, Agent Skill, and native plugin** for AI agents in **Antigravity**, **Claude Code**, **OpenAI Codex**, and **Cursor / Windsurf**.
 
 > [Русская документация](https://github.com/kravcovtech/brodefender/blob/main/README.md) · License: [MIT](https://github.com/kravcovtech/brodefender/blob/main/LICENSE)
+
+### Why BroDefender
+
+- **Instant security visibility:** a single prompt to your IDE agent replaces dozens of manual checks across code, dependencies, Docker, OS packages, and web servers.
+- **Real risks, not noise:** detects leaked credentials, known CVEs (including actively exploited KEV), end-of-life software, CMS vulnerabilities (WordPress, 1C-Bitrix, etc.), and active indicators of compromise (IOC).
+- **Ready-to-ship remediation:** produces an executive report (`report.md`) prioritized by `P0/P1/P2` plus a step-by-step fix guide (`tz.md`) with config snippets and verification commands.
+- **Safe & private by design:** strictly read-only with rate-limited external probes; your source code, git history, and credentials never leave your machine.
 
 ---
 
