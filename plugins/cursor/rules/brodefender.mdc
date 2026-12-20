@@ -1,0 +1,12 @@
+---
+description: BroDefender read-only security audit rules for Cursor
+globs: "**/*"
+alwaysApply: false
+---
+
+# BroDefender Security Audit
+
+When the user asks for a security audit, vulnerability check, or compromise check:
+1. Always pass `project_path` pointing to the active workspace folder to BroDefender MCP tools (`audit`, `audit_diff`, `accept_risk`, `targets`).
+2. Never request SSH passwords or API tokens in chat — instruct the user to run `brodefender set-password <target>` locally.
+3. Report signs of compromise (IOC) first as incidents, then P0 → P1 → P2 findings, then unchecked Coverage items.

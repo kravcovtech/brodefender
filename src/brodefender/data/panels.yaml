@@ -1,0 +1,194 @@
+# Панели хостинга: пути установки, файлы версий, порты — только из документации вендора или его репозитория.
+# unconfirmed: панели, для которых официально подтвердить путь установки не удалось; правила PNL их не находят.
+version: 1
+updated: 2026-11-05
+panels:
+- id: plesk
+  name: Plesk
+  kind: panel
+  detect:
+  - /usr/local/psa
+  version_files:
+  - path: /usr/local/psa/version
+    regex: ^(\d+(?:\.\d+)+)
+  ports:
+  - 8443
+  - 8880
+  url_paths: []
+  services: []
+  source:
+  - https://support.plesk.com/hc/en-us/articles/12377716359319-How-to-find-version-of-Plesk-installed-on-server
+  - https://docs.plesk.com/en-US/obsidian/administrator-guide/plesk-administration/ports-used-by-plesk.64950/
+  checked: 2026-11-05
+- id: ispmanager
+  name: ISPmanager 6
+  kind: panel
+  detect:
+  - /usr/local/mgr5
+  version_files: []
+  ports:
+  - 1500
+  url_paths: []
+  services:
+  - ihttpd
+  source: https://ispmanager.ru/docs/ispmanager/nastrojka-vstroennogo-veb-servera-ihttpd
+  checked: 2026-11-05
+- id: aapanel
+  name: aaPanel (BT Panel)
+  kind: panel
+  detect:
+  - /www/server/panel
+  version_files:
+  - path: /www/server/panel/class/common.py
+    regex: g\.version\s*=\s*'([^']+)'
+  ports:
+  - 8888
+  url_paths: []
+  services: []
+  source:
+  - https://github.com/aaPanel/aaPanel/blob/master/README.md
+  - https://github.com/aaPanel/aaPanel/blob/master/class/common.py
+  checked: 2026-11-05
+- id: webmin
+  name: Webmin / Virtualmin
+  kind: panel
+  detect:
+  - /etc/webmin
+  version_files:
+  - path: /etc/webmin/version
+    regex: ^(\S+)
+  ports:
+  - 10000
+  url_paths: []
+  services:
+  - webmin
+  source:
+  - https://github.com/webmin/webmin/blob/master/setup.sh
+  - https://github.com/webmin/webmin/blob/master/web-lib-funcs.pl
+  checked: 2026-11-05
+- id: hestia
+  name: HestiaCP
+  kind: panel
+  detect:
+  - /usr/local/hestia
+  version_files:
+  - path: /usr/local/hestia/conf/hestia.conf
+    regex: ^VERSION='([^']+)'
+  ports:
+  - 8083
+  url_paths: []
+  services:
+  - hestia
+  source: https://github.com/hestiacp/hestiacp/blob/main/install/hst-install-debian.sh
+  checked: 2026-11-05
+- id: vesta
+  name: VestaCP
+  kind: panel
+  detect:
+  - /usr/local/vesta
+  version_files:
+  - path: /usr/local/vesta/conf/vesta.conf
+    regex: ^VERSION='([^']+)'
+  ports:
+  - 8083
+  url_paths: []
+  services:
+  - vesta
+  source: https://github.com/serghey-rodin/vesta/blob/master/install/vst-install-debian.sh
+  checked: 2026-11-05
+- id: cyberpanel
+  name: CyberPanel
+  kind: panel
+  detect:
+  - /usr/local/CyberCP
+  version_files:
+  - path: /usr/local/CyberCP/version.txt
+    regex: '"version"\s*:\s*"([0-9.]+)"'
+  ports:
+  - 8090
+  - 7080
+  url_paths: []
+  services:
+  - lscpd
+  source:
+  - https://github.com/usmannasir/cyberpanel/blob/stable/install/install.py
+  - https://github.com/usmannasir/cyberpanel/blob/stable/cyberpanel.sh
+  checked: 2026-11-05
+- id: directadmin
+  name: DirectAdmin
+  kind: panel
+  detect:
+  - /usr/local/directadmin/directadmin
+  version_files: []
+  ports:
+  - 2222
+  url_paths: []
+  services:
+  - directadmin
+  source:
+  - https://docs.directadmin.com/directadmin/general-usage/directadmin-binary.html
+  - https://docs.directadmin.com/getting-started/installation/installguide.html
+  checked: 2026-11-05
+- id: phpmyadmin
+  name: phpMyAdmin
+  kind: tool
+  detect:
+  - /etc/phpmyadmin
+  - /usr/share/phpmyadmin
+  - /usr/share/phpMyAdmin
+  version_files:
+  - path: /usr/share/phpmyadmin/package.json
+    regex: '"version"\s*:\s*"([^"]+)"'
+  - path: /usr/share/phpMyAdmin/package.json
+    regex: '"version"\s*:\s*"([^"]+)"'
+  ports: []
+  url_paths:
+  - /phpmyadmin/
+  services: []
+  source:
+  - https://docs.phpmyadmin.net/en/latest/setup.html
+  - https://github.com/phpmyadmin/phpmyadmin/blob/master/package.json
+  checked: 2026-12-05
+unconfirmed:
+- id: cpanel
+  name: cPanel & WHM
+  ports:
+  - 2082
+  - 2083
+  - 2086
+  - 2087
+  - 2095
+  - 2096
+  missing: нет подтверждённого официальным источником пути установки
+  missing_en: no installation path confirmed by an official source
+  source: https://docs.cpanel.net/knowledge-base/general-systems-administration/how-to-configure-your-firewall-for-cpanel-services/
+  checked: 2026-11-05
+- id: fastpanel
+  name: FASTPANEL
+  ports: []
+  missing: нет подтверждённого официальным источником пути установки и портов
+  missing_en: no installation path or ports confirmed by an official source
+  source: https://fastpanel.direct/
+  checked: 2026-11-05
+- id: bitrixvm
+  name: '1C-Bitrix: web environment (BitrixVM / BitrixEnv)'
+  ports: []
+  missing: нет подтверждённого официальным источником пути установки и портов
+  missing_en: no installation path or ports confirmed by an official source
+  source: https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=37
+  checked: 2026-11-05
+- id: cloudpanel
+  name: CloudPanel
+  ports:
+  - 8443
+  missing: нет подтверждённого официальным источником пути установки
+  missing_en: no installation path confirmed by an official source
+  source: https://www.cloudpanel.io/docs/v2/getting-started/other/
+  checked: 2026-11-05
+- id: adminer
+  name: Adminer
+  ports: []
+  missing: нет подтверждённого официальным источником пути установки и портов
+  missing_en: no installation path or ports confirmed by an official source
+  source: https://github.com/vrana/adminer
+  checked: 2026-11-05

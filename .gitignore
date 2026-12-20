@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.brodefender-hygiene.local
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Guard reports (contain sensitive data)
+.brodefender/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

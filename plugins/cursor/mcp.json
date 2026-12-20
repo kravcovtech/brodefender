@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "brodefender": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "brodefender",
+        "brodefender-mcp"
+      ]
+    }
+  }
+}

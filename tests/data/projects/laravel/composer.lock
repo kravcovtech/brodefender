@@ -1,0 +1,12 @@
+{
+  "_readme": ["test fixture"],
+  "packages": [
+    {"name": "laravel/framework", "version": "v10.48.4"},
+    {"name": "guzzlehttp/psr7", "version": "1.8.0"},
+    {"name": "symfony/http-kernel", "version": "v6.4.0"},
+    {"name": "fixture/private-lib", "version": "dev-main"}
+  ],
+  "packages-dev": [
+    {"name": "phpunit/phpunit", "version": "9.5.0"}
+  ]
+}

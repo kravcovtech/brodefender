@@ -1,0 +1,12 @@
+{
+  "name": "brodefender",
+  "version": "1.0.0",
+  "description": "Read-only security audit MCP server & skill for codebases, Linux servers (SSH), and websites.",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "audit",
+    "mcp",
+    "devsecops"
+  ]
+}

@@ -1,0 +1,145 @@
+version: 1
+updated: 2026-12-18
+advisories:
+  - id: "BDU:2022-01141"
+    aliases: ["CVE-2022-27228"]
+    module: vote
+    affected: "<21.0.100"
+    fixed: "21.0.100"
+    severity: critical
+    cvss: 9.8
+    summary: "Модуль опросов vote: удалённый неавторизованный злоумышленник может записать произвольные файлы и выполнить код на сервере"
+    summary_en: "Vote module: remote unauthenticated attacker can write arbitrary files and execute code on the server"
+    source: "https://bdu.fstec.ru/vul/2022-01141"
+    source_date: 2022-03-04
+    checked: 2026-11-05
+
+  - id: "BDU:2023-05857"
+    aliases: []
+    module: landing
+    affected: "<23.850.0"
+    fixed: "23.850.0"
+    severity: critical
+    cvss: 10.0
+    summary: "Модуль landing: состояние гонки, удалённый нарушитель может выполнить команды ОС на сервере и получить контроль над ресурсами"
+    summary_en: "Landing module: race condition allows a remote attacker to execute OS commands on the server and take control of resources"
+    source: "https://bdu.fstec.ru/vul/2023-05857"
+    source_date: 2023-09-19
+    checked: 2026-11-05
+
+  - id: "BDU:2025-00765"
+    aliases: []
+    module: ui
+    affected: "<24.1100.0"
+    fixed: "24.1100.0"
+    severity: high
+    cvss: 7.3
+    summary: "Модуль ui: удалённый нарушитель может выполнить произвольный код через специально сформированный HTTP-запрос"
+    summary_en: "UI module: remote attacker can execute arbitrary code via a specially crafted HTTP request"
+    source: "https://bdu.fstec.ru/vul/2025-00765"
+    source_date: 2025-01-27
+    checked: 2026-11-05
+
+  - id: "BDU:2025-08662"
+    aliases: []
+    module: fileman
+    affected: "<24.500.100"
+    fixed: "24.500.100"
+    severity: high
+    cvss: 7.1
+    summary: "Модуль fileman: превышение привилегий при копировании файлов, доступ к защищаемым файлам за пределами веб-директории (оценка 7.1 по CVSS 4.0)"
+    summary_en: "Fileman module: privilege escalation when copying files, allowing access to protected files outside the web directory (CVSS 4.0 score 7.1)"
+    source: "https://www.1c-bitrix.ru/vul/25346784/"
+    source_date: 2025-07-15
+    checked: 2026-11-05
+
+  - id: "BDU:2025-08663"
+    aliases: []
+    module: main
+    affected: "<25.100.400"
+    fixed: "25.100.400"
+    severity: high
+    cvss: 7.1
+    summary: "Модуль main: превышение привилегий при редактировании почтовых шаблонов, доступ к конфигурационным и исполняемым файлам (оценка 7.1 по CVSS 4.0)"
+    summary_en: "Main module: privilege escalation when editing mail templates, allowing access to configuration and executable files (CVSS 4.0 score 7.1)"
+    source: "https://www.1c-bitrix.ru/vul/25346794/"
+    source_date: 2025-07-15
+    checked: 2026-11-05
+
+  - id: "BDU:2025-08664"
+    aliases: []
+    module: iblock
+    affected: "<24.300.100"
+    fixed: "24.300.100"
+    severity: medium
+    cvss: 6.9
+    summary: "Модуль iblock: чтение произвольных файлов сервера при импорте инфоблока (оценка 6.9 по CVSS 4.0, требуются права администратора)"
+    summary_en: "Iblock module: arbitrary server file read during information block import (CVSS 4.0 score 6.9, administrator privileges required)"
+    source: "https://www.1c-bitrix.ru/vul/25346814/"
+    source_date: 2025-07-15
+    checked: 2026-11-05
+
+  - id: "BDU:2025-08665"
+    aliases: []
+    module: iblock
+    affected: "<24.300.100"
+    fixed: "24.300.100"
+    severity: medium
+    cvss: 6.9
+    summary: "Модуль iblock: чтение произвольных файлов сервера при импорте инфоблока из XML (оценка 6.9 по CVSS 4.0, требуются права администратора)"
+    summary_en: "Iblock module: arbitrary server file read during XML information block import (CVSS 4.0 score 6.9, administrator privileges required)"
+    source: "https://www.1c-bitrix.ru/vul/25346820/"
+    source_date: 2025-07-15
+    checked: 2026-11-05
+
+  - id: "BDU:2025-08666"
+    aliases: []
+    module: iblock
+    affected: "<24.300.100"
+    fixed: "24.300.100"
+    severity: high
+    cvss: null
+    summary: "Модуль iblock: локальное включение файла при изменении свойств инфоблока, возможно выполнение произвольного PHP-кода"
+    summary_en: "Iblock module: local file inclusion when modifying information block properties, potentially allowing arbitrary PHP code execution"
+    source: "https://www.1c-bitrix.ru/vul/25346824/"
+    source_date: 2025-07-15
+    checked: 2026-11-05
+
+  - id: "BDU:2026-05965"
+    aliases: []
+    module: landing
+    affected: "<25.1100.100"
+    fixed: "25.1100.100"
+    severity: critical
+    cvss: 9.9
+    summary: "Модуль landing: локальное включение файла (include/require) при редактировании страницы, удалённый нарушитель может выполнить произвольный код"
+    summary_en: "Landing module: local file inclusion (include/require) when editing a page, allowing a remote attacker to execute arbitrary code"
+    source: "https://bdu.fstec.ru/vul/2026-05965"
+    source_date: 2026-04-29
+    checked: 2026-11-05
+
+  - id: "BDU:2025-15620"
+    aliases: []
+    module: crm
+    affected: "<25.700.100"
+    fixed: "25.700.100"
+    severity: low
+    cvss: 3.1
+    summary: "Модуль crm: при заполнении CRM-формы злоумышленник может добавить посторонний контент в текст связанных email-рассылок"
+    summary_en: "CRM module: when submitting a CRM form, an attacker can inject extraneous content into related email notifications"
+    source: "https://www.1c-bitrix.ru/vul/27219936/"
+    source_date: 2025-12-11
+    checked: 2026-12-18
+
+  - id: "BDU:2026-04276"
+    aliases: []
+    module: main
+    affected: "<26.150.100"
+    fixed: "26.150.100"
+    severity: high
+    cvss: 8.5
+    summary: "Модуль main: несанкционированный доступ к информации о настройках почтовых отправлений"
+    summary_en: "Main module: unauthorized access to outgoing mail configuration details"
+    source: "https://www.1c-bitrix.ru/vul/28287820/"
+    source_date: 2026-04-10
+    checked: 2026-12-18

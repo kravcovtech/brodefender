@@ -1,0 +1,100 @@
+# Temporary measures from php-src security advisories (PHP-05): an ini setting that removes the demonstrated
+# attack path until PHP is updated. Only rows whose advisory gives a configuration measure for Linux SAPIs
+# (FPM, Apache mod_php); each row is checked against the advisory text, `checked` is the date of that check.
+#
+# Reviewed 2026-11-06 and 2026-12-18, all published php-src advisories (GitHub security advisories API), not included:
+#   CVE-2026-109618 (GHSA-w8hw-w9fx-j79w) — the measure is memory_limit=-1: it removes the memory cap of every
+#     request (denial of service), and no complete FPM exploit is shown; the update is the fix (PHP-01).
+#   CVE-2023-0662 — post_max_size close to zero: breaks every form; fixed in all supported branches.
+#   CVE-2024-4577, CVE-2024-8926 — Windows / PHP-CGI only.
+#   CVE-2026-91768 — listen.allowed_clients over IPv6 TCP; unix sockets, IPv4 and a firewall are not affected.
+#   CVE-2026-129481 (GHSA-g3vh-838c-65v7) — pm.max_requests=1 hurts FPM throughput heavily; update is the fix.
+#   CVE-2026-129496 (GHSA-gr4f-wgx5-jpfv) — syslog/startup-diagnostic cleanup, no single boolean php.ini toggle.
+#   CVE-2026-128988 (GHSA-8w5p-3fr7-83xp) — locale / mail.force_extra_parameters (depends on app code and locale).
+#   CVE-2026-150690 (GHSA-846w-7xwm-8x7c) — opcache.enable=0 disables OPcache entirely (severe perf regression).
+#   CVE-2026-150691 (GHSA-72xx-jh52-448m) — OPcache JIT is disabled by default; collecting opcache.jit* is tracked in PLAN.
+#   CVE-2026-150630, CVE-2026-151113 — Apache mod_php virtual()/SSI/ErrorDocument config, not a php.ini toggle.
+version: 1
+updated: 2026-12-18
+mitigations:
+  - id: "GHSA-6wmf-4rv5-p3rp"
+    cve: "CVE-2026-109619"
+    severity: critical
+    summary: "Использование освобождённой памяти между запросами одного воркера: удалённое выполнение кода без авторизации (подтверждено на mod_php и FPM)"
+    summary_en: "Use-after-free across requests within the same worker: unauthenticated remote code execution (confirmed on mod_php and FPM)"
+    fixed: {"8.2": "8.2.35", "8.3": "8.3.36", "8.4": "8.4.27", "8.5": "8.5.12"}
+    sapis: [fpm-fcgi, apache2handler]
+    settings:
+      - key: session.upload_progress.enabled
+        safe: "0"
+        module: session
+        why: "закрывает подтверждённый путь атаки через прогресс загрузки сессии (работает и в FPM)"
+        why_en: "closes the confirmed attack path via session upload progress (also effective under FPM)"
+      - key: fatal_error_backtraces
+        safe: "0"
+        branches: ["8.5"]
+        why: "убирает источник состояния, на котором построен подтверждённый эксплойт для PHP 8.5"
+        why_en: "removes the state source relied on by the confirmed PHP 8.5 exploit"
+    partial: "мера неполная: бюллетень называет единственным надёжным решением обновление PHP"
+    partial_en: "partial mitigation: the advisory states upgrading PHP is the only reliable fix"
+    source: "https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp"
+    source_date: 2026-10-21
+    checked: 2026-11-06
+
+  - id: "GHSA-2fjv-p558-g82m"
+    cve: "CVE-2026-129182"
+    severity: critical
+    summary: "Использование освобождённой памяти через повторное заполнение last_fatal_error_backtrace при завершении запроса (PHP 8.5)"
+    summary_en: "Use-after-free via repopulation of last_fatal_error_backtrace during request shutdown (PHP 8.5)"
+    introduced: "8.5.0"
+    fixed: {"8.5": "8.5.13"}
+    sapis: [fpm-fcgi, apache2handler]
+    settings:
+      - key: fatal_error_backtraces
+        safe: "0"
+        branches: ["8.5"]
+        why: "отключает сохранение трассировки фатальных ошибок, через которое возникает use-after-free между запросами воркера"
+        why_en: "disables storing fatal error backtraces, preventing cross-request use-after-free in workers"
+    partial: "временная мера до обновления на PHP 8.5.13+; после изменения перезапустите все воркеры"
+    partial_en: "temporary mitigation until upgrading to PHP 8.5.13+; restart all workers after applying"
+    source: "https://github.com/php/php-src/security/advisories/GHSA-2fjv-p558-g82m"
+    source_date: 2026-11-19
+    checked: 2026-12-18
+
+  - id: "GHSA-658j-r8rw-q6mx"
+    cve: "CVE-2026-115560"
+    severity: critical
+    summary: "Несовпадение сериализатора сессий при загрузке файлов: десериализация данных атакующего и возможное удалённое выполнение кода"
+    summary_en: "Session serializer mismatch during file uploads: deserialization of attacker-controlled data and potential remote code execution"
+    fixed: {"8.2": "8.2.36", "8.3": "8.3.37", "8.4": "8.4.28", "8.5": "8.5.13"}
+    sapis: [fpm-fcgi, apache2handler]
+    settings:
+      - key: session.upload_progress.enabled
+        safe: "0"
+        module: session
+        why: "убирает путь записи в сессию через прогресс загрузки файлов с иным сериализатором"
+        why_en: "removes the session write path via file upload progress using a mismatched serializer"
+    partial: "если функция прогресса загрузки не используется, отключение полностью закрывает описанный путь атаки; всё равно рекомендуется обновить PHP"
+    partial_en: "if upload progress is unused, disabling it completely closes this attack path; upgrading PHP is still recommended"
+    source: "https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx"
+    source_date: 2026-11-19
+    checked: 2026-12-18
+
+  - id: "GHSA-fm2m-fjf5-v3cp"
+    cve: "CVE-2026-126714"
+    severity: critical
+    summary: "Частичная перезапись файлов сессий обработчиком files при прерванной записи: десериализация смешанных данных и возможное RCE"
+    summary_en: "Partial overwrite of session files by the files handler on interrupted writes: deserialization of mixed data and potential RCE"
+    fixed: {"8.2": "8.2.36", "8.3": "8.3.37", "8.4": "8.4.28", "8.5": "8.5.13"}
+    sapis: [fpm-fcgi, apache2handler]
+    settings:
+      - key: session.upload_progress.enabled
+        safe: "0"
+        module: session
+        why: "убирает вектор неавторизованной записи в файл сессии через прогресс загрузки"
+        why_en: "removes the unauthenticated session file write vector via upload progress"
+    partial: "мера неполная: закрывает вектор прогресса загрузки, но не защищает приложения, самостоятельно пишущие данные пользователя в файловые сессии — обновите PHP"
+    partial_en: "partial mitigation: closes the upload progress vector, but does not protect applications that write user data into file sessions directly — upgrade PHP"
+    source: "https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp"
+    source_date: 2026-11-19
+    checked: 2026-12-18

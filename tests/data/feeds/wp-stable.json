@@ -1,0 +1,10 @@
+{
+ "6.6.11": "outdated",
+ "6.7.11": "outdated",
+ "6.8.12": "outdated",
+ "6.9.11": "outdated",
+ "7.0.8": "outdated",
+ "7.1.4": "latest",
+ "6.4.1": "insecure",
+ "4.7.0": "insecure"
+}

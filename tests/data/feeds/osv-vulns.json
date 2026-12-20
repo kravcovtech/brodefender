@@ -1,0 +1,2199 @@
+{
+ "ALSA-2024:4312": {
+  "id": "ALSA-2024:4312",
+  "summary": "Important: openssh security update",
+  "modified": "2026-10-29T11:31:46.749486541Z",
+  "published": "2024-07-03T00:00:00Z",
+  "related": [
+   "CVE-2024-6387"
+  ],
+  "upstream": [
+   "CVE-2024-6387"
+  ],
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://access.redhat.com/errata/RHSA-2024:4312"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://access.redhat.com/security/cve/CVE-2024-6387"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://bugzilla.redhat.com/2294604"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://errata.almalinux.org/9/ALSA-2024-4312.html"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "name": "openssh",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-38.el9_4.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4312.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-askpass",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-askpass"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-38.el9_4.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4312.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-clients",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-clients"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-38.el9_4.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4312.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-keycat",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-keycat"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-38.el9_4.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4312.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-server",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-server"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-38.el9_4.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4312.json"
+    }
+   },
+   {
+    "package": {
+     "name": "pam_ssh_agent_auth",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/pam_ssh_agent_auth"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.10.4-5.38.el9_4.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4312.json"
+    }
+   }
+  ],
+  "schema_version": "1.9.2"
+ },
+ "ALSA-2024:4457": {
+  "id": "ALSA-2024:4457",
+  "summary": "Moderate: openssh security update",
+  "modified": "2026-10-29T11:31:47.806136167Z",
+  "published": "2024-07-10T00:00:00Z",
+  "related": [
+   "CVE-2024-6409"
+  ],
+  "upstream": [
+   "CVE-2024-6409"
+  ],
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://access.redhat.com/errata/RHSA-2024:4457"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://access.redhat.com/security/cve/CVE-2024-6409"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://bugzilla.redhat.com/2295085"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://errata.almalinux.org/9/ALSA-2024-4457.html"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "name": "openssh",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-38.el9_4.4"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4457.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-askpass",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-askpass"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-38.el9_4.4"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4457.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-clients",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-clients"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-38.el9_4.4"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4457.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-keycat",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-keycat"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-38.el9_4.4"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4457.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-server",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-server"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-38.el9_4.4"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4457.json"
+    }
+   },
+   {
+    "package": {
+     "name": "pam_ssh_agent_auth",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/pam_ssh_agent_auth"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.10.4-5.38.el9_4.4"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2024:4457.json"
+    }
+   }
+  ],
+  "schema_version": "1.9.2"
+ },
+ "ALSA-2025:23480": {
+  "id": "ALSA-2025:23480",
+  "summary": "Moderate: openssh security update",
+  "modified": "2026-10-29T11:32:29.366973641Z",
+  "published": "2025-12-17T00:00:00Z",
+  "related": [
+   "CVE-2025-61984",
+   "CVE-2025-61985"
+  ],
+  "upstream": [
+   "CVE-2025-61984",
+   "CVE-2025-61985"
+  ],
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://access.redhat.com/errata/RHSA-2025:23480"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://access.redhat.com/security/cve/CVE-2025-61984"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://access.redhat.com/security/cve/CVE-2025-61985"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://bugzilla.redhat.com/2401960"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://bugzilla.redhat.com/2401962"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://errata.almalinux.org/9/ALSA-2025-23480.html"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "name": "openssh",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-47.el9_7.alma.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2025:23480.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-askpass",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-askpass"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-47.el9_7.alma.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2025:23480.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-clients",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-clients"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-47.el9_7.alma.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2025:23480.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-keycat",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-keycat"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-47.el9_7.alma.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2025:23480.json"
+    }
+   },
+   {
+    "package": {
+     "name": "openssh-server",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/openssh-server"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "8.7p1-47.el9_7.alma.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2025:23480.json"
+    }
+   },
+   {
+    "package": {
+     "name": "pam_ssh_agent_auth",
+     "ecosystem": "AlmaLinux:9",
+     "purl": "pkg:rpm/almalinux/pam_ssh_agent_auth"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "0.10.4-5.47.el9_7.alma.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/AlmaLinux/osv-database/blob/master/advisories/almalinux9/ALSA-2025:23480.json"
+    }
+   }
+  ],
+  "schema_version": "1.9.2"
+ },
+ "GHSA-29mw-wpgm-hmr9": {
+  "id": "GHSA-29mw-wpgm-hmr9",
+  "summary": "Regular Expression Denial of Service (ReDoS) in lodash",
+  "aliases": [
+   "CVE-2020-28500"
+  ],
+  "modified": "2025-09-29T21:12:31.102523Z",
+  "published": "2022-01-06T20:30:46Z",
+  "database_specific": {
+   "github_reviewed_at": "2021-03-19T22:45:28Z",
+   "nvd_published_at": "2021-02-15T11:15:00Z",
+   "cwe_ids": [
+    "CWE-1333",
+    "CWE-400"
+   ],
+   "severity": "MODERATE",
+   "github_reviewed": true
+  },
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-28500"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/github/advisory-database/pull/6139"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/lodash/lodash/pull/5065"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/lodash/lodash/pull/5065/commits/02906b8191d3c100c193fe6f7b27d1c40f200bb7"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/lodash/lodash/commit/c4847ebe7d14540bb28a8b932a9ce1b9ecbfee1a"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.oracle.com/security-alerts/cpuoct2021.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.oracle.com//security-alerts/cpujul2021.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JS-LODASH-1018905"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSNPM-1074893"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSBOWERGITHUBLODASH-1074895"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSBOWER-1074892"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARS-1074894"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JAVA-ORGFUJIONWEBJARS-1074896"
+   },
+   {
+    "type": "WEB",
+    "url": "https://security.netapp.com/advisory/ntap-20210312-0006"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/lodash-rails/CVE-2020-28500.yml"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/lodash/lodash/blob/npm/trimEnd.js%23L8"
+   },
+   {
+    "type": "PACKAGE",
+    "url": "https://github.com/lodash/lodash"
+   },
+   {
+    "type": "WEB",
+    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-637483.pdf"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "name": "lodash",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.17.21"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/01/GHSA-29mw-wpgm-hmr9/GHSA-29mw-wpgm-hmr9.json"
+    }
+   },
+   {
+    "package": {
+     "name": "lodash-es",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash-es"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "fixed": "4.17.21"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/01/GHSA-29mw-wpgm-hmr9/GHSA-29mw-wpgm-hmr9.json"
+    }
+   },
+   {
+    "package": {
+     "name": "lodash.trimend",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash.trimend"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "last_affected": "4.5.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/01/GHSA-29mw-wpgm-hmr9/GHSA-29mw-wpgm-hmr9.json"
+    }
+   },
+   {
+    "package": {
+     "name": "lodash.trim",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash.trim"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "last_affected": "4.5.1"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2022/01/GHSA-29mw-wpgm-hmr9/GHSA-29mw-wpgm-hmr9.json"
+    }
+   }
+  ],
+  "schema_version": "1.9.0",
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+   }
+  ]
+ },
+ "GHSA-35jh-r3h4-6jhm": {
+  "id": "GHSA-35jh-r3h4-6jhm",
+  "summary": "Command Injection in lodash",
+  "aliases": [
+   "CVE-2021-23337"
+  ],
+  "modified": "2026-10-17T02:55:38.085813876Z",
+  "published": "2021-05-06T16:05:51Z",
+  "database_specific": {
+   "github_reviewed_at": "2021-03-31T23:59:26Z",
+   "nvd_published_at": "2021-02-15T13:15:00Z",
+   "cwe_ids": [
+    "CWE-77",
+    "CWE-94"
+   ],
+   "severity": "HIGH",
+   "github_reviewed": true
+  },
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/lodash/lodash/commit/3469357cff396a26c363f8c1b5a91dde28ba4b1c"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.oracle.com/security-alerts/cpuoct2021.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.oracle.com//security-alerts/cpujul2021.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JS-LODASH-1040724"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSNPM-1074929"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSBOWERGITHUBLODASH-1074931"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSBOWER-1074928"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARS-1074930"
+   },
+   {
+    "type": "WEB",
+    "url": "https://snyk.io/vuln/SNYK-JAVA-ORGFUJIONWEBJARS-1074932"
+   },
+   {
+    "type": "WEB",
+    "url": "https://security.netapp.com/advisory/ntap-20210312-0006"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/lodash-rails/CVE-2021-23337.yml"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/lodash/lodash/blob/ddfd9b11a0126db2302cb70ec9973b66baec0975/lodash.js#L14851"
+   },
+   {
+    "type": "PACKAGE",
+    "url": "https://github.com/lodash/lodash"
+   },
+   {
+    "type": "WEB",
+    "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-637483.pdf"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "name": "lodash",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.21"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/05/GHSA-35jh-r3h4-6jhm/GHSA-35jh-r3h4-6jhm.json"
+    }
+   },
+   {
+    "package": {
+     "name": "lodash-es",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash-es"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "4.17.21"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/05/GHSA-35jh-r3h4-6jhm/GHSA-35jh-r3h4-6jhm.json"
+    }
+   },
+   {
+    "package": {
+     "name": "lodash.template",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash.template"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "4.5.0"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/05/GHSA-35jh-r3h4-6jhm/GHSA-35jh-r3h4-6jhm.json"
+    }
+   },
+   {
+    "package": {
+     "name": "lodash-template",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash-template"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "1.0.0"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/05/GHSA-35jh-r3h4-6jhm/GHSA-35jh-r3h4-6jhm.json"
+    }
+   }
+  ],
+  "schema_version": "1.9.0",
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ]
+ },
+ "GHSA-p6mc-m468-83gw": {
+  "id": "GHSA-p6mc-m468-83gw",
+  "summary": "Prototype Pollution in lodash",
+  "aliases": [
+   "CVE-2020-8203"
+  ],
+  "modified": "2025-08-12T21:56:17.174859Z",
+  "published": "2020-07-15T19:15:48Z",
+  "database_specific": {
+   "severity": "HIGH",
+   "github_reviewed": true,
+   "github_reviewed_at": "2020-07-15T19:14:58Z",
+   "nvd_published_at": "2020-07-15T17:15:00Z",
+   "cwe_ids": [
+    "CWE-1321",
+    "CWE-770"
+   ]
+  },
+  "references": [
+   {
+    "type": "ADVISORY",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-8203"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/lodash/lodash/issues/4744"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/lodash/lodash/issues/4874"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/github/advisory-database/pull/2884"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/lodash/lodash/commit/c84fe82760fb2d3e03a63379b297a1cc1a2fce12"
+   },
+   {
+    "type": "WEB",
+    "url": "https://hackerone.com/reports/712065"
+   },
+   {
+    "type": "WEB",
+    "url": "https://hackerone.com/reports/864701"
+   },
+   {
+    "type": "PACKAGE",
+    "url": "https://github.com/lodash/lodash"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/lodash/lodash/wiki/Changelog#v41719"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/rubysec/ruby-advisory-db/blob/master/gems/lodash-rails/CVE-2020-8203.yml"
+   },
+   {
+    "type": "WEB",
+    "url": "https://security.netapp.com/advisory/ntap-20200724-0006"
+   },
+   {
+    "type": "WEB",
+    "url": "https://web.archive.org/web/20210914001339/https://github.com/lodash/lodash/issues/4744"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "name": "lodash",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "3.7.0"
+       },
+       {
+        "fixed": "4.17.19"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/07/GHSA-p6mc-m468-83gw/GHSA-p6mc-m468-83gw.json"
+    }
+   },
+   {
+    "package": {
+     "name": "lodash-es",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash-es"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "3.7.0"
+       },
+       {
+        "fixed": "4.17.20"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/07/GHSA-p6mc-m468-83gw/GHSA-p6mc-m468-83gw.json"
+    }
+   },
+   {
+    "package": {
+     "name": "lodash.pick",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash.pick"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "4.0.0"
+       },
+       {
+        "last_affected": "4.4.0"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/07/GHSA-p6mc-m468-83gw/GHSA-p6mc-m468-83gw.json"
+    }
+   },
+   {
+    "package": {
+     "name": "lodash.set",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash.set"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "3.7.0"
+       },
+       {
+        "last_affected": "4.3.2"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/07/GHSA-p6mc-m468-83gw/GHSA-p6mc-m468-83gw.json"
+    }
+   },
+   {
+    "package": {
+     "name": "lodash.setwith",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash.setwith"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "4.3.2"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/07/GHSA-p6mc-m468-83gw/GHSA-p6mc-m468-83gw.json"
+    }
+   },
+   {
+    "package": {
+     "name": "lodash.update",
+     "ecosystem": "npm",
+     "purl": "pkg:npm/lodash.update"
+    },
+    "ranges": [
+     {
+      "type": "SEMVER",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "last_affected": "4.10.2"
+       }
+      ]
+     }
+    ],
+    "database_specific": {
+     "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2020/07/GHSA-p6mc-m468-83gw/GHSA-p6mc-m468-83gw.json"
+    }
+   }
+  ],
+  "schema_version": "1.9.0",
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H"
+   }
+  ]
+ },
+ "UBUNTU-CVE-2024-7347": {
+  "id": "UBUNTU-CVE-2024-7347",
+  "modified": "2026-04-22T15:27:57.677203Z",
+  "published": "2024-08-14T15:15:00Z",
+  "related": [
+   "USN-7014-1",
+   "USN-7014-2",
+   "USN-7014-3"
+  ],
+  "upstream": [
+   "CVE-2024-7347"
+  ],
+  "references": [
+   {
+    "type": "REPORT",
+    "url": "https://ubuntu.com/security/CVE-2024-7347"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2024-7347"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://forum.nginx.org/read.php?27,300027"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://my.f5.com/manage/s/article/K000140529"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://ubuntu.com/security/notices/USN-7014-1"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://ubuntu.com/security/notices/USN-7014-2"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://ubuntu.com/security/notices/USN-7014-3"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "name": "nginx",
+     "ecosystem": "Ubuntu:22.04:LTS",
+     "purl": "pkg:deb/ubuntu/nginx@1.18.0-6ubuntu14.5?arch=source&distro=jammy"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.18.0-6ubuntu14.5"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "1.18.0-6ubuntu11",
+     "1.18.0-6ubuntu12",
+     "1.18.0-6ubuntu14",
+     "1.18.0-6ubuntu14.1",
+     "1.18.0-6ubuntu14.2",
+     "1.18.0-6ubuntu14.3",
+     "1.18.0-6ubuntu14.4"
+    ],
+    "ecosystem_specific": {
+     "availability": "No subscription required"
+    },
+    "database_specific": {
+     "source": "https://github.com/canonical/ubuntu-security-notices/blob/main/osv/cve/2024/UBUNTU-CVE-2024-7347.json"
+    }
+   }
+  ],
+  "schema_version": "1.7.5",
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+   },
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+   },
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+   },
+   {
+    "type": "Ubuntu",
+    "score": "medium"
+   }
+  ]
+ },
+ "UBUNTU-CVE-2025-23419": {
+  "id": "UBUNTU-CVE-2025-23419",
+  "modified": "2026-07-02T18:01:04.443181834Z",
+  "published": "2025-02-05T18:15:00Z",
+  "related": [
+   "USN-7285-1"
+  ],
+  "upstream": [
+   "CVE-2025-23419"
+  ],
+  "references": [
+   {
+    "type": "REPORT",
+    "url": "https://ubuntu.com/security/CVE-2025-23419"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2025-23419"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://www.openwall.com/lists/oss-security/2025/02/05/8"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://github.com/nginx/nginx/commit/13935cf9fdc3c8d8278c70716417d3b71c36140e"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://ubuntu.com/security/notices/USN-7285-1"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "name": "nginx",
+     "ecosystem": "Ubuntu:22.04:LTS",
+     "purl": "pkg:deb/ubuntu/nginx?arch=source&distro=jammy"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.18.0-6ubuntu14.6"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "1.18.0-6ubuntu11",
+     "1.18.0-6ubuntu12",
+     "1.18.0-6ubuntu14",
+     "1.18.0-6ubuntu14.1",
+     "1.18.0-6ubuntu14.2",
+     "1.18.0-6ubuntu14.3",
+     "1.18.0-6ubuntu14.4",
+     "1.18.0-6ubuntu14.5"
+    ],
+    "ecosystem_specific": {
+     "availability": "No subscription required"
+    },
+    "database_specific": {
+     "source": "https://github.com/canonical/ubuntu-security-notices/blob/main/osv/cve/2025/UBUNTU-CVE-2025-23419.json"
+    }
+   }
+  ],
+  "schema_version": "1.7.5",
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+   },
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+   },
+   {
+    "type": "Ubuntu",
+    "score": "medium"
+   }
+  ]
+ },
+ "UBUNTU-CVE-2025-53859": {
+  "id": "UBUNTU-CVE-2025-53859",
+  "modified": "2026-06-03T17:59:15.393264949Z",
+  "published": "2025-08-15T00:00:00Z",
+  "related": [
+   "USN-7715-1",
+   "USN-8375-1"
+  ],
+  "upstream": [
+   "CVE-2025-53859"
+  ],
+  "references": [
+   {
+    "type": "REPORT",
+    "url": "https://ubuntu.com/security/CVE-2025-53859"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://www.cve.org/CVERecord?id=CVE-2025-53859"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://www.openwall.com/lists/oss-security/2025/08/13/5"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://nginx.org/download/patch.2025.smtp.txt"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://my.f5.com/manage/s/article/K000152786"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://ubuntu.com/security/notices/USN-7715-1"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://ubuntu.com/security/notices/USN-8375-1"
+   }
+  ],
+  "affected": [
+   {
+    "package": {
+     "name": "nginx",
+     "ecosystem": "Ubuntu:22.04:LTS",
+     "purl": "pkg:deb/ubuntu/nginx?arch=source&distro=jammy"
+    },
+    "ranges": [
+     {
+      "type": "ECOSYSTEM",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "1.18.0-6ubuntu14.7"
+       }
+      ]
+     }
+    ],
+    "versions": [
+     "1.18.0-6ubuntu11",
+     "1.18.0-6ubuntu12",
+     "1.18.0-6ubuntu14",
+     "1.18.0-6ubuntu14.1",
+     "1.18.0-6ubuntu14.2",
+     "1.18.0-6ubuntu14.3",
+     "1.18.0-6ubuntu14.4",
+     "1.18.0-6ubuntu14.5",
+     "1.18.0-6ubuntu14.6"
+    ],
+    "ecosystem_specific": {
+     "availability": "No subscription required"
+    },
+    "database_specific": {
+     "source": "https://github.com/canonical/ubuntu-security-notices/blob/main/osv/cve/2025/UBUNTU-CVE-2025-53859.json"
+    }
+   }
+  ],
+  "schema_version": "1.7.5",
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+   },
+   {
+    "type": "CVSS_V4",
+    "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+   },
+   {
+    "type": "Ubuntu",
+    "score": "medium"
+   }
+  ]
+ },
+ "CVE-2024-6387": {
+  "id": "CVE-2024-6387",
+  "summary": "Openssh: regresshion - race condition in ssh allows rce/dos",
+  "modified": "2026-11-05T10:45:21.407907662Z",
+  "published": "2024-07-01T12:37:25.431Z",
+  "related": [
+   "ALSA-2024:4312",
+   "SUSE-SU-2024:2275-1",
+   "SUSE-SU-2024:2275-2",
+   "SUSE-SU-2025:20009-1",
+   "openSUSE-SU-2024:14088-1"
+  ],
+  "database_specific": {
+   "cwe_ids": [
+    "CWE-364"
+   ],
+   "osv_generated_from": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2024/6xxx/CVE-2024-6387.json",
+   "unresolved_ranges": [
+    {
+     "extracted_events": [
+      {
+       "source": "AFFECTED_FIELD",
+       "strategy": "InverseAffectedRanges",
+       "range": [
+        {
+         "fixed": "0:8.7p1-38.el9_4.1"
+        },
+        {
+         "fixed": "0:8.7p1-38.el9_4.1"
+        },
+        {
+         "fixed": "0:8.7p1-12.el9_0.1"
+        },
+        {
+         "fixed": "0:8.7p1-30.el9_2.4"
+        },
+        {
+         "fixed": "413.92.202407091321-0"
+        },
+        {
+         "fixed": "414.92.202407091253-0"
+        },
+        {
+         "fixed": "415.92.202407091355-0"
+        },
+        {
+         "fixed": "416.94.202407081958-0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cna_assigner": "redhat"
+  },
+  "references": [
+   {
+    "type": "WEB",
+    "url": "http://seclists.org/fulldisclosure/2024/Jul/18"
+   },
+   {
+    "type": "WEB",
+    "url": "http://seclists.org/fulldisclosure/2024/Jul/19"
+   },
+   {
+    "type": "WEB",
+    "url": "http://seclists.org/fulldisclosure/2024/Jul/20"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/01/12"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/01/13"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/02/1"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/03/1"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/03/11"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/03/2"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/03/3"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/03/4"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/03/5"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/04/1"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/04/2"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/08/2"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/08/3"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/09/2"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/09/5"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/10/1"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/10/2"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/10/3"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/10/4"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/10/6"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/11/1"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/11/3"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/23/4"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/23/6"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/28/2"
+   },
+   {
+    "type": "WEB",
+    "url": "http://www.openwall.com/lists/oss-security/2024/07/28/3"
+   },
+   {
+    "type": "WEB",
+    "url": "https://access.redhat.com/downloads/content/package-browser/"
+   },
+   {
+    "type": "WEB",
+    "url": "https://archlinux.org/news/the-sshd-service-needs-to-be-restarted-after-upgrading-to-openssh-98p1/"
+   },
+   {
+    "type": "WEB",
+    "url": "https://arstechnica.com/security/2024/07/regresshion-vulnerability-in-openssh-gives-attackers-root-on-linux/"
+   },
+   {
+    "type": "WEB",
+    "url": "https://catalog.redhat.com/software/containers/"
+   },
+   {
+    "type": "WEB",
+    "url": "https://cert-portal.siemens.com/productcert/html/ssa-082556.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://cert-portal.siemens.com/productcert/html/ssa-446545.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://explore.alas.aws.amazon.com/CVE-2024-6387.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://forum.vmssoftware.com/viewtopic.php?f=8&t=9132"
+   },
+   {
+    "type": "WEB",
+    "url": "https://github.com/PowerShell/Win32-OpenSSH/discussions/2248"
+   },
+   {
+    "type": "WEB",
+    "url": "https://lists.almalinux.org/archives/list/announce@lists.almalinux.org/thread/23BF5BMGFVEVUI2WNVAGMLKT557EU7VY/"
+   },
+   {
+    "type": "WEB",
+    "url": "https://lists.mindrot.org/pipermail/openssh-unix-announce/2024-July/000158.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://lists.mindrot.org/pipermail/openssh-unix-dev/2024-July/041431.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://news.ycombinator.com/item?id=40843778"
+   },
+   {
+    "type": "WEB",
+    "url": "https://packetstorm.news/files/id/190587/"
+   },
+   {
+    "type": "WEB",
+    "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2024-0010"
+   },
+   {
+    "type": "WEB",
+    "url": "https://security-tracker.debian.org/tracker/CVE-2024-6387"
+   },
+   {
+    "type": "WEB",
+    "url": "https://sig-security.rocky.page/issues/CVE-2024-6387/"
+   },
+   {
+    "type": "WEB",
+    "url": "https://stackdiary.com/openssh-race-condition-in-sshd-allows-remote-code-execution/"
+   },
+   {
+    "type": "WEB",
+    "url": "https://support.apple.com/kb/HT214118"
+   },
+   {
+    "type": "WEB",
+    "url": "https://support.apple.com/kb/HT214119"
+   },
+   {
+    "type": "WEB",
+    "url": "https://support.apple.com/kb/HT214120"
+   },
+   {
+    "type": "WEB",
+    "url": "https://ubuntu.com/security/CVE-2024-6387"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.exploit-db.com/exploits/52269"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.openssh.com/"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.openssh.com/txt/release-9.8"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.qualys.com/2024/07/01/cve-2024-6387/regresshion.txt"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.suse.com/security/cve/CVE-2024-6387.html"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.theregister.com/2024/07/01/regresshion_openssh/"
+   },
+   {
+    "type": "WEB",
+    "url": "https://www.vicarius.io/vsociety/posts/regresshion-an-openssh-regression-error-cve-2024-6387"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://access.redhat.com/errata/RHSA-2024:4312"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://access.redhat.com/errata/RHSA-2024:4340"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://access.redhat.com/errata/RHSA-2024:4389"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://access.redhat.com/errata/RHSA-2024:4469"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://access.redhat.com/errata/RHSA-2024:4474"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://access.redhat.com/errata/RHSA-2024:4479"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://access.redhat.com/errata/RHSA-2024:4484"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://access.redhat.com/security/cve/CVE-2024-6387"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://ftp.netbsd.org/pub/NetBSD/security/advisories/NetBSD-SA2024-002.txt.asc"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://github.com/CVEProject/cvelistV5/tree/main/cves/2024/6xxx/CVE-2024-6387.json"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://security.netapp.com/advisory/ntap-20240701-0001/"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://ubuntu.com/security/notices/USN-6859-1"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://www.arista.com/en/support/advisories-notices/security-advisory/19904-security-advisory-0100"
+   },
+   {
+    "type": "ADVISORY",
+    "url": "https://www.freebsd.org/security/advisories/FreeBSD-SA-24:04.openssh.asc"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2294604"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://github.com/AlmaLinux/updates/issues/629"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://github.com/Azure/AKS/issues/4379"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://github.com/PowerShell/Win32-OpenSSH/issues/2249"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://github.com/microsoft/azurelinux/issues/9555"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://github.com/oracle/oracle-linux/issues/149"
+   },
+   {
+    "type": "REPORT",
+    "url": "https://github.com/rapier1/hpn-ssh/issues/87"
+   },
+   {
+    "type": "FIX",
+    "url": "https://github.com/openela-main/openssh/commit/e1f438970e5a337a17070a637c1b9e19697cad09"
+   },
+   {
+    "type": "PACKAGE",
+    "url": "https://anongit.mindrot.org/openssh.git"
+   },
+   {
+    "type": "PACKAGE",
+    "url": "https://github.com/zgzhang/cve-2024-6387-poc"
+   },
+   {
+    "type": "ARTICLE",
+    "url": "https://blog.qualys.com/vulnerabilities-threat-research/2024/07/01/regresshion-remote-unauthenticated-code-execution-vulnerability-in-openssh-server"
+   },
+   {
+    "type": "ARTICLE",
+    "url": "https://santandersecurityresearch.github.io/blog/sshing_the_masses.html"
+   },
+   {
+    "type": "ARTICLE",
+    "url": "https://www.akamai.com/blog/security-research/2024-openssh-vulnerability-regression-what-to-know-and-do"
+   },
+   {
+    "type": "ARTICLE",
+    "url": "https://www.splunk.com/en_us/blog/security/cve-2024-6387-regresshion-vulnerability.html"
+   }
+  ],
+  "affected": [
+   {
+    "ranges": [
+     {
+      "type": "GIT",
+      "repo": "https://github.com/openela-main/openssh",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "e1f438970e5a337a17070a637c1b9e19697cad09"
+       }
+      ],
+      "database_specific": {
+       "extracted_events": [
+        {
+         "source": "REFERENCES_COMMIT",
+         "range": [
+          {
+           "fixed": "e1f438970e5a337a17070a637c1b9e19697cad09"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "GIT",
+      "repo": "https://github.com/openssh/openssh-portable",
+      "events": [
+       {
+        "introduced": "0"
+       },
+       {
+        "fixed": "6518797401f2f6951e7b3f76d8d9e75876be4361"
+       },
+       {
+        "introduced": "e86968280e358e62649d268d41f698d64d0dc9fa"
+       },
+       {
+        "last_affected": "6849957945754e6551e515f41e8cf3937cda222d"
+       },
+       {
+        "last_affected": "e86968280e358e62649d268d41f698d64d0dc9fa"
+       },
+       {
+        "introduced": "6518797401f2f6951e7b3f76d8d9e75876be4361"
+       },
+       {
+        "last_affected": "d2afd717e62d76bb41ab5f3ab4ce6f885c8edc98"
+       }
+      ],
+      "database_specific": {
+       "extracted_events": [
+        {
+         "range": [
+          {
+           "introduced": "0"
+          },
+          {
+           "fixed": "4.4"
+          }
+         ],
+         "source": "CPE_RANGE",
+         "cpe": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*"
+        },
+        {
+         "cpe": "cpe:2.3:a:openbsd:openssh:*:*:*:*:*:*:*:*",
+         "range": [
+          {
+           "introduced": "8.6"
+          },
+          {
+           "last_affected": "9.8"
+          }
+         ],
+         "source": "CPE_RANGE"
+        },
+        {
+         "source": "CPE_STRING",
+         "cpe": "cpe:2.3:a:openbsd:openssh:8.6:-:*:*:*:*:*:*",
+         "range": [
+          {
+           "introduced": "8.6-NA"
+          },
+          {
+           "last_affected": "8.6-NA"
+          }
+         ]
+        },
+        {
+         "range": [
+          {
+           "introduced": "4.4-NA"
+          },
+          {
+           "last_affected": "4.4-NA"
+          }
+         ],
+         "source": "CPE_STRING",
+         "cpe": "cpe:2.3:a:openbsd:openssh:4.4:-:*:*:*:*:*:*"
+        },
+        {
+         "source": "CPE_STRING",
+         "cpe": "cpe:2.3:a:openbsd:openssh:8.5:p1:*:*:*:*:*:*",
+         "range": [
+          {
+           "introduced": "8.5-p1"
+          },
+          {
+           "last_affected": "8.5-p1"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "type": "GIT",
+      "repo": "https://github.com/powershell/win32-openssh",
+      "events": [
+       {
+        "introduced": "72e1c0ac8143b4e286850483e34aa5532bd9fb0c"
+       },
+       {
+        "last_affected": "72e1c0ac8143b4e286850483e34aa5532bd9fb0c"
+       }
+      ],
+      "database_specific": {
+       "extracted_events": [
+        {
+         "cpe": "cpe:2.3:a:netapp:ontap_tools:10:*:*:*:*:vmware_vsphere:*:*",
+         "range": [
+          {
+           "introduced": "10"
+          },
+          {
+           "last_affected": "10"
+          }
+         ],
+         "source": "CPE_STRING"
+        }
+       ]
+      }
+     },
+     {
+      "type": "GIT",
+      "repo": "https://github.com/rapier1/hpn-ssh",
+      "events": [
+       {
+        "introduced": "2cd1b33995f0d2ba260689f75bea021af4022f61"
+       },
+       {
+        "last_affected": "452d3ec07c08dcd3082506b22d1ecb1710a23991"
+       }
+      ],
+      "database_specific": {
+       "extracted_events": [
+        {
+         "source": "AFFECTED_FIELD",
+         "strategy": "StandardRange",
+         "range": [
+          {
+           "introduced": "8.5p1"
+          },
+          {
+           "last_affected": "9.7p1"
+          }
+         ]
+        },
+        {
+         "source": "CPE_STRING",
+         "cpe": "cpe:2.3:o:almalinux:almalinux:9.0:-:*:*:*:*:*:*",
+         "range": [
+          {
+           "introduced": "9.0-NA"
+          },
+          {
+           "last_affected": "9.0-NA"
+          }
+         ]
+        },
+        {
+         "cpe": "cpe:2.3:o:redhat:enterprise_linux:9.0:*:*:*:*:*:*:*",
+         "range": [
+          {
+           "introduced": "9.0"
+          },
+          {
+           "last_affected": "9.0"
+          }
+         ],
+         "source": "CPE_STRING"
+        },
+        {
+         "range": [
+          {
+           "introduced": "4.0"
+          },
+          {
+           "last_affected": "4.0"
+          }
+         ],
+         "source": "CPE_STRING",
+         "cpe": "cpe:2.3:a:redhat:openshift_container_platform:4.0:*:*:*:*:*:*:*"
+        },
+        {
+         "cpe": "cpe:2.3:o:redhat:enterprise_linux_eus:9.4:*:*:*:*:*:*:*",
+         "range": [
+          {
+           "introduced": "9.4"
+          },
+          {
+           "last_affected": "9.4"
+          }
+         ],
+         "source": "CPE_STRING"
+        },
+        {
+         "cpe": "cpe:2.3:o:redhat:enterprise_linux_server_aus:9.4:*:*:*:*:*:*:*",
+         "range": [
+          {
+           "introduced": "9.4"
+          },
+          {
+           "last_affected": "9.4"
+          }
+         ],
+         "source": "CPE_STRING"
+        },
+        {
+         "cpe": "cpe:2.3:o:suse:linux_enterprise_micro:6.0:*:*:*:*:*:*:*",
+         "range": [
+          {
+           "introduced": "6.0"
+          },
+          {
+           "last_affected": "6.0"
+          }
+         ],
+         "source": "CPE_STRING"
+        }
+       ]
+      }
+     }
+    ],
+    "versions": [
+     "10",
+     "4.0",
+     "4.4-NA",
+     "6.0",
+     "8.5-p1",
+     "9.0-NA",
+     "9.4",
+     "imports/el9/openssh-8.7p1-38.el9",
+     "imports/el9/openssh-8.7p1-34.el9_3.3",
+     "imports/el9/openssh-8.7p1-34.el9",
+     "imports/el9/openssh-8.7p1-30.el9_2",
+     "V_8_6_P1",
+     "V_8_5_P1",
+     "V_8_4_P1",
+     "V_8_2_P1",
+     "V_8_1_P1",
+     "V_8_0_P1",
+     "V_7_9_P1",
+     "V_7_8_P1",
+     "V_7_7_P1",
+     "V_7_6_P1",
+     "V_7_5_P1",
+     "V_7_4_P1",
+     "V_7_3_P1",
+     "V_7_2_P1",
+     "V_7_1_P1",
+     "V_7_0_P1",
+     "V_6_9_P1",
+     "V_6_8_P1",
+     "V_6_6_P1",
+     "V_6_5_P1",
+     "V_6_2_P1",
+     "V_6_1_P1",
+     "V_6_0_P1",
+     "V_5_7_P1",
+     "V_5_5_P1",
+     "V_5_2_P1",
+     "V_5_1_P1",
+     "V_5_0_P1",
+     "V_4_2_P1",
+     "V_3_9_P1",
+     "V_3_8_P1",
+     "AFTER_KRB5_GSSAPI_MERGE",
+     "BEFORE_KRB5_GSSAPI_MERGE",
+     "POST_KRB4_REMOVAL",
+     "PRE_KRB4_REMOVAL",
+     "AFTER_FREEBSD_PAM_MERGE",
+     "BEFORE_FREEBSD_PAM_MERGE",
+     "V_3_6_1_P1",
+     "V_3_4_P1",
+     "V_3_2_2_P1",
+     "PRE_SW_KRBV",
+     "V_3_1_P1",
+     "V_3_0_1_P1",
+     "V_3_0_P1",
+     "V_2_5_2_P1",
+     "V_2_5_1_P2",
+     "V_2_5_1_P1",
+     "V_2_5_0_P1",
+     "PRE-REORDER",
+     "V_2_3_0_P1",
+     "PRE_CYGWIN_MERGE",
+     "V_2_2_0_P1",
+     "V_2_1_1_P4",
+     "V_2_1_1_P3",
+     "ABOUT_TO_ADD_INET_ATON",
+     "V_2_1_1_P2",
+     "V_2_1_1_P1",
+     "PRE_NEW_LOGIN_CODE",
+     "V_2_1_0_P3",
+     "V_2_1_0_P2",
+     "V_2_1_0_P1",
+     "V_2_1_0",
+     "V_2_0_0_BETA2",
+     "V_2_0_0_BETA1",
+     "V_2_0_0_TEST1",
+     "V_1_2_3_TEST3",
+     "V_1_2_3_TEST2",
+     "V_1_2_3_TEST1",
+     "V_1_2_3",
+     "V_1_2_3_PRE5",
+     "V_1_2_3_PRE4",
+     "V_1_2_3_PRE3",
+     "V_1_2_3_PRE2",
+     "V_1_2_3_PRE1",
+     "V_1_2_2_P1",
+     "V_1_2_2",
+     "V_1_2_2_PRE29",
+     "V_1_2_2_PRE28",
+     "V_1_2_1_PRE27",
+     "V_1_2_1_PRE26",
+     "PRE_IPV6",
+     "V_1_2_1_PRE25",
+     "V_1_2_1_PRE24",
+     "V_1_2_1_PRE23",
+     "V_1_2_1_PRE22",
+     "PRE_FIXPATHS_INTEGRATION",
+     "V_1_2_1_PRE21",
+     "V_1_2_1_PRE20",
+     "V_1_2_1_PRE19",
+     "PRE_HPUX_INTEGRATION",
+     "V_1_2_1_PRE18",
+     "V_1_2PRE17",
+     "V_1_2_PRE16",
+     "V_1_2_PRE15",
+     "V_1_2_PRE14",
+     "V_1_2_PRE13",
+     "V_1_2_PRE12",
+     "V_1_2_PRE11",
+     "V_1_2_PRE10",
+     "V_1_2_PRE9",
+     "V_1_2_PRE8",
+     "V_1_2_PRE7",
+     "V_1_2_PRE6",
+     "V_1_2_PRE5",
+     "V_1_2_PRE4",
+     "PRE_DAN_PATCH_MERGE",
+     "10_13_2015"
+    ],
+    "database_specific": {
+     "source": "https://storage.googleapis.com/cve-osv-conversion/osv-output/CVE-2024-6387.json"
+    }
+   }
+  ],
+  "schema_version": "1.9.2",
+  "severity": [
+   {
+    "type": "CVSS_V3",
+    "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+[project]
+name = "brodefender"
+version = "1.0.0"
+description = "Read-only cross-IDE security audit MCP server and skill for projects, servers and websites"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "kravcovtech", email = "kravcovtech@users.noreply.github.com" }]
+requires-python = ">=3.13"
+keywords = ["security", "audit", "mcp", "vulnerability-scanner", "devsecops", "antigravity", "claude-code", "codex"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = [
+    "asyncssh>=2.17",
+    "httpx>=0.28.1",
+    "keyring>=25.7.0",
+    "mcp>=2.3,<3",
+    "packaging>=26.3",
+    "pydantic>=2",
+    "pyyaml>=6.0.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/kravcovtech/brodefender"
+Repository = "https://github.com/kravcovtech/brodefender"
+Issues = "https://github.com/kravcovtech/brodefender/issues"
+Changelog = "https://github.com/kravcovtech/brodefender/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+feeds = [
+    "openpyxl>=3.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.7,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "jsonschema>=4.26.0",
+    "openpyxl>=3.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.3",
+]
+
+[project.scripts]
+brodefender = "brodefender.server:main"
+brodefender-mcp = "brodefender.server:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m \"not live\""  # live feeds only on demand: pytest -m live
+markers = [
+    "ssh: needs Docker test servers",
+    "data: uses recorded vulnerability feed responses",
+    "live: talks to real vulnerability feeds on the internet",
+    "server: server rules against the Docker test servers (also marked ssh)",
+    "code: application components and project code on fixture projects",
+    "external: external checks (unit tests on mock HTTP; with ssh: against the Docker web server)",
+    "ioc: signs of compromise",
+    "det: detection readiness",
+    "report: significance, full remediation spec, run comparison and accepted risks",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = ["docs", ".claude", "plugins"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/brodefender/*.py" = ["E501"]  # bilingual RU/EN texts and shell strings
+"src/brodefender/rules/*.py" = ["E501"]  # bilingual RU/EN texts
+"src/brodefender/rules/server/*.py" = ["E501", "S104"]  # report texts; "0.0.0.0" is compared, never bound
+"src/brodefender/rules/app/*.py" = ["E501"]  # report texts
+"src/brodefender/apps/*.py" = ["E501"]  # shell command strings and localized texts
+"src/brodefender/rules/ext/*.py" = ["E501"]  # report texts
+"src/brodefender/web/*.py" = ["E501"]  # report texts
+"src/brodefender/rules/ioc/*.py" = ["E501", "S108"]  # report texts; /tmp paths are compared, never used
+"src/brodefender/rules/det/*.py" = ["E501"]  # report texts and config fragments
+"src/brodefender/vulndata/*.py" = ["E501"]  # bilingual RU/EN texts
+"feeds_builder/*.py" = ["E501"]  # feed builder scripts
+"tests/**" = ["S101", "S105", "S108", "S603", "S607", "E501"]  # S105: test-only passwords

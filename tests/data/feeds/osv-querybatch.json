@@ -1,0 +1,89 @@
+{
+ "request": {
+  "queries": [
+   {
+    "package": {
+     "name": "nginx",
+     "ecosystem": "Ubuntu:22.04:LTS"
+    },
+    "version": "1.18.0-6ubuntu14.4"
+   },
+   {
+    "package": {
+     "name": "nginx",
+     "ecosystem": "Ubuntu:22.04:LTS"
+    },
+    "version": "1.18.0-6ubuntu14.99"
+   },
+   {
+    "package": {
+     "name": "openssh-server",
+     "ecosystem": "AlmaLinux:9"
+    },
+    "version": "8.7p1-38.el9"
+   },
+   {
+    "package": {
+     "name": "lodash",
+     "ecosystem": "npm"
+    },
+    "version": "4.17.15"
+   }
+  ]
+ },
+ "response": {
+  "results": [
+   {
+    "vulns": [
+     {
+      "id": "UBUNTU-CVE-2024-7347",
+      "modified": "2026-04-22T15:27:57.677203Z"
+     },
+     {
+      "id": "UBUNTU-CVE-2025-23419",
+      "modified": "2026-07-02T18:01:04.443181Z"
+     },
+     {
+      "id": "UBUNTU-CVE-2025-53859",
+      "modified": "2026-06-03T17:59:15.393264Z"
+     }
+    ]
+   },
+   {
+    "vulns": []
+   },
+   {
+    "vulns": [
+     {
+      "id": "ALSA-2024:4312",
+      "modified": "2026-10-29T11:31:46.749486Z"
+     },
+     {
+      "id": "ALSA-2024:4457",
+      "modified": "2026-10-29T11:31:47.806136Z"
+     },
+     {
+      "id": "ALSA-2025:23480",
+      "modified": "2026-10-29T11:32:29.366973Z"
+     }
+    ]
+   },
+   {
+    "vulns": [
+     {
+      "id": "GHSA-29mw-wpgm-hmr9",
+      "modified": "2025-09-29T21:12:31.102523Z"
+     },
+     {
+      "id": "GHSA-35jh-r3h4-6jhm",
+      "modified": "2026-10-17T02:55:38.085813Z"
+     },
+     {
+      "id": "GHSA-p6mc-m468-83gw",
+      "modified": "2025-08-12T21:56:17.174859Z"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "fixture/laravel",
+  "require": {"php": "^8.1", "laravel/framework": "^10.0", "guzzlehttp/psr7": "^1.8"},
+  "require-dev": {"phpunit/phpunit": "^9.5"}
+}

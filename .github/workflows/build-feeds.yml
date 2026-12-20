@@ -1,0 +1,60 @@
+name: Build BroDefender Threat Feed
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-feeds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout BroDefender
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Shallow clone CVEListV5 (2020..current year)
+        run: |
+          YEAR=$(date -u +%Y)
+          DIRS=$(seq 2020 "$YEAR" | sed 's|^|cves/|' | tr '\n' ' ')
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/CVEProject/cvelistV5.git /tmp/cvelistV5
+          cd /tmp/cvelistV5
+          # shellcheck disable=SC2086
+          git sparse-checkout set $DIRS
+
+      - name: Install uv and Python dependencies
+        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+      - run: uv sync --extra feeds --no-dev
+
+      - name: Build and sign BroDefender Threat Feed snapshots
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORDFENCE_API_KEY: ${{ secrets.WORDFENCE_API_KEY }}
+          VULNCHECK_API_KEY: ${{ secrets.VULNCHECK_API_KEY }}
+          ABUSECH_AUTH_KEY: ${{ secrets.ABUSECH_AUTH_KEY }}
+        run: |
+          uv run python -m feeds_builder.cli --out dist/feeds --cvelist-dir /tmp/cvelistV5/cves
+
+      - name: Validate non-empty manifest and feed contents
+        run: |
+          uv run python -c "
+          import json, pathlib
+          d = pathlib.Path('dist/feeds')
+          m = json.loads((d / 'manifest.json').read_text(encoding='utf-8'))
+          assert len(m['files']) >= 35, f'too few files: {len(m[\"files\"])}'
+          kev = json.loads((d / 'kev-extended.json').read_text(encoding='utf-8'))
+          assert kev.get('count', 0) >= 500, f'KEV unexpectedly small: {kev.get(\"count\")}'
+          total_items = sum(len(json.loads((d / f).read_text(encoding='utf-8')).get('items', [])) for f in m['files'] if f.startswith('upstream-'))
+          assert total_items >= 50, f'upstream items unexpectedly small: {total_items}'
+          print(f'OK: {len(m[\"files\"])} files, {kev[\"count\"]} KEV, {total_items} upstream items')
+          "
+
+      - name: Publish feeds-latest release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          tag_name: feeds-latest
+          name: BroDefender Threat Feed (Latest)
+          files: dist/feeds/*.json
+          make_latest: false

@@ -1,0 +1,21 @@
+# Guard test servers (plan task 2.1). Ports bound to 127.0.0.1 only.
+name: guard-test
+services:
+  ubuntu-clean:
+    build: {context: ., dockerfile: ubuntu/Dockerfile, args: {PROFILE: clean}}
+    ports: ["127.0.0.1:2201:22", "127.0.0.1:8201:80"]
+  ubuntu-dirty:
+    build: {context: ., dockerfile: ubuntu/Dockerfile, args: {PROFILE: dirty}}
+    ports: ["127.0.0.1:2202:22", "127.0.0.1:8202:80"]
+  alma-clean:
+    build: {context: ., dockerfile: alma/Dockerfile, args: {PROFILE: clean}}
+    ports: ["127.0.0.1:2203:22", "127.0.0.1:8203:80"]
+  alma-dirty:
+    build: {context: ., dockerfile: alma/Dockerfile, args: {PROFILE: dirty}}
+    ports: ["127.0.0.1:2204:22", "127.0.0.1:8204:80"]
+  ubuntu-hacked:  # signs of compromise (stage 7)
+    build: {context: ., dockerfile: ubuntu/Dockerfile, args: {PROFILE: hacked}}
+    ports: ["127.0.0.1:2206:22", "127.0.0.1:8206:80"]
+  ubuntu-web:  # external checks (stage 6): planted, clean and soft-404 sites with TLS
+    build: {context: ., dockerfile: ubuntu/Dockerfile, args: {PROFILE: web}}
+    ports: ["127.0.0.1:2205:22", "127.0.0.1:8205:80", "127.0.0.1:8445:443", "127.0.0.1:8446:8443"]

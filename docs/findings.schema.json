@@ -1,0 +1,646 @@
+{
+  "$defs": {
+    "AcceptedRisk": {
+      "additionalProperties": false,
+      "properties": {
+        "fingerprint": {
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "review_date": {
+          "title": "Review Date",
+          "type": "string"
+        },
+        "accepted_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accepted At"
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Id"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Finding title at acceptance time, for the report line",
+          "title": "Title"
+        }
+      },
+      "required": [
+        "fingerprint",
+        "reason",
+        "review_date"
+      ],
+      "title": "AcceptedRisk",
+      "type": "object"
+    },
+    "Area": {
+      "description": "Rule areas of the checks catalog.",
+      "enum": [
+        "SRV",
+        "PHP",
+        "WEB",
+        "DB",
+        "PNL",
+        "FS",
+        "VER",
+        "CODE",
+        "EXT",
+        "DET",
+        "IOC"
+      ],
+      "title": "Area",
+      "type": "string"
+    },
+    "Confidence": {
+      "description": "Spec section 7. Only ``confirmed`` goes to the remediation spec (tz.md).",
+      "enum": [
+        "confirmed",
+        "likely",
+        "unverified"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "CoverageItem": {
+      "additionalProperties": false,
+      "description": "What was or was not checked, and why (spec section 13, 'Охват').",
+      "properties": {
+        "subject": {
+          "description": "Rule id, area or node, e.g. 'SRV-01' or 'server:sshd'",
+          "title": "Subject",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "checked",
+            "not_checked",
+            "not_applicable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "subject",
+        "status"
+      ],
+      "title": "CoverageItem",
+      "type": "object"
+    },
+    "DataSource": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Snapshot date of the data",
+          "title": "As Of"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "DataSource",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "Observed fact behind a finding. ``excerpt`` is always masked before it gets here.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "command",
+            "file",
+            "http",
+            "config",
+            "feed",
+            "derived"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "description": "Command, file path, URL or feed name the fact came from",
+          "title": "Source",
+          "type": "string"
+        },
+        "excerpt": {
+          "default": "",
+          "description": "Masked excerpt of the observed output",
+          "title": "Excerpt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "source"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule_id": {
+          "pattern": "^(SRV|PHP|WEB|DB|PNL|FS|VER|CODE|EXT|DET|IOC)-\\d{2}$",
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "area": {
+          "$ref": "#/$defs/Area"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "priority": {
+          "$ref": "#/$defs/Priority"
+        },
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "location": {
+          "$ref": "#/$defs/Location"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "scenario": {
+          "description": "Realistic attack scenario and damage (spec section 8)",
+          "title": "Scenario",
+          "type": "string"
+        },
+        "fix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fix"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Remediation; None for IOC incidents"
+        },
+        "verify": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How to check that the fix worked",
+          "title": "Verify"
+        },
+        "refs": {
+          "description": "Advisories, docs, catalog sources",
+          "items": {
+            "type": "string"
+          },
+          "title": "Refs",
+          "type": "array"
+        },
+        "incident": {
+          "default": false,
+          "description": "IOC finding: incident, not a task",
+          "title": "Incident",
+          "type": "boolean"
+        },
+        "fingerprint": {
+          "description": "Stable across runs: depends only on the rule and the location identity.",
+          "readOnly": true,
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "id": {
+          "readOnly": true,
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_id",
+        "area",
+        "title",
+        "priority",
+        "confidence",
+        "location",
+        "evidence",
+        "scenario",
+        "fingerprint",
+        "id"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Fix": {
+      "additionalProperties": false,
+      "properties": {
+        "steps": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "snippet": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Config fragment or command to apply",
+          "title": "Snippet"
+        },
+        "risks": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Risks of the change and how to roll back",
+          "title": "Risks"
+        }
+      },
+      "required": [
+        "steps"
+      ],
+      "title": "Fix",
+      "type": "object"
+    },
+    "Location": {
+      "additionalProperties": false,
+      "description": "Where the problem is. Only identity fields; used for the fingerprint.",
+      "properties": {
+        "host": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        },
+        "component": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Package, plugin, module or service name",
+          "title": "Component"
+        }
+      },
+      "title": "Location",
+      "type": "object"
+    },
+    "Priority": {
+      "description": "Spec section 8. There is no cosmetic level by design.",
+      "enum": [
+        "P0",
+        "P1",
+        "P2"
+      ],
+      "title": "Priority",
+      "type": "string"
+    },
+    "Suppressed": {
+      "additionalProperties": false,
+      "description": "Dropped as trivia or by a false-positive guard; kept only for rule debugging.",
+      "properties": {
+        "rule_id": {
+          "title": "Rule Id",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "trivia",
+            "fp_guard",
+            "accepted",
+            "below_threshold"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/Location"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "rule_id",
+        "reason",
+        "location"
+      ],
+      "title": "Suppressed",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host"
+        },
+        "environment": {
+          "default": "prod",
+          "enum": [
+            "prod",
+            "staging"
+          ],
+          "title": "Environment",
+          "type": "string"
+        },
+        "domains": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Domains",
+          "type": "array"
+        },
+        "privilege": {
+          "default": "none",
+          "enum": [
+            "root",
+            "sudo",
+            "user",
+            "none"
+          ],
+          "title": "Privilege",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Target",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tool_version": {
+      "title": "Tool Version",
+      "type": "string"
+    },
+    "run_id": {
+      "description": "Folder name under .brodefender/reports, YYYY-MM-DD_HHMM",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finished At"
+    },
+    "project_path": {
+      "title": "Project Path",
+      "type": "string"
+    },
+    "scope": {
+      "enum": [
+        "all",
+        "code",
+        "server",
+        "external"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Target"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/DataSource"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "coverage": {
+      "items": {
+        "$ref": "#/$defs/CoverageItem"
+      },
+      "title": "Coverage",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "suppressed": {
+      "items": {
+        "$ref": "#/$defs/Suppressed"
+      },
+      "title": "Suppressed",
+      "type": "array"
+    },
+    "accepted": {
+      "items": {
+        "$ref": "#/$defs/AcceptedRisk"
+      },
+      "title": "Accepted",
+      "type": "array"
+    }
+  },
+  "required": [
+    "tool_version",
+    "run_id",
+    "started_at",
+    "project_path",
+    "scope"
+  ],
+  "title": "AuditRun",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://brodefender.dev/schemas/findings.schema.json"
+}

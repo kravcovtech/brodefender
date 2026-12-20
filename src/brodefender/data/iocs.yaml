@@ -1,0 +1,512 @@
+version: 1
+updated: 2026-11-05
+iocs:
+  - type: ip
+    value: "103.216.220.92"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "31.223.184.166"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "37.19.200.5"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "134.209.159.64"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "103.114.163.188"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "95.217.98.37"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "94.154.43.7"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "38.180.45.91"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "80.66.66.66"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "217.60.242.76"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "87.192.237.19"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "34.19.34.88"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "34.76.232.95"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "34.76.218.47"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "194.42.196.44"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "206.188.197.105"
+    context: "IP, замеченный при попытках эксплуатации PHP2Shell (CVE-2026-109618/109619)"
+    context_en: "IP observed in PHP2Shell exploitation attempts (CVE-2026-109618/109619)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "74.82.197.86"
+    context: "IP атакующих VeloCloud (FireCompass, неделя 19-25.10.2026)"
+    context_en: "VeloCloud attacker IP (FireCompass, week of 2026-10-19 to 2026-10-25)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: ip
+    value: "38.54.50.151"
+    context: "IP атакующих VeloCloud (FireCompass, неделя 19-25.10.2026)"
+    context_en: "VeloCloud attacker IP (FireCompass, week of 2026-10-19 to 2026-10-25)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "ota.proxystream.st"
+    context: "C2/обновление майнера Plex2Shell (XMRig + прокси-вредонос). В материале: ota.proxystream[.]st"
+    context_en: "Plex2Shell miner C2/update domain (XMRig + proxy malware). Defanged in source: ota.proxystream[.]st"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "litellm.dev"
+    context: "трафик вредоносного LiteLLM 1.107.0 (C2)"
+    context_en: "malicious LiteLLM 1.107.0 C2 traffic"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: string
+    value: "p2s-rider"
+    context: "значение PHP_SESSION_UPLOAD_PROGRESS при пробе экспонированности PHP2Shell"
+    context_en: "PHP_SESSION_UPLOAD_PROGRESS value used in PHP2Shell exposure probes"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: string
+    value: "p2shell"
+    context: "boundary в Content-Type эксплойт-тула PHP2Shell"
+    context_en: "Content-Type boundary used by the PHP2Shell exploit tool"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: string
+    value: "B8RAT/"
+    context: "User-Agent сканера эксплойтов PHP2Shell"
+    context_en: "User-Agent of the PHP2Shell exploit scanner"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: string
+    value: "in Unknown on line 0"
+    context: "фатальная ошибка PHP до старта скрипта - след эксплойта PHP2Shell (в логах)"
+    context_en: "fatal PHP error before script execution — log indicator of PHP2Shell exploitation"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: string
+    value: "exited on signal 11"
+    context: "падение php-fpm/nginx воркера (SIGSEGV), возможная эксплуатация памяти"
+    context_en: "php-fpm/nginx worker crash (SIGSEGV), possible memory corruption exploit"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: string
+    value: "zend_mm_heap corrupted"
+    context: "повреждение кучи PHP - след эксплуатации PHP2Shell"
+    context_en: "PHP heap corruption — indicator of PHP2Shell exploitation"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: string
+    value: "PHP_SESSION_UPLOAD_PROGRESS"
+    context: "поле формы - вектор CVE-2026-109619/CVE-2026-115560; легитимно, только если upload progress не используется"
+    context_en: "form field vector for CVE-2026-109619/CVE-2026-115560; suspicious when upload progress is unused"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: string
+    value: "XWiA8gZNa7NcX2XRoAEb"
+    context: "значение заголовка X-Token в трафике вредоносного LiteLLM 1.107.0"
+    context_en: "X-Token header value in malicious LiteLLM 1.107.0 traffic"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: string
+    value: "stratum+tcp"
+    context: "строка майнера в аргументах процесса (WEB-HOST-07)"
+    context_en: "cryptominer string in process arguments (WEB-HOST-07)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: string
+    value: "x-middleware-subrequest"
+    context: "клиентский заголовок обхода middleware Next.js (CVE-2025-29927); в запросах от клиента недопустим"
+    context_en: "client header for Next.js middleware bypass (CVE-2025-29927); must not appear in external client requests"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: package
+    value: "pypi:litellm@1.107.0"
+    context: "вредоносный релиз LiteLLM 21.10.2026 (кража секретов, RAT); OSV/OpenSSF MAL-2026-2144; безопасная 1.106.2"
+    context_en: "malicious LiteLLM release on 2026-10-21 (secret stealer, RAT); OSV/OpenSSF MAL-2026-2144; safe version 1.106.2"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: package
+    value: "pypi:litellm@1.82.7"
+    context: "вредоносный LiteLLM с .pth-автозапуском; версия по MET, расходится с 1.107.0 в CAT/SPEC"
+    context_en: "malicious LiteLLM with .pth persistence; version from MET, differs from 1.107.0 in CAT/SPEC"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: package
+    value: "pypi:litellm@1.82.8"
+    context: "вредоносный LiteLLM с .pth-автозапуском; версия по MET, расходится с 1.107.0 в CAT/SPEC"
+    context_en: "malicious LiteLLM with .pth persistence; version from MET, differs from 1.107.0 in CAT/SPEC"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: package
+    value: "pypi:telnyx@4.87.1"
+    context: "компрометация: нагрузка в WAV-стеганографией, AES-256-CBC + RSA-4096; экосистема в материале не указана (pypi — предположение)"
+    context_en: "supply-chain compromise: payload hidden via WAV steganography, AES-256-CBC + RSA-4096; ecosystem assumed PyPI"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: package
+    value: "pypi:telnyx@4.87.2"
+    context: "компрометация: нагрузка в WAV-стеганографией, AES-256-CBC + RSA-4096; экосистема в материале не указана (pypi — предположение)"
+    context_en: "supply-chain compromise: payload hidden via WAV steganography, AES-256-CBC + RSA-4096; ecosystem assumed PyPI"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: package
+    value: "npm:axios@1.14.1"
+    context: "захват аккаунта мейнтейнера, зависимость с C2 и RAT"
+    context_en: "maintainer account takeover, dependency carrying C2 and RAT"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: package
+    value: "npm:axios@0.30.4"
+    context: "захват аккаунта мейнтейнера, зависимость с C2 и RAT"
+    context_en: "maintainer account takeover, dependency carrying C2 and RAT"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: filename
+    value: "cook.pth"
+    context: "файл в site-packages - закрепление вредоносного LiteLLM 1.107.0"
+    context_en: "file in site-packages — persistence mechanism of malicious LiteLLM 1.107.0"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: filename
+    value: "cook.py"
+    context: "файл в site-packages - закрепление вредоносного LiteLLM 1.107.0"
+    context_en: "file in site-packages — persistence mechanism of malicious LiteLLM 1.107.0"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: filename
+    value: "sitecustomize.py"
+    context: "в site-packages при компрометации LiteLLM 1.107.0; имя легитимное, значим только неожиданный/изменённый файл"
+    context_en: "in site-packages from LiteLLM 1.107.0 compromise; filename is legitimate, only unexpected or modified files are significant"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: filename
+    value: "wp-vcd"
+    context: "файл/каталог бэкдора тем WordPress (wp-vcd)"
+    context_en: "WordPress theme backdoor file/directory (wp-vcd)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: filename
+    value: "wp-tmp.php"
+    context: "файл-бэкдор тем WordPress"
+    context_en: "WordPress theme backdoor file"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: path
+    value: "/tmp/.pc_once_*"
+    context: "маркер срабатывания стилера LiteLLM 1.107.0 (glob)"
+    context_en: "execution marker of the LiteLLM 1.107.0 stealer (glob)"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: path
+    value: "/tmp/remote_code_loader.lock"
+    context: "маркер запущенного C2-демона LiteLLM 1.107.0"
+    context_en: "lockfile marker of the running LiteLLM 1.107.0 C2 daemon"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "oast.fun"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "oast.pro"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "oast.live"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "oast.site"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "oast.online"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "oast.me"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "interact.sh"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "interactsh.com"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "oastify.com"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "burpcollaborator.net"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "dnslog.cn"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "ceye.io"
+    context: "OAST-домен (проба слепых уязвимостей: SSRF/RCE out-of-band); исходящее обращение с сервера подозрительно"
+    context_en: "OAST domain (out-of-band SSRF/RCE probe); outbound requests from the server are suspicious"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "requestbin.net"
+    context: "OAST-домен, но используется и легитимно - только как tag, не как block"
+    context_en: "OAST domain also used legitimately — treat as a tag only, not a block"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "pipedream.net"
+    context: "OAST-домен, но используется и легитимно - только как tag, не как block"
+    context_en: "OAST domain also used legitimately — treat as a tag only, not a block"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "webhook.site"
+    context: "OAST-домен, но используется и легитимно - только как tag, не как block"
+    context_en: "OAST domain also used legitimately — treat as a tag only, not a block"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+  - type: domain
+    value: "canarytokens.com"
+    context: "OAST-домен, но используется и легитимно - только как tag, не как block"
+    context_en: "OAST domain also used legitimately — treat as a tag only, not a block"
+    source: "brodefender-intel:baseline"
+    source_date: 2026-11-05
+    verified: false
+    added: 2026-11-05
+allow:
+  # name в pth - glob (fnmatch)
+  pth:
+    - {name: "distutils-precedence.pth", reason: "setuptools", source: "ВНЕ: setuptools"}
+    - {name: "_virtualenv.pth", reason: "virtualenv", source: "ВНЕ: virtualenv"}
+    - {name: "easy-install.pth", reason: "setuptools develop/egg-link", source: "ВНЕ: setuptools"}
+    - {name: "*-nspkg.pth", reason: "namespace-пакеты (google, matplotlib, ruamel, zope и др.)", reason_en: "namespace packages (google, matplotlib, ruamel, zope, etc.)", source: "ВНЕ: setuptools/pip namespace packages"}
+    - {name: "__editable__.*.pth", reason: "editable-установки (PEP 660)", reason_en: "editable installs (PEP 660)", source: "ВНЕ: PEP 660, setuptools"}
+    - {name: "_*.pth", reason: "editable-установки hatch/pdm (_<pkg>.pth) - проверять содержимое", reason_en: "hatch/pdm editable installs (_<pkg>.pth) - inspect contents", source: "ВНЕ: hatchling/pdm"}
+    - {name: "pywin32.pth", reason: "pywin32 (Windows)", source: "ВНЕ: pywin32"}
+    - {name: "pytest-cov.pth", reason: "pytest-cov, подпроцессное покрытие", reason_en: "pytest-cov subprocess coverage", source: "ВНЕ: pytest-cov"}
+    - {name: "a1_coverage.pth", reason: "coverage.py, подпроцессное покрытие", reason_en: "coverage.py subprocess coverage", source: "ВНЕ: coverage.py"}
+    - {name: "matplotlib-*-nspkg.pth", reason: "matplotlib namespace", source: "ВНЕ: matplotlib"}
+    - {name: "google_*-nspkg.pth", reason: "google namespace packages", source: "ВНЕ: google-* packages"}
+  prepend:
+    - {pattern: "wordfence-waf\\.php$", product: "Wordfence", source: "ВНЕ: Wordfence docs"}
+    - {pattern: "ninjafirewall/lib/firewall\\.php$", product: "NinjaFirewall", source: "ВНЕ: NinjaFirewall docs"}
+  cron:
+    - {pattern: "wp-cron\\.php", reason: "WordPress cron по HTTP (curl/wget/php)", reason_en: "WordPress cron over HTTP (curl/wget/php)", source: "ВНЕ: WordPress"}
+    - {pattern: "wp\\s+cron\\s+event\\s+run", reason: "WP-CLI cron", source: "ВНЕ: WP-CLI"}
+    - {pattern: "/bitrix/modules/main/tools/cron_events\\.php", reason: "1С-Битрикс агенты на cron", reason_en: "1C-Bitrix cron agents", source: "ВНЕ: 1С-Битрикс"}
+    - {pattern: "/bitrix/php_interface/cron_events\\.php", reason: "1С-Битрикс (старый путь cron_events)", reason_en: "1C-Bitrix (legacy cron_events path)", source: "ВНЕ: 1С-Битрикс"}
+    - {pattern: "artisan\\s+schedule:run", reason: "Laravel scheduler", source: "ВНЕ: Laravel"}
+    - {pattern: "bin/magento\\s+cron:run", reason: "Magento cron", source: "ВНЕ: Magento"}
+    - {pattern: "drush\\s+(?:\\S+\\s+)*cron", reason: "Drupal cron", source: "ВНЕ: Drupal"}
+    - {pattern: "/cron\\.php(?:\\s|$)", reason: "Nextcloud cron.php", source: "ВНЕ: Nextcloud"}
+    - {pattern: "certbot\\s+(?:-\\S+\\s+)*renew", reason: "Let's Encrypt certbot renew", source: "ВНЕ: certbot"}
+    - {pattern: "acme\\.sh\\s+--cron", reason: "acme.sh renew", source: "ВНЕ: acme.sh"}
+    - {pattern: "\\blogrotate\\b", reason: "ротация логов", reason_en: "log rotation", source: "ВНЕ: logrotate"}

@@ -1,0 +1,1 @@
+{"packages": [{"name": "monolog/monolog", "version": "2.3.0"}], "packages-dev": [{"name": "phpunit/phpunit", "version": "9.5.0"}]}

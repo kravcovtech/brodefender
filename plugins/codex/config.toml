@@ -1,0 +1,3 @@
+[mcp_servers.brodefender]
+command = "uvx"
+args = ["--from", "brodefender", "brodefender-mcp"]

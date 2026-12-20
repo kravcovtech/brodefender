@@ -1,0 +1,18 @@
+{
+  "name": "brodefender",
+  "displayName": "BroDefender",
+  "version": "1.0.0",
+  "author": {
+    "name": "kravcovtech",
+    "url": "https://github.com/kravcovtech"
+  },
+  "homepage": "https://github.com/kravcovtech/brodefender",
+  "repository": "https://github.com/kravcovtech/brodefender",
+  "description": "Read-only security audit of code, Linux servers (SSH), and websites (GET/HEAD/OPTIONS) with IOC & detection readiness.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit this project and its server security with BroDefender",
+    "Check code, Dockerfiles, and dependency locks for vulnerabilities",
+    "Compare the latest security audit with the previous run using audit_diff"
+  ]
+}
